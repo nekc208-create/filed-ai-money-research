@@ -6,6 +6,9 @@ AI news from the people building it, with short demos and tests you can repeat.
 **[Open all six tools in your browser ↗](https://nekc208-create.github.io/filed-ai-money-research/#en)** · No download or API key needed.  
 **[Открыть шесть инструментов в браузере ↗](https://nekc208-create.github.io/filed-ai-money-research/#ru)** · Без скачивания и ключей API.
 
+**[Claude Projects · Did the other project say $8.08 or $808? Try three checks](Handoff.md#english)**  
+**[Claude Projects · 8,08 или 808 долларов? Три проверки ответа другого проекта](Handoff.md#ru)**
+
 **[Claude 3D Builds · Will a 48 mm square fit? Two STL examples](Tray.md#english)**  
 **[Лоток для карточек · Две 3D-модели и запрос для Claude](Tray.md#ru)**
 
