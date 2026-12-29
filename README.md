@@ -8,6 +8,16 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
 
+## Spot the glitch · Найдите ошибку в видео
+
+[Download the offline viewer · Скачать инструмент сравнения](takes.html) → **Download raw file** → open the saved HTML in your browser / откройте сохранённый HTML в браузере.
+
+Generate two clips of a steaming orange mug on a blue table, handle on the right. Keep the camera still in A. In B, slowly move closer. Choose both videos in the viewer. At 50%, is the handle still attached at both ends? A 6-second clip stops at 3 seconds and a 10-second clip at 5. Watch each clip through to catch brief glitches. The files stay on your device.
+
+Создайте два видео с оранжевой чашкой на синем столе. Ручка справа, над чашкой пар. В A камера неподвижна, в B медленно приближается. Откройте оба файла в инструменте. На отметке 50% ручка всё ещё крепится к чашке в двух местах? Ролик длиной 6 секунд остановится на третьей секунде, а 10 секунд — на пятой. Просмотрите и оба ролика целиком, чтобы заметить короткие сбои. Файлы остаются на устройстве.
+
+[Google Vids · Offer through Jan 31, 2027 / Условия предложения до 31 января 2027](https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/) · AI-assisted exercise / Задание подготовлено с помощью ИИ.
+
 ## 9 vs 181 · Can AI find the missing ticket? / Заметит ли ИИ пропавшую заявку?
 
 [English challenge](R47-EN.md) · [Тест на русском](R47-RU.md)

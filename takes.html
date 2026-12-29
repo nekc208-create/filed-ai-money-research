@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; form-action 'none'; base-uri 'none'">
+<title>AI First Wire • Take A / Take B</title>
+<style>
+*{box-sizing:border-box}body{background:#10151b;color:#f0f3f4;font:16px/1.45 system-ui;margin:0 auto;max-width:1070px;padding:clamp(14px,4vw,44px)}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font:700 14px monospace;letter-spacing:2px;color:#ffae60}h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;margin:20px 0 4px}
+p{color:#bcc9d4;margin:4px 0 16px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{border:1px solid #384655;border-radius:15px;overflow:hidden;background:#1b2430}
+video{display:block;width:100%;height:clamp(150px,38vh,420px);object-fit:contain;background:#090c10}
+button,label{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font:600 15px system-ui;color:inherit;padding:8px 14px;border:1px solid #526578;background:#202e3e;border-radius:9px}
+label{width:100%;background:transparent;border:0;position:relative;justify-content:flex-start}label:focus-within,button:focus-visible{outline:3px solid #ffae60;outline-offset:-3px}
+input[type=file]{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;cursor:pointer}
+button:hover,label:hover{background:#334359}button[aria-pressed=true]{background:#ffae60;color:#12161a;border-color:#ffae60}
+b,output{color:#ffb365;font:700 18px monospace}small{display:block;padding:10px 12px;overflow-wrap:anywhere;color:#c3d4e3;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:#ffae60;width:100%;margin:16px 0;height:26px}footer{margin:26px 0 10px;border-top:1px solid #384655;padding-top:14px}nav button{flex:1}aside{margin-top:18px;color:#c3d4e3}
+@media(max-width:540px){section{gap:6px}small,label,nav button{font-size:13px;padding:8px}nav{gap:4px}}
+</style>
+<header>AI FIRST WIRE &nbsp; / &nbsp; LAB <button id="lang">Русский</button></header>
+<h1 id="question"></h1><p id="lead"></p>
+<section></section>
+<input type="range" min="0" max="100" value="50" step="0.1" id="seek" aria-label="Position %">
+<nav><output for="seek"></output></nav>
+<aside id="tip"></aside>
+<footer><span id="privacy"></span><button id="clear"></button></footer>
+<script>
+const $=s=>document.querySelector(s),seek=$('#seek'),slots=[],marks=[0,25,50,75,100]
+let ru=navigator.language.startsWith('ru')
+const t=(en,r)=>ru?r:en
+function time(s){
+ const v=s.v
+ s.note.textContent=s.failed?t('Cannot open. Try an MP4 (H.264).','Не открывается. Попробуйте MP4 (H.264).'):
+ !s.url?t('Choose a local clip','Выберите видео на устройстве'):
+ !s.ready?t('Loading…','Загрузка…'):
+ (v.seeking?t('Seeking… ','Переход… '):'')+v.currentTime.toFixed(2)+' / '+v.duration.toFixed(2)+' '+t('s','с')
+}
+function move(s){
+ if(s.ready){
+  s.v.pause()
+  s.v.currentTime=Number(seek.value)*s.v.duration/100
+ }
+ time(s)
+}
+function load(s,file){
+ if(s.v){s.v.pause();s.v.removeAttribute('src');s.v.load()}
+ if(s.url)URL.revokeObjectURL(s.url)
+ const v=document.createElement('video')
+ s.v=v;s.ready=false;s.failed=false;s.url=null
+ v.controls=true;v.playsInline=true;v.muted=true;v.preload='auto';v.setAttribute('aria-label',s.key)
+ s.box.replaceChildren(s.label,v,s.note)
+ if(file){
+  v.onloadedmetadata=()=>{if(s.v!==v)return;s.ready=Number.isFinite(v.duration)&&v.duration>0;s.failed=!s.ready;move(s)}
+  v.onerror=()=>{if(s.v===v){s.ready=false;s.failed=true;time(s)}}
+  v.onseeked=v.ontimeupdate=()=>{if(s.v===v)time(s)}
+  s.url=URL.createObjectURL(file);v.src=s.url
+ }
+ time(s)
+}
+for(const key of ['A','B']){
+ const box=document.createElement('article')
+ box.innerHTML='<label><b>'+key+'</b><span></span><input type="file" accept="video/*"></label><small></small>'
+ const s={key,box,label:box.firstChild,note:box.lastChild,input:box.querySelector('input')}
+ s.input.onchange=()=>{const f=s.input.files[0];if(f)load(s,f);s.input.value=''}
+ $('section').append(box);slots.push(s);load(s)
+}
+function sync(){
+ $('output').textContent=seek.value+'%'
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.value===seek.value))
+ slots.forEach(move)
+}
+for(const n of marks){
+ const b=document.createElement('button')
+ b.textContent=n+'%';b.value=String(n);b.onclick=()=>{seek.value=n;sync()};$('nav').append(b)
+}
+function labels(){
+ document.documentElement.lang=ru?'ru':'en'
+ $('#lang').textContent=t('Русский','English')
+ $('#question').textContent=t('Where does the illusion break?','В какой момент ИИ ошибся?')
+ $('#lead').textContent=t('Choose two clips. The slider pauses both at the same percentage of their own running time. Play each separately to inspect motion.','Выберите два ролика. Ползунок остановит оба на одинаковой доле их длительности. Движение смотрите отдельно в каждом окне.')
+ $('#tip').textContent=t('Try a fixed shot and a slow push-in. At 25%, 50% and 75%, check the rim and both ends of the mug handle. Mark a cropped handle as “out of view”. Watch the whole clip too — a brief glitch can fall between samples.','Сравните статичный кадр и плавное приближение. На 25%, 50% и 75% проверьте край чашки и оба крепления ручки. Если ручка вышла из кадра, отметьте «не видно». Посмотрите и весь ролик — между остановками легко пропустить короткий сбой.')
+ $('#privacy').textContent=t('Local playback only. No uploads or storage.','Только на вашем устройстве. Без отправки и сохранения видео.')
+ $('#clear').textContent=t('Clear both','Очистить оба окна')
+ for(const s of slots){s.label.querySelector('span').textContent=t('Select clip','Выбрать видео');time(s)}
+}
+seek.oninput=sync
+$('#lang').onclick=()=>{ru=!ru;labels()}
+$('#clear').onclick=()=>{slots.forEach(s=>load(s));seek.value=50;sync()}
+labels();sync()
+</script></html>
