@@ -6,6 +6,7 @@ AI news from the people building it, with short demos and tests you can repeat.
 | English | Русский |
 | --- | --- |
 | [400 vs 200 tokens/s. Who finishes first? 3 rounds](Speed-Race.md) | [400 против 200 токенов/с. Кто быстрее? Три раунда](Speed-Race.md) |
+| [Claude Enterprise · Why can one month cost $86, $100 or $186?](Claude-Check.md#english) | [Claude Enterprise · Почему за один месяц вышло $86, $100 и $186?](Claude-Check.md#ru) |
 | [12 order labels. Which are duplicates? Try your AI on a real OCR test.](ID-12.md) | [12 этикеток. Где дубли? Проверьте свой ИИ на примере Windows OCR.](ID-12.md) |
 | [▶ Play the 3-video challenge](https://www.youtube.com/playlist?list=PLAVBG9p3E9Ac) | [▶ Пройти три видеозадачи](https://www.youtube.com/playlist?list=PLXeJ69djt4u8) |
 | Pause before each answer. Can you catch a missing decimal point, a luggage fee and a false duplicate? | Нажмите на паузу до ответа. Заметите пропавшую точку, доплату за багаж и ошибку в поиске дублей? |
