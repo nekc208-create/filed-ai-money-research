@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Why does my GIF pause? · AI First Wire</title>
+<meta name="description" content="Compare two animated loops, step across the seam and get a prompt for a seamless spin. English and Russian.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f5ef;background:#091425;font:17px/1.5 system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:22px 5% 48px}nav,.controls,.pair,.line{display:flex;gap:10px;align-items:center;justify-content:space-between}
+a{color:#89eddd;text-underline-offset:4px}nav{font:bold 14px monospace;letter-spacing:1px}nav a{padding:12px 0}
+h1{font-size:clamp(30px,5.7vw,51px);line-height:1.06;letter-spacing:-.04em;margin:26px 0 12px}p{margin:12px 0 20px;color:#c7d6ea}
+section{width:50%;border:1px solid #31435a;background:linear-gradient(145deg,#1c3047,#0c182e);border-radius:22px;padding:14px 0;text-align:center;color:#ffb179}
+section+section{color:#66f2d6}b,output{font:bold 17px monospace}section b{display:block}
+.clock{width:70%;max-width:170px;aspect-ratio:1;border:2px solid;border-radius:50%;margin:16px auto;position:relative;background:radial-gradient(circle, #16243a 65%,transparent 66%),repeating-conic-gradient(currentColor 0deg 1deg,transparent 1deg 30deg)}
+.clock:after{content:"";position:absolute;inset:45%;border-radius:50%;background:#fff}
+i{width:5%;height:42%;position:absolute;left:47.5%;bottom:50%;background:currentColor;border-radius:9px;transform-origin:50% 100%}
+.controls{flex-wrap:wrap;margin:14px 0}button,select{background:#213650;color:#fff;border:1px solid #536782;font:inherit;border-radius:12px;min-height:46px;padding:7px 13px;cursor:pointer}
+button:hover,select:hover{border-color:white}button:first-child,#copy{background:#81efda;color:#05202a;border:none;font-weight:700}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffbc71;outline-offset:3px}
+.line{flex-wrap:wrap}.line label{font-size:15px;color:#c7d6ea}select{margin-left:6px}
+article{border-top:1px solid #3d536a;margin-top:24px;padding-top:18px}h2{font-size:23px;margin:0}#prompt{background:#162942;color:white;padding:18px;border-radius:16px;user-select:all}footer{margin-top:28px;font-size:15px}footer a{display:inline-block;margin:4px 18px 6px 0}
+@media(max-width:480px){main{padding:12px 4% 34px}.controls{gap:6px}button,select{font-size:15px;padding:7px 9px}section b{font-size:14px}}
+</style>
+<main>
+<nav><a id="home" href="index.html#en">AI FIRST WIRE</a><a id="switcher" href="#ru">Русский</a></nav>
+<h1 id="title">Which GIF stutters?</h1><p id="lead"></p>
+<noscript>JavaScript required · Включите JavaScript.</noscript>
+<div class="pair">
+<section><b>A</b><div class="clock"><i id="a"></i></div><output id="ga" aria-live="off"></output></section>
+<section><b>B</b><div class="clock"><i id="b"></i></div><output id="gb" aria-live="off"></output></section>
+</div>
+<div class="controls"><button id="play"></button><button id="step"></button><button id="seam"></button></div>
+<div class="line"><label><span id="frames"></span><select id="count"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label>
+<output id="pos" aria-live="off"></output>
+<label><span id="speed"></span><select id="rate"><option value="400">¼×</option><option value="200">½×</option><option selected value="100">1×</option></select></label></div>
+<article><h2 id="answer"></h2><p id="why"></p><h2 id="how"></h2><p id="prompt"></p><button id="copy"></button><span id="msg" role="status"></span></article>
+<footer><p id="note"></p><a id="paper" href="https://arxiv.org/html/2612.44940v1">GIFGen-Bench ↗</a><a id="yt"></a><a id="tg"></a></footer>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id),set=(id,s)=>el(id).textContent=s
+function poses(n,k){return [360*k/(n-1),360*k/n]}
+let ru=false,n=8,k=7,timer=null,wait=100
+const L=(r,e)=>ru?r:e
+function show(){
+ const [a,b]=poses(n,k)
+ for(const [id,v] of [['a',a],['b',b]]){
+  el(id).style.transform='rotate('+v+'deg)'
+  set('g'+id,Number(v.toFixed(2)).toLocaleString(ru?'ru':'en')+'°')
+ }
+ set('pos',(k+1)+' / '+n)
+ set('play',timer===null?L('Пуск','Play'):L('Пауза','Pause'))
+}
+function stop(){clearInterval(timer);timer=null}
+function advance(){k=(k+1)%n;show()}
+function start(){stop();timer=setInterval(advance,wait);show()}
+function render(){
+ ru=location.hash==='#ru'||(!location.hash&&navigator.language.startsWith('ru'))
+ document.documentElement.lang=ru?'ru':'en'
+ el('home').href='index.html#'+(ru?'ru':'en')
+ el('switcher').href=ru?'#en':'#ru';set('switcher',L('English','Русский'))
+ document.title=L('Почему GIF замирает?','Why does my GIF pause?')+' · AI First Wire'
+ set('title',L('Какая стрелка замирает?','Which hand gets stuck?'))
+ set('lead',L('Запустите обе. Затем нажмите «Стык» и «Шаг», чтобы перейти с последнего кадра на первый.','Play both loops. Then choose “Seam” and “Step” to cross from the last frame to the first.'))
+ set('step',L('Шаг','Step'));set('seam',L('Стык','Seam'));set('frames',L('Кадры','Frames'));set('speed',L('Темп','Speed'))
+ set('answer',L('A дважды показывает полдень','A hits noon twice'))
+ const ms=wait*2,d=360/n
+ set('why',L('360° и 0° совпадают. В A стрелка стоит вверху '+ms+' мс вместо '+wait+' мс. В B каждый шаг равен '+String(d).replace('.',',')+'°, включая переход к первому кадру.','360° and 0° are the same pose. A holds for '+ms+' ms instead of '+wait+' ms. B moves '+d+'° every step, even across the seam.'))
+ set('how',L('Запрос для генератора картинок','Try this image prompt'))
+ const angles=Array.from({length:n},(_,i)=>String(i*d).replace('.',ru?',':'.')+'°').join(' · ')
+ set('prompt',L('Нарисуй сетку из 4 столбцов и '+n/4+' рядов. В каждой ячейке одинаковые часы с одной стрелкой. По строкам слева направо отложи по часовой стрелке от вертикали такие углы: ','Draw a sprite sheet with 4 columns and '+n/4+' row(s). Keep the same clock and single hand in each cell. Read across each row from left to right. Rotate clockwise from noon by these angles: ')+angles+L('. Не меняй центр и масштаб.','. Lock the center and scale.'))
+ set('copy',L('Скопировать запрос','Copy prompt'));set('msg','')
+ set('note',L('Учебная анимация AI First Wire. Время рассчитано для выбранного темпа. Генератор может ошибиться с углами. В исследовании плавность стыка проверяли в 73 из 205 заданий.','AI First Wire simulation. Times assume the selected playback rate. Image generators can miss angles. The study tested loop continuity in 73 of 205 cases.'))
+ el('yt').href='https://www.youtube.com/playlist?list='+L('PLJAzvzOgGWUc','PLRczANj5WgGQ');set('yt',L('Новости ИИ на YouTube ↗','AI news on YouTube ↗'))
+ el('tg').href='https://t.me/'+L('masterbloggerai/197','insiderintelligence1/204');set('tg',L('Разбор в Telegram ↗','Read on Telegram ↗'))
+ show()
+}
+el('play').onclick=()=>{if(timer===null)start();else{stop();show()}}
+el('step').onclick=()=>{stop();advance()}
+el('seam').onclick=()=>{stop();k=n-1;show()}
+el('count').onchange=()=>{stop();n=Number(el('count').value);k=n-1;render()}
+el('rate').onchange=()=>{wait=Number(el('rate').value);if(timer!==null)start();render()}
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').textContent);set('msg',L(' Скопировано',' Copied'))}catch{set('msg',L(' Выделите текст выше',' Select the text above'))}}
+window.onhashchange=render
+document.onvisibilitychange=()=>{if(document.hidden){stop();show()}}
+render()
+</script>
+</html>
