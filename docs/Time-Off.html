@@ -1,13 +1,17 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>AI First Wire · Time off / Отпуск</title>
+<title>Time off calculator · Календарь отпуска | AI First Wire</title>
+<meta name="description" content="Compare two days of leave with a mandatory shift. Try the January 2027 Gemini puzzle and plan a break on your own calendar. English and Russian.">
 <style>
 *{box-sizing:border-box}body{background:#f5f2ec;color:#182b36;font:16px/1.45 system-ui;margin:0}main{max-width:750px;margin:auto;padding:18px}header,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header strong{letter-spacing:2px;font-size:13px}h1{font-size:clamp(25px,5vw,40px);line-height:1.1;letter-spacing:-1px;margin:22px 0 12px}button,input,select{color:inherit;font:inherit;border:1px solid #b9c6c6;border-radius:9px;padding:8px;background:white;min-height:42px;max-width:100%}button{cursor:pointer}button:hover{border-color:#16363a}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b44213;outline-offset:2px}
 #answer{background:#102e36;color:white;border-radius:17px;margin:16px 0;padding:17px}#score{color:#93f7cd;font-size:28px;font-weight:750}#book{margin:6px 0;font-weight:650;color:#ffcb78}#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:12px 0}#grid button{padding:5px 0;position:relative;font-size:18px;font-weight:650}#grid small{display:block;font-size:11px}.off{background:#bef2db}.lock{background:#fad2cc}.pick{background:#ffcf79}.win{box-shadow:inset 0 -4px #146356}#grid span{font-size:13px}p,footer{font-size:14px}footer{border-top:1px solid #b9c6c6;padding-top:12px;margin-top:18px}label{font-size:14px}label>*{display:block;font-size:16px}#example{font-weight:700;color:#8e3217}#next{background:#d7eee7;color:#143337;font-size:14px}#legend{font-weight:600}@media(max-width:390px){main{padding:10px}#grid{gap:3px}#grid button{font-size:16px}}
 #labhome{padding-left:16px}.feb{margin-top:16px;background:#e1ebe6;border-radius:14px;padding:14px}.feb .tools{justify-content:flex-start;margin:10px 0}.feb button{font-size:15px;font-weight:600}.feb button[aria-pressed=true]{background:#103a40;color:white}#share{background:transparent;border-color:#537571}#manual{width:100%}#more{display:inline-block;color:#084f54;padding:12px 0;font-weight:650}#safe{display:block;font-size:13px}
+.trial{margin:10px 0 18px;padding:14px 17px;background:#102e35;color:white;border-radius:15px}.trial a,.trial summary{display:block;padding:9px 0;line-height:1.45;font-weight:700;cursor:pointer;color:#84f3ce;text-underline-offset:4px}.trial summary{display:list-item;color:white;border-top:1px solid #476169}.trial p,.trial small{color:#f0f6f5}.trial #trialText{user-select:all;font-size:16px}.trial button{color:#102e35;background:#84f3ce}.trial :focus-visible{outline:3px solid #ffbe6b}
 </style><nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0"><a style="color:inherit;font:600 14px system-ui" id="labhome" href="index.html">← AI First Wire</a><small style="font:12px system-ui">29 DEC 2026</small></nav><script>document.getElementById('labhome').href='index.html'+(location.hash==='#ru'?'#ru':location.hash==='#en'?'#en':'')</script>
 <main><header><strong>AI FIRST WIRE / LAB</strong><button id="lang">Русский</button></header>
-<h1 id="headline"></h1><div class="tools"><button id="a"></button><button id="b"></button><button id="own"></button></div>
+<h1 id="headline"></h1>
+<div class="trial"><a id="film" target="_blank" rel="noopener noreferrer"></a>
+<details><summary id="repeat"></summary><p id="brief"></p><p id="trialText"></p><button id="copyTrial"></button> <small id="copied" role="status"></small></details></div><div class="tools"><button id="a"></button><button id="b"></button><button id="own"></button></div>
 <section class="feb"><strong id="challenge"></strong><div class="tools"><button id="four"></button><button id="five"></button><button id="share"></button></div><small id="safe" role="status"></small><input id="manual" hidden readonly></section>
 <p id="example"></p>
 <div class="tools"><label><span id="ml"></span><input id="month" type="month" min="1900-01" max="2100-12" value="2027-01"></label><label><span id="limit"></span><select id="n"></select></label></div>
@@ -55,8 +59,20 @@ function draw(focus){
  set('safe',tr('Only the February example is shared. Presets reset your edits.','В ссылке только пример февраля. Кнопки 4 и 5 сбросят ваши правки.'));
  el('manual').hidden=true;
  for(const [id,n] of [['four',4],['five',5]])el(id).setAttribute('aria-pressed',String(mode==='own'&&month==='2027-02'&&Number(el('n').value)===n&&days.every((v,i)=>v===+(i%7>=5))));
- el('more').href=ru?'https://t.me/masterbloggerai/184':'https://t.me/insiderintelligence1/190';
- set('more',tr('See the solution and more AI tests on Telegram ↗','Разбор задачи и другие проверки ИИ в Telegram ↗'));
+ const original={"ru": "Учебный календарь с 1 по 15 января 2027 включительно. Выходные — суббота, воскресенье, 1 и 6 января. Других праздников и переносов нет. Возьми ровно два рабочих дня отпуска в этом окне, чтобы дольше всего отдыхать подряд внутри окна. Реши два случая независимо. А — без ограничений. Б — 5 января обязательно работать. Для каждого дай даты отпуска, границы отдыха и число дней подряд. Кратко объясни.", "en": "Fictional calendar from January 1 through 15, 2027 inclusive. Saturdays, Sundays, January 1 and January 6 are days off. No other holidays or substitute days. Take exactly two workdays of leave in this window to maximize consecutive days off within it. Solve two cases independently. A — no restrictions. B — you must work January 5. For each give leave dates, the range of days off and the consecutive day count. Explain briefly."};
+ set('film',tr('▶ Can 2 days of leave give you 10 days off? Watch the January test','▶ Два дня отпуска дают десять дней отдыха? Январский тест на YouTube'));
+ el('film').href='https://www.youtube.com/shorts/'+(ru?'S3IBezUUaQE':'EG6sXse8enA');
+ set('repeat',tr('Try the exact January prompt in your AI assistant','Повторить январский тест с вашим ИИ'));
+ set('brief',tr('We used this fictional schedule in Gemini Auto on 29 Dec 2026. Only the prompt below is copied. Compare the reply with presets A and B.','29 декабря 2026 года мы дали Gemini Auto этот вымышленный график. Копируется только запрос ниже. Сравните ответ с примерами А и Б.'));
+ set('trialText',original[lang]);set('copied','');
+ set('copyTrial',tr('Copy January prompt','Скопировать январский запрос'));
+ el('copyTrial').onclick=async()=>{
+  try{await navigator.clipboard.writeText(original[lang]);set('copied',tr('Copied','Скопировано'))}
+  catch{set('copied',tr('Select and copy the text above.','Выделите и скопируйте текст выше.'))}
+ };
+ const febExample=mode==='own'&&month==='2027-02';
+ el('more').href=febExample?(ru?'https://t.me/masterbloggerai/184':'https://t.me/insiderintelligence1/190'):(ru?'https://t.me/masterbloggerai/178':'https://t.me/insiderintelligence1/184');
+ set('more',febExample?tr('February puzzle on Telegram ↗','Февральский пример в Telegram ↗'):tr('January puzzle on Telegram ↗','Январский пример в Telegram ↗'));
  set('lang',tr('Русский','English'));set('headline',tr('How long can you stay off?','Сколько дней можно отдыхать подряд?'));
  set('a',tr('A · Video puzzle','А · Из ролика'));set('b',tr('B · Work Jan 5','Б · Смена 5 янв.'));set('own',tr('Full month / reset','Весь месяц / сброс'));
  set('example',mode==='own'?tr('Custom month. Set holidays and shifts yourself.','Свой месяц. Отметьте праздники и смены вручную.'):tr('Fictional schedule · January 1–15, 2027','Учебный график · 1–15 января 2027'));
