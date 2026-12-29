@@ -5,6 +5,8 @@ AI news from the people building it, with short demos and tests you can repeat.
 
 | English | Русский |
 | --- | --- |
+| [▶ Play the 3-video challenge](https://www.youtube.com/playlist?list=PLAVBG9p3E9Ac) | [▶ Пройти три видеозадачи](https://www.youtube.com/playlist?list=PLXeJ69djt4u8) |
+| Pause before each answer. Can you catch a missing decimal point, a luggage fee and a false duplicate? | Нажмите на паузу до ответа. Заметите пропавшую точку, доплату за багаж и ошибку в поиске дублей? |
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1/157) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai/149) |
 

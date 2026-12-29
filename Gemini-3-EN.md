@@ -34,6 +34,8 @@ E19  order A  refund   30
 
 **Correction · 29 Dec 2026.** One logged response reported $210 but skipped E20, leaving $130 in the listed rows. We described it as an English reply in the video. The prompt hashes conflict with our language labels, so we cannot verify the reply language. Check the arithmetic independently.
 
+[Watch the $80 payment test](https://www.youtube.com/shorts/4Ex0SXI3sPQ)
+
 </details>
 
 ## 01:08 · A train and a suitcase
@@ -62,6 +64,8 @@ D | 2027-01-02 08:58 | $52 | $0
 2. By 08:59, **D at $52** wins. B is late and C arrives a day later.
 3. A costs **$54 with the bag**, $2 more than D. One English Gemini reply chose A for the 08:59 deadline.
 
+[Watch the train fare test](https://www.youtube.com/shorts/GcbHswP33Qs)
+
 </details>
 
 ## 02:12 · Ticket lookup
@@ -73,6 +77,8 @@ D | 2027-01-02 08:58 | $52 | $0
 1. Both answers mark A310 as NONE | NONE.
 2. Both match A301 to R76 and 05-07.
 3. Both match A103 to R84, 05-21 and A130 to R47, 05-16.
+
+[Play all 3 video challenges](https://www.youtube.com/playlist?list=PLAVBG9p3E9Ac)
 
 </details>
 
