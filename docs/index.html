@@ -28,11 +28,13 @@
 #lab01{background:#10353d;color:#fff}
 #quiz{display:block;background:#ffdfac;border-radius:14px;padding:15px 18px;margin:0 0 22px;font-weight:750;text-underline-offset:4px}
 #news{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;padding:8px 2px;margin:-14px 0 18px;font-weight:700;color:#075953;text-underline-offset:4px}#news:before{content:"▶";color:#b63712;font-size:13px}
+.joinwire{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin:0 0 22px;padding:15px 18px;border-radius:16px;background:#10353d;color:#fff}.joinwire span{flex:1 1 275px;line-height:1.35;font-size:16px}.joinwire small{display:block;color:#c2dfdb;font-size:13px;margin-top:4px}.joinwire a{display:inline-block;background:#96f3cd;color:#10353d;border-radius:24px;padding:11px 16px;font-size:15px;font-weight:750;text-decoration:none}.joinwire a:hover{text-decoration:underline}.joinwire a:focus-visible{outline:3px solid #ffcf74;outline-offset:3px}
 </style>
 <header><b>AI FIRST WIRE / LAB</b><button id="toggle">Русский</button></header>
 <h1 id="headline">Check the answer yourself.</h1>
 <p id="intro">Nine free tools. No account or API key. Calculations run in your browser.</p>
 <a id="quiz" href="quiz-en.html">Catch the AI mistake · Can you score 5/5? ↗</a>
+<div class="joinwire"><span><strong id="wireTask">Will AI mix up two order numbers?</strong><small id="wireHint">Free AI news and a quick test in Whale Insider</small></span><a id="wireGroup" href="https://t.me/insiderintelligence1/157">Open Telegram ↗</a></div>
 <noscript><a href="quiz-ru.html" lang="ru">Поймай ошибку ИИ · 5 задач ↗</a></noscript>
 <a id="order17" href="Order-17.html#en">Does AI invent missing numbers? Test Gemini ↗</a>
 <a id="loop" href="Loop.html#en">Why does my GIF pause? Try two loops ↗</a>
@@ -108,6 +110,10 @@ function show(){
  bitnet(r)
  el('extra').href='Basket.html#'+l
  el('lab01').href='Model-Lab-01.html#'+l
+ el('wireTask').textContent=r?'Перепутает ли ИИ два номера заказа?':'Will AI mix up two order numbers?'
+ el('wireHint').textContent=r?'Бесплатные новости ИИ и тест в группе Whale Master':'Free AI news and a quick test in Whale Insider'
+ el('wireGroup').textContent=r?'Открыть Telegram ↗':'Open Telegram ↗'
+ el('wireGroup').href=r?'https://t.me/masterbloggerai/149':'https://t.me/insiderintelligence1/157'
  el('quiz').href='quiz-'+l+'.html'
  el('order17').href='Order-17.html#'+l
  el('order17').textContent=r?'Придумает ли ИИ пропущенное число? Тест Gemini ↗':'Does AI invent missing numbers? Test Gemini ↗'
