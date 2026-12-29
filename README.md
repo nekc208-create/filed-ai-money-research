@@ -5,6 +5,7 @@ AI news from the people building it, with short demos and tests you can repeat.
 
 | English | Русский |
 | --- | --- |
+| [One bit turned 16 into 144. Can you find it?](Bit-Flip.md#english) | [Один бит превратил 16 в 144. Найдёте его?](Bit-Flip.md#ru) |
 | [400 vs 200 tokens/s. Who finishes first? 3 rounds](Speed-Race.md) | [400 против 200 токенов/с. Кто быстрее? Три раунда](Speed-Race.md) |
 | [Claude Enterprise · Why can one month cost $86, $100 or $186?](Claude-Check.md#english) | [Claude Enterprise · Почему за один месяц вышло $86, $100 и $186?](Claude-Check.md#ru) |
 | [12 order labels. Which are duplicates? Try your AI on a real OCR test.](ID-12.md) | [12 этикеток. Где дубли? Проверьте свой ИИ на примере Windows OCR.](ID-12.md) |
