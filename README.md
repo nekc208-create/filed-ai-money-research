@@ -8,6 +8,13 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
 
+## One photo, two answers · Одна картинка, два ответа
+
+[Take the 4-point vision test · Проверить себя и ИИ](MUGS.md)
+
+Which mug would you reorder? Change one detail in your question and the answer should flip.  
+Какую кружку вы бы заказали повторно? Поменяйте одно условие в вопросе и проверьте, поменяет ли ИИ ответ.
+
 ## Did your scanner turn 8.08 into 808? · Где пропала точка?
 
 [Scan Check · English / Русский](AI-First-Wire-Scan-Check.html) → **Download raw file**
