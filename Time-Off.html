@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI First Wire · Time off / Отпуск</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2ec;color:#182b36;font:16px/1.45 system-ui;margin:0}main{max-width:750px;margin:auto;padding:18px}header,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header strong{letter-spacing:2px;font-size:13px}h1{font-size:clamp(25px,5vw,40px);line-height:1.1;letter-spacing:-1px;margin:22px 0 12px}button,input,select{color:inherit;font:inherit;border:1px solid #b9c6c6;border-radius:9px;padding:8px;background:white;min-height:42px;max-width:100%}button{cursor:pointer}button:hover{border-color:#16363a}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b44213;outline-offset:2px}
+#answer{background:#102e36;color:white;border-radius:17px;margin:16px 0;padding:17px}#score{color:#93f7cd;font-size:28px;font-weight:750}#book{margin:6px 0;font-weight:650;color:#ffcb78}#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:12px 0}#grid button{padding:5px 0;position:relative;font-size:18px;font-weight:650}#grid small{display:block;font-size:11px}.off{background:#bef2db}.lock{background:#fad2cc}.pick{background:#ffcf79}.win{box-shadow:inset 0 -4px #146356}#grid span{font-size:13px}p,footer{font-size:14px}footer{border-top:1px solid #b9c6c6;padding-top:12px;margin-top:18px}label{font-size:14px}label>*{display:block;font-size:16px}#example{font-weight:700;color:#8e3217}#next{background:#d7eee7;color:#143337;font-size:14px}#legend{font-weight:600}@media(max-width:390px){main{padding:10px}#grid{gap:3px}#grid button{font-size:16px}}
+</style>
+<main><header><strong>AI FIRST WIRE / LAB</strong><button id="lang">Русский</button></header>
+<h1 id="headline"></h1><div class="tools"><button id="a"></button><button id="b"></button><button id="own"></button></div>
+<p id="example"></p>
+<div class="tools"><label><span id="ml"></span><input id="month" type="month" min="1900-01" max="2100-12" value="2027-01"></label><label><span id="limit"></span><select id="n"></select></label></div>
+<section id="answer" aria-live="polite"><div id="score"></div><div id="range"></div><div id="book"></div><div id="back"></div><div class="line"><small id="count"></small><button id="next"></button></div></section>
+<p id="hint"></p><div id="grid"></div><p id="legend"></p><footer id="foot"></footer></main>
+<script>
+'use strict';
+function best(days,budget){
+ let size=0,choices=[];
+ for(let i=0;i<days.length;i++){
+  let take=[];
+  for(let j=i;j<days.length;j++){
+   if(days[j]===2)break;
+   if(days[j]===0)take.push(j);
+   if(take.length>budget)break;
+   let n=j-i+1;
+   if(n>size){choices=[];size=n}
+   if(n===size)choices.push({i,j,take:take.slice()});
+  }
+ }
+ return choices.sort((a,b)=>a.take.length-b.take.length||a.i-b.i);
+}
+const el=id=>document.getElementById(id),set=(id,s)=>el(id).textContent=s;
+let ru=navigator.language.startsWith('ru'),days=[],offset=0,index=0,mode='a',month='2027-01';
+const tr=(en,r)=>ru?r:en;
+for(let i=0;i<=31;i++)el('n').add(new Option(String(i),String(i)));
+function reset(m){
+ mode=m;index=0;
+ if(m==='own'){
+  if(!/^(19\d\d|20\d\d|2100)-(0[1-9]|1[0-2])$/.test(el('month').value)){el('month').value=month;draw();return}
+  month=el('month').value;
+ }else{month='2027-01';el('month').value=month;el('n').value='2'}
+ let [y,k]=month.split('-').map(Number);offset=(new Date(Date.UTC(y,k-1,1)).getUTCDay()+6)%7;
+ days=Array.from({length:m==='own'?new Date(Date.UTC(y,k,0)).getUTCDate():15},(_,i)=>+( (i+offset)%7>=5 ));
+ if(m!=='own'){days[0]=days[5]=1;if(m==='b')days[4]=2}
+ draw()
+}
+function draw(focus){
+ document.documentElement.lang=ru?'ru':'en';
+ set('lang',tr('Русский','English'));set('headline',tr('How long can you stay off?','Сколько дней можно отдыхать подряд?'));
+ set('a',tr('A · Video puzzle','А · Из ролика'));set('b',tr('B · Work Jan 5','Б · Смена 5 янв.'));set('own',tr('Full month / reset','Весь месяц / сброс'));
+ set('example',mode==='own'?tr('Custom month. Set holidays and shifts yourself.','Свой месяц. Отметьте праздники и смены вручную.'):tr('Fictional schedule · January 1–15, 2027','Учебный график · 1–15 января 2027'));
+ set('ml',tr('Month (resets edits)','Месяц (сброс правок)'));set('limit',tr('Leave days, up to','Дней отпуска, до'));
+ set('hint',tr('Tap any date to cycle through work → off → mandatory shift → work. Gold days are suggested leave.','Нажмите дату для смены статуса. Работа → выходной → обязательная смена → работа. Золотым отмечен предложенный отпуск.'));
+ let all=best(days,Number(el('n').value));index%=all.length||1;
+ let c=all[index],num=i=>i+1;set('score',tr('Consecutive days off · ','Отдых подряд · ')+(c?c.j-c.i+1:0));
+ set('range',c?month+'   /   '+tr('Dates ','Числа ')+(c.i+1)+'–'+(c.j+1):tr('Every day is locked or unavailable.','Свободных дней нет.'));
+ set('book',tr('Request leave on · ','Взять отпуск · ')+(c&&c.take.length?c.take.map(num).join(', '):'—'));
+ set('back',!c?'':c.j===days.length-1?tr('Check the next date outside this window.','Проверьте следующий день за границей периода.'):tr('Back at work on day ','Выход на работу · ')+(c.j+2));
+ set('count',all.length>1?(index+1)+' / '+all.length:'');el('next').hidden=all.length<2;set('next',tr('Next tie →','Другой вариант →'));
+ const grid=el('grid');grid.replaceChildren();
+ for(let day of tr('Mo Tu We Th Fr Sa Su','Пн Вт Ср Чт Пт Сб Вс').split(' ')){let s=document.createElement('span');s.textContent=day;grid.append(s)}
+ for(let k=0;k<offset;k++)grid.append(document.createElement('span'));
+ const labels=tr(['Work','Off','Must work','Leave'],['Работа','Выходной','Смена','Отпуск']);
+ days.forEach((d,i)=>{
+  let b=document.createElement('button'),v=c&&c.take.includes(i)?3:d;
+  b.className=['','off','lock','pick'][v]+(c&&i>=c.i&&i<=c.j?' win':'');b.id='d'+i;
+  b.textContent=String(i+1);b.setAttribute('aria-label',(i+1)+' '+labels[v]);let s=document.createElement('small');s.textContent=tr(['W','O','!','L'],['Р','В','!','О'])[v];b.append(s);
+  b.onclick=()=>{days[i]=(d+1)%3;index=0;mode=mode==='own'?'own':'edited';draw(i)};grid.append(b)
+ });
+ if(focus!==undefined)el('d'+focus).focus();
+ set('legend',tr('W work · O off · ! must work · L leave. Underline = longest break.','Р работа · В выходной · ! обязательная смена · О отпуск. Черта внизу отмечает весь отдых.'));
+ set('foot',tr('Only dates shown count. No official holidays loaded. Use Full month for a fresh Mon–Fri schedule. Ties show fewer leave days first. This page saves and sends nothing.','Учитываются только видимые даты. Официальные праздники не загружаются. «Весь месяц» задаёт пятидневку с нуля. При равной длине сначала показан вариант с меньшим расходом отпуска. Страница ничего не сохраняет и не отправляет.'));
+}
+for(const m of ['a','b','own'])el(m).onclick=()=>reset(m);
+el('month').onchange=()=>reset('own');el('n').onchange=()=>{index=0;draw()};el('lang').onclick=()=>{ru=!ru;draw()};el('next').onclick=()=>{index++;draw()};reset('a')
+</script></html>

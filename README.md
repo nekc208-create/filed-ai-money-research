@@ -3,6 +3,9 @@
 AI news from the people building it, with short demos and tests you can repeat.  
 Новости ИИ от разработчиков, короткие демонстрации и опыты, которые можно повторить.
 
+**[Can 2 leave days buy 10 days off? · Два дня отпуска дают десять дней отдыха?](#time-off)**  
+[Download the offline calendar · Скачать календарь](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Time-Off.html)
+
 **[Seedance 2.0 · Mini vs Fast · Калькулятор дублей](#seedance-20--how-much-per-usable-clip--сколько-стоит-удачный-дубль)**
 
 [AI videos · Видео](#watch-by-topic--выберите-сюжет) · [ChatGPT / Claude / Gemini](#chatgpt-claude-or-gemini--кому-доверить-расчёты) · [DeepSeek](#deepseek--900000-tokens-in-how-much-fits-out--сколько-останется-на-ответ) · [Telegram](#free-on-telegram--бесплатно-в-telegram)
@@ -21,6 +24,39 @@ AI news from the people building it, with short demos and tests you can repeat.
 
 **Telegram tip.** The English group still says *Whale Insider*. Open the AI First Wire welcome message above to skip the old pinned introduction.  
 **Подсказка.** Русская группа пока называется *Whale Master*. Ссылка выше ведёт прямо к подборке об ИИ. Старое закреплённое сообщение относится к прежней тематике.
+
+## Time off
+
+**Beat Gemini before you open the answer · Проверьте себя до подсказки**
+
+[▶ English short](https://youtube.com/shorts/EG6sXse8enA) · [▶ Ролик на русском](https://youtube.com/shorts/S3IBezUUaQE)
+
+You have two days of leave. Maximize your unbroken break within January 1–15, 2027. Weekends, January 1 and January 6 are off. No other holidays. Which dates would you take? What if you have to work on January 5?
+
+У вас два дня отпуска. Как отдыхать дольше всего подряд в пределах 1–15 января 2027 года? Свободны субботы, воскресенья, 1 и 6 января. Других праздников нет. Какие даты выберете? А если 5 января нужно работать?
+
+<details><summary>Check both answers · Открыть оба ответа</summary>
+
+| Scenario · Условие | Leave · Отпуск | Break · Отдых | Back at work · На работу |
+| --- | --- | --- | --- |
+| A · Any workdays / Любые рабочие дни | 4 + 5 | 1–6 | 7 |
+| B · Must work Jan 5 / Смена 5 января | 7 + 8 | 6–10 | 11 |
+
+In two temporary Gemini Auto chats on December 29, 2026, the Russian reply counted January 7 and 8 as workdays but still included them in a ten-day break for A. The English reply got six. Both got five for B. These are two examples, too few to rank languages.
+
+В двух временных чатах Gemini Auto 29 декабря 2026 года ответы разошлись. В варианте А русский ответ включил в десятидневный отдых рабочие 7 и 8 января, английский дал верные шесть дней. В варианте Б оба дали пять. Двух ответов мало для сравнения языков.
+
+[Calendar on Telegram](https://t.me/insiderintelligence1/184) · [Календарь в Telegram](https://t.me/masterbloggerai/178)
+
+</details>
+
+[**Download Time-Off.html · Скачать календарь**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Time-Off.html)
+
+Open the file in your browser. Pick **Full month**, set your leave budget, then tap dates to change your shifts. The underline shows the longest break. Try the next tie before you book. No personal data entry, network or account required.
+
+Откройте файл в браузере. Нажмите **Весь месяц**, задайте запас отпуска и нажатием на даты отметьте свои смены. Подчёркнут весь период отдыха. Если решений несколько, их можно пролистать. Работает без сети, регистрации и личных данных.
+
+*Fictional example · Учебный график. Only visible dates count · Учитываются только видимые даты. AI-assisted · Создано с помощью ИИ.*
 
 ## Free on Telegram · Бесплатно в Telegram
 
