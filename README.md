@@ -8,6 +8,16 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
 
+## What costs more, the question or the answer? · Что дороже, вопрос или ответ?
+
+[Download the offline calculator · Скачать калькулятор](token-cost.html) — **Download raw file** ↓ → open the HTML in a browser / откройте HTML в браузере.
+
+| English | Русский |
+| --- | --- |
+| [Watch the 23-second example](https://www.youtube.com/shorts/JjpV5LhrFik) · Try 10M input and 2M output tokens at $1.50 and $7.50 per million. Which side costs more? | [Посмотреть пример](https://www.youtube.com/shorts/WhmMWC-QyTM) · Возьмите 10 млн токенов на входе и 2 млн на выходе по $1,50 и $7,50 за миллион. Какая часть обойдётся дороже? |
+
+[Google · Gemini 3.8 Flash Standard API](https://aistudio.google.com/docs/models/gemini-3.8-flash) · 29 Dec 2026 · Example for 1 Jan 2027 / Пример на 1 января 2027. Enter your actual rates / Подставьте свои цены.
+
 ## Can your AI read a receipt without losing a cent?
 
 **29 December 2026** · Our sample has 12 amounts. Windows OCR read every line of the Russian sheet and still lost 15 cents. Can you find both errors before your model does?
