@@ -11,6 +11,34 @@ AI news from the people building it, with short demos and tests you can repeat.
 **Telegram tip.** The English group still says *Whale Insider*. Open the AI First Wire welcome message above to skip the old pinned introduction.  
 **Подсказка.** Русская группа пока называется *Whale Master*. Ссылка выше ведёт прямо к подборке об ИИ. Старое закреплённое сообщение относится к прежней тематике.
 
+## Seedance 2.0 · How much per usable clip? · Сколько стоит удачный дубль?
+
+[**Download the offline calculator · Скачать калькулятор**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Seedance.html)  
+Open the HTML file in a browser and try 6 vs 7 takes. No API key needed.  
+Откройте HTML в браузере. Сравните 6 и 7 попыток, затем подставьте свои числа. Ключ не нужен.
+
+| English | Русский |
+| --- | --- |
+| [Watch the retake challenge](https://youtube.com/shorts/jTWrbyhoPZQ) | [Смотреть задачу про седьмой дубль](https://youtube.com/shorts/uxcb2K-pp1M) |
+| [Compare generation times](https://t.me/insiderintelligence1/165) | [Сравнить скорость генерации](https://t.me/masterbloggerai/159) |
+
+<details><summary>Quick answer · Ответ без скачивания</summary>
+
+Four usable clips each · По четыре удачных клипа у каждой модели
+
+| Model · Модель | Attempts · Попытки | USD total · Всего | USD per keeper · За удачный клип |
+| --- | ---: | ---: | ---: |
+| Mini | 6 | 4.50 | 1.125 |
+| Fast | 4 | 4.80 | 1.20 |
+| Mini | 7 | 5.25 | 1.3125 |
+
+One more Mini take flips the result. Only compare clips that meet the same quality bar.  
+Ещё одна попытка Mini меняет победителя. Заранее решите, какие дефекты неприемлемы для обеих моделей.
+
+[Runway Dev](https://docs.dev.runwayml.com/guides/pricing/) · 5 s · 720p · 28 Dec 2026 · AI-assisted examples before tax · Учебные примеры с помощью ИИ без налогов.
+
+</details>
+
 ## Claude 2× · 29 Dec 2026 · 29 декабря 2026
 
 **Which limit stops you first?** Your five-hour bar shows 80% used and your weekly bar shows 94%. One task normally adds 10 and 4 percentage points respectively. How many identical tasks fit before either bar resets?
