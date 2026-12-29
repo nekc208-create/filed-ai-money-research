@@ -23,10 +23,13 @@
 #clipsTitle{font:700 13px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;margin:0 0 20px}
 #extra,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
 #lab01{background:#10353d;color:#fff}
+#quiz{display:block;background:#ffdfac;border-radius:14px;padding:15px 18px;margin:0 0 22px;font-weight:750;text-underline-offset:4px}
 </style>
 <header><b>AI FIRST WIRE / LAB</b><button id="toggle">Русский</button></header>
 <h1 id="headline">Check the answer yourself.</h1>
 <p id="intro">Six free tools. No account or API key. Calculations run in your browser.</p>
+<a id="quiz" href="quiz-en.html">Catch the AI mistake · Can you score 5/5? ↗</a>
+<noscript><a href="quiz-ru.html" lang="ru">Поймай ошибку ИИ · 5 задач ↗</a></noscript>
 <h2 id="clipsTitle">Video challenges · YouTube Shorts</h2>
 <nav id="clips" aria-labelledby="clipsTitle"></nav>
 <a id="lab01" href="Model-Lab-01.html#en">Can your AI score 9/9? Try three tasks in your browser ↗</a>
@@ -87,6 +90,8 @@ function show(){
  bitnet(r)
  el('extra').href='Basket.html#'+l
  el('lab01').href='Model-Lab-01.html#'+l
+ el('quiz').href='quiz-'+l+'.html'
+ el('quiz').textContent=r?'Поймай ошибку ИИ · Наберёте 5 из 5? ↗':'Catch the AI mistake · Can you score 5/5? ↗'
  el('lab01').textContent=r?'Ваш ИИ наберёт 9 из 9? Три задачи прямо в браузере ↗':'Can your AI score 9/9? Try three tasks in your browser ↗'
  el('extra').textContent=r?'Бонус · Как товар за $2 экономит $5,20? Проверить корзину ↗':'Bonus · Can a $2 item save you $5.20? Check your cart ↗'
  document.documentElement.lang=l
