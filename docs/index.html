@@ -27,12 +27,14 @@
 #extra,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
 #lab01{background:#10353d;color:#fff}
 #quiz{display:block;background:#ffdfac;border-radius:14px;padding:15px 18px;margin:0 0 22px;font-weight:750;text-underline-offset:4px}
+#news{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;padding:8px 2px;margin:-14px 0 18px;font-weight:700;color:#075953;text-underline-offset:4px}#news:before{content:"▶";color:#b63712;font-size:13px}
 </style>
 <header><b>AI FIRST WIRE / LAB</b><button id="toggle">Русский</button></header>
 <h1 id="headline">Check the answer yourself.</h1>
 <p id="intro">Six free tools. No account or API key. Calculations run in your browser.</p>
 <a id="quiz" href="quiz-en.html">Catch the AI mistake · Can you score 5/5? ↗</a>
 <noscript><a href="quiz-ru.html" lang="ru">Поймай ошибку ИИ · 5 задач ↗</a></noscript>
+<a id="news" href="https://www.youtube.com/playlist?list=PLRczANj5WgGQ">AI news on YouTube · Models and prices ↗</a><noscript><a lang="ru" href="https://www.youtube.com/playlist?list=PLJAzvzOgGWUc">Новости ИИ на YouTube ↗</a></noscript>
 <h2 id="clipsTitle">Video challenges · YouTube Shorts</h2>
 <nav id="clips" aria-labelledby="clipsTitle">
 <a href="watch-en.html">14 AI video answers · English</a><a href="watch-ru.html" lang="ru">14 видеоответов на русском</a>
@@ -104,6 +106,8 @@ function show(){
  el('extra').href='Basket.html#'+l
  el('lab01').href='Model-Lab-01.html#'+l
  el('quiz').href='quiz-'+l+'.html'
+ el('news').href='https://www.youtube.com/playlist?list='+(r?'PLJAzvzOgGWUc':'PLRczANj5WgGQ')
+ el('news').textContent=r?'Новости ИИ на YouTube · Модели и цены ↗':'AI news on YouTube · Models and prices ↗'
  el('catalog').href='watch-'+l+'.html'
  el('catalog').textContent=r?'14 видеоответов по темам и RSS на русском ↗':'14 video answers by topic + English RSS ↗'
  el('quiz').textContent=r?'Поймай ошибку ИИ · Наберёте 5 из 5? ↗':'Catch the AI mistake · Can you score 5/5? ↗'
