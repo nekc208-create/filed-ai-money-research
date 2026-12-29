@@ -3,6 +3,9 @@
 AI news from the people building it, with short demos and tests you can repeat.  
 Новости ИИ от разработчиков, короткие демонстрации и опыты, которые можно повторить.
 
+**[Open all six tools in your browser ↗](https://nekc208-create.github.io/filed-ai-money-research/#en)** · No download or API key needed.  
+**[Открыть шесть инструментов в браузере ↗](https://nekc208-create.github.io/filed-ai-money-research/#ru)** · Без скачивания и ключей API.
+
 **[Can 2 leave days buy 10 days off? · Два дня отпуска дают десять дней отдыха?](#time-off)**  
 [Download the offline calendar · Скачать календарь](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Time-Off.html)
 
