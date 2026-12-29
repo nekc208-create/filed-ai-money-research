@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://nekc208-create.github.io/filed-ai-money-research/wire-en.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Hold a paper cup. Now squeeze a little harder. Could a camera tell the difference?</title>
+      <link>https://t.me/insiderintelligence1/214</link>
+      <guid>https://t.me/insiderintelligence1/214</guid>
+      <pubDate>Tue, 29 Dec 2026 14:04:14 GMT</pubDate>
+      <description>In TouchOrPose, researchers paired frames where the fingers looked almost alike. The question was simple. Which frame showed more pressure? A glove with 217 sensing cells supplied the answer.&lt;br/&gt;&lt;br/&gt;TouchAnything scored 74.7% on average. A method using only the estimated hand pose scored 55.2%.&lt;br/&gt;&lt;br/&gt;Next time you see a robot pick up something fragile, look for a pressure reading alongside the video. Copying the shape of a grip is only part of handling an object gently.&lt;br/&gt;&lt;br/&gt;The cup is our example. Ranking two frames by pressure tells you nothing precise about the force in newtons.&lt;br/&gt;&lt;br/&gt;December 28 preprint, Figure 3 and section 4.1.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · AI-assisted.&lt;br/&gt;&lt;a href="https://arxiv.org/html/2612.44071v1"&gt;https://arxiv.org/html/2612.44071v1&lt;/a&gt;</description>
+    </item>
+    <item>
       <title>Leave reasoning effort unset. What does your local AI get?</title>
       <link>https://t.me/insiderintelligence1/212</link>
       <guid>https://t.me/insiderintelligence1/212</guid>

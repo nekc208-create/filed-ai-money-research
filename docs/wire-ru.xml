@@ -7,6 +7,13 @@
     <language>ru</language>
     <atom:link href="https://nekc208-create.github.io/filed-ai-money-research/wire-ru.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Вы держите бумажный стаканчик. Теперь чуть сильнее сожмите пальцы. Заметит ли это камера?</title>
+      <link>https://t.me/masterbloggerai/207</link>
+      <guid>https://t.me/masterbloggerai/207</guid>
+      <pubDate>Tue, 29 Dec 2026 14:04:11 GMT</pubDate>
+      <description>В эксперименте TouchOrPose нейросети сравнивали два кадра с похожим положением пальцев. Где нажали сильнее? Правильный ответ знали по показаниям перчатки с 217 датчиками давления.&lt;br/&gt;&lt;br/&gt;В среднем TouchAnything набрала 74,7% за такие сравнения. У метода, который опирался только на оценку позы кисти, — 55,2%.&lt;br/&gt;&lt;br/&gt;Зачем это знать? Когда робот на видео берёт стакан, видна поза пальцев. А вот насколько бережно он держит стакан, по одной картинке судить трудно.&lt;br/&gt;&lt;br/&gt;Стакан — наш пример. Авторы проверяли, какой нажим сильнее. Точную силу в ньютонах этот результат не даёт.&lt;br/&gt;&lt;br/&gt;Препринт от 28 декабря. Рисунок 3 и раздел 4.1.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · С помощью ИИ.&lt;br/&gt;&lt;a href="https://arxiv.org/html/2612.44071v1"&gt;https://arxiv.org/html/2612.44071v1&lt;/a&gt;</description>
+    </item>
+    <item>
       <title>Что выберет локальный ИИ, если оставить «усилие» без настройки?</title>
       <link>https://t.me/masterbloggerai/205</link>
       <guid>https://t.me/masterbloggerai/205</guid>
