@@ -8,6 +8,13 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
 
+## 9 vs 181 · Can AI find the missing ticket? / Заметит ли ИИ пропавшую заявку?
+
+[English challenge](R47-EN.md) · [Тест на русском](R47-RU.md)
+
+Two copyable prompts, four checks, one hidden answer key. No installation or private files needed.  
+Два готовых запроса, четыре проверки и скрытый ключ. Ничего устанавливать или загружать из личных документов не нужно.
+
 ## What costs more, the question or the answer? · Что дороже, вопрос или ответ?
 
 [Download the offline calculator · Скачать калькулятор](token-cost.html) — **Download raw file** ↓ → open the HTML in a browser / откройте HTML в браузере.
