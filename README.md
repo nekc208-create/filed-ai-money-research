@@ -8,6 +8,10 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
 
+## Keep the matching file · Проверьте вторую часть Qwen4
+
+[Windows · Check before downloading 11.52 GB again / Как избежать повторной загрузки 11,52 ГБ](QWEN-CHECK.md)
+
 ## One photo, two answers · Одна картинка, два ответа
 
 [Take the 4-point vision test · Проверить себя и ИИ](MUGS.md)
