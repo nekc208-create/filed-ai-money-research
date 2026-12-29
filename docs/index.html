@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI First Wire • Free AI calculators and tests · Калькуляторы и тесты ИИ</title>
+<link rel="canonical" href="https://nekc208-create.github.io/filed-ai-money-research/">
+<link rel="alternate" type="application/atom+xml" title="AI First Wire · English" href="https://www.youtube.com/feeds/videos.xml?playlist_id=PLTQCDgEePqoY">
+<link rel="alternate" type="application/atom+xml" title="AI First Wire · Русский" href="https://www.youtube.com/feeds/videos.xml?playlist_id=PLHu2Z_8RAEtI">
 <meta name="description" content="Compare AI video costs, check a scanned receipt or test an AI calendar. Six interactive tools in English and Russian. No sign-in or API key.">
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 35px;max-width:1180px;background:#f5f4ee;color:#122c32;font:17px/1.45 system-ui}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #a0b2ad;letter-spacing:.05em;font-size:14px}b:before{content:"◢";color:#eb5324;margin-right:9px}button{background:transparent;font:inherit;cursor:pointer;padding:6px 13px;border-radius:30px;color:inherit;border:1px solid}h1{font-size:clamp(36px,5.5vw,70px);letter-spacing:-.05em;line-height:1.06;margin:.7em 0 .3em;max-width:17em}p{margin:0 0 28px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr));gap:14px}a{color:inherit}main a{text-decoration:none;display:flex;flex-direction:column;padding:24px;background:white;border:1px solid #d3dbd7;border-radius:19px;transition:transform .16s}main a:first-child{background:#11363e;color:white}main a:nth-child(2){background:#fbd39f}main a:hover{transform:translateY(-3px);border-color:#eb5324}main a:focus-visible,button:focus-visible{outline:3px solid #d94912;outline-offset:3px}.row{font:600 14px system-ui;letter-spacing:.035em}.row span{font-size:24px}strong{margin:32px 0 12px;font-size:25px;letter-spacing:-.035em;line-height:1.14}small{font-size:15px}footer{margin:28px 0;font-size:14px}footer a{font-weight:650}
@@ -31,7 +34,10 @@
 <a id="quiz" href="quiz-en.html">Catch the AI mistake · Can you score 5/5? ↗</a>
 <noscript><a href="quiz-ru.html" lang="ru">Поймай ошибку ИИ · 5 задач ↗</a></noscript>
 <h2 id="clipsTitle">Video challenges · YouTube Shorts</h2>
-<nav id="clips" aria-labelledby="clipsTitle"></nav>
+<nav id="clips" aria-labelledby="clipsTitle">
+<a href="watch-en.html">14 AI video answers · English</a><a href="watch-ru.html" lang="ru">14 видеоответов на русском</a>
+</nav>
+<p><a id="catalog" href="watch-en.html">All 14 video answers by topic + RSS ↗</a></p>
 <a id="lab01" href="Model-Lab-01.html#en">Can your AI score 9/9? Try three tasks in your browser ↗</a>
 <a id="extra" href="Basket.html#en">Bonus · Can a $2 item save you $5.20? ↗</a>
 <details id="bit">
@@ -44,7 +50,14 @@
 <small id="evidence"></small>
 <div class="row"><a href="https://github.com/ggml-org/llama.cpp/pull/36177" id="paper"></a><a id="free"></a></div>
 </details>
-<main id="tools"></main>
+<main id="tools">
+<a href="Seedance.html">Seedance · Compare video costs</a>
+<a href="Time-Off.html">Calendar · Check vacation dates</a>
+<a href="AI-First-Wire-Scan-Check.html">OCR · Check receipt totals</a>
+<a href="token-cost.html">Gemini · Calculate API cost</a>
+<a href="context-1214.html">DeepSeek · Estimate context space</a>
+<a href="AI-First-Wire-Speed.html">llama.cpp · Estimate time saved</a>
+</main>
 <noscript>Enable JavaScript to use the tools. Для работы инструментов нужен JavaScript.</noscript>
 <footer><a id="watch" href="https://www.youtube.com/@AIFirstWire/shorts">Watch the demos ↗</a><a id="source" href="https://github.com/nekc208-create/filed-ai-money-research">Sources &amp; downloads ↗</a><span id="date">AI-assisted · 29 Dec 2026</span></footer>
 <script>
@@ -91,6 +104,8 @@ function show(){
  el('extra').href='Basket.html#'+l
  el('lab01').href='Model-Lab-01.html#'+l
  el('quiz').href='quiz-'+l+'.html'
+ el('catalog').href='watch-'+l+'.html'
+ el('catalog').textContent=r?'14 видеоответов по темам и RSS на русском ↗':'14 video answers by topic + English RSS ↗'
  el('quiz').textContent=r?'Поймай ошибку ИИ · Наберёте 5 из 5? ↗':'Catch the AI mistake · Can you score 5/5? ↗'
  el('lab01').textContent=r?'Ваш ИИ наберёт 9 из 9? Три задачи прямо в браузере ↗':'Can your AI score 9/9? Try three tasks in your browser ↗'
  el('extra').textContent=r?'Бонус · Как товар за $2 экономит $5,20? Проверить корзину ↗':'Bonus · Can a $2 item save you $5.20? Check your cart ↗'
