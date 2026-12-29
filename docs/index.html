@@ -21,13 +21,15 @@
 #clips a:hover,#clips a:focus-visible{border-color:#b63712;outline:2px solid #b63712;outline-offset:1px}
 #clips a:first-child{background:#ffdfb6;border-color:#d79754}
 #clipsTitle{font:700 13px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;margin:0 0 20px}
-#extra{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
+#extra,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
+#lab01{background:#10353d;color:#fff}
 </style>
 <header><b>AI FIRST WIRE / LAB</b><button id="toggle">Русский</button></header>
 <h1 id="headline">Check the answer yourself.</h1>
 <p id="intro">Six free tools. No account or API key. Calculations run in your browser.</p>
 <h2 id="clipsTitle">Video challenges · YouTube Shorts</h2>
 <nav id="clips" aria-labelledby="clipsTitle"></nav>
+<a id="lab01" href="Model-Lab-01.html#en">Can your AI score 9/9? Try three tasks in your browser ↗</a>
 <a id="extra" href="Basket.html#en">Bonus · Can a $2 item save you $5.20? ↗</a>
 <details id="bit">
 <summary id="bitTitle">BitNet · What happens if you remove one setting?</summary>
@@ -84,6 +86,8 @@ function show(){
  if(direct)el('bit').open=true
  bitnet(r)
  el('extra').href='Basket.html#'+l
+ el('lab01').href='Model-Lab-01.html#'+l
+ el('lab01').textContent=r?'Ваш ИИ наберёт 9 из 9? Три задачи прямо в браузере ↗':'Can your AI score 9/9? Try three tasks in your browser ↗'
  el('extra').textContent=r?'Бонус · Как товар за $2 экономит $5,20? Проверить корзину ↗':'Bonus · Can a $2 item save you $5.20? Check your cart ↗'
  document.documentElement.lang=l
  el('toggle').textContent=r?'English':'Русский'
