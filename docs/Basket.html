@@ -3,7 +3,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coupon vs free shipping · Скидка или доставка · AI First Wire</title>
 <meta name="description" content="Check an AI shopping answer. Compare the coupon, shipping fee and optional extras in your browser.">
+<link rel="canonical" href="https://nekc208-create.github.io/filed-ai-money-research/Basket.html">
+<meta property="og:url" content="https://nekc208-create.github.io/filed-ai-money-research/Basket.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Add $2, pay $5.20 less? · Как сэкономить $5,20 с покупкой за $2?">
+<meta property="og:description" content="Test Gemini’s answer on a $54 cart. Проверьте ответ Gemini на примере двух правил доставки.">
+<meta property="og:image" content="https://nekc208-create.github.io/filed-ai-money-research/basket-cost.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="10% off, $50 shipping threshold after discount. $55.60 vs $50.40.">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>main,#detail,#lang,#share,footer a{display:none}article[lang]{display:block!important}</style></noscript>
 <style>
+html[lang=ru] article[lang=en],html[lang=en] article[lang=ru]{display:none}
+article{margin:14px 0}article p{max-width:68ch}#shared{overflow-wrap:anywhere}
 *{box-sizing:border-box}body{margin:0 auto;padding:0 4vw 34px;max-width:1050px;background:#f5f4ee;color:#102f36;font:17px/1.45 system-ui}
 header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:20px 0;font-size:15px}
 a{color:inherit;text-underline-offset:4px;font-weight:650}button,input{font:inherit;color:inherit;border:1px solid #98aaa6;border-radius:12px;background:white;padding:10px;min-height:46px}button{cursor:pointer}
@@ -25,7 +38,7 @@ summary{cursor:pointer;font-weight:700}#rules{max-width:81ch;font-size:15px}#res
 </style></head><body>
 <header><a id="home" href="index.html">← AI FIRST WIRE / LAB</a><button id="lang">Русский</button></header>
 <h1 id="question"></h1><p id="intro"></p>
-<noscript>Enable JavaScript to calculate. Для расчёта включите JavaScript.</noscript>
+<noscript>Enable JavaScript to change the prices. Для изменения цен включите JavaScript.</noscript>
 <main>
 <section id="inputs">
 <label><span id="l0"></span><input inputmode="decimal" value="54" maxlength="9"></label>
@@ -41,6 +54,17 @@ summary{cursor:pointer;font-weight:700}#rules{max-width:81ch;font-size:15px}#res
 <section id="detail"><details><summary id="why"></summary><p id="legend"></p><table><thead id="head"></thead><tbody id="body"></tbody></table></details></section>
 <p id="rules"></p>
 <p id="test"></p>
+<button id="share" type="button"></button><small id="shared" role="status"></small>
+<article lang="ru"><details><summary>Пример Gemini · Зачем добавлять товар за $2, если корзина уже стоит $54?</summary>
+<p>В нашей задаче доставка стоит $7, а от $50 она бесплатна. Купон даёт скидку 10% на всё. Можно взять ещё один товар за $1, $2 или $5. Сначала проверьте, когда магазин сравнивает сумму с порогом.</p>
+<p><b>После скидки.</b> Купон уменьшает $54 до $48,60. С доставкой выходит $55,60. Даже с добавкой за $1 получится всего $49,50 до доставки. А с товаром за $2 сумма после скидки составит $56 × 0,90 = <b>$50,40</b>. Доставка бесплатна. Это на $5,20 дешевле заказа с купоном без добавки и на $3,60 дешевле исходного заказа без купона.</p>
+<p><b>До скидки.</b> Исходные $54 уже дают бесплатную доставку. Берите купон без добавки и платите <b>$48,60</b>.</p>
+<p>Это учебный пример. <a href="https://t.me/masterbloggerai/190">Разбор ответа Gemini</a> · <a href="https://www.youtube.com/shorts/ib8Yc91NVwQ">Другая задача про билет с багажом</a></p></details></article>
+<article lang="en"><details><summary>Gemini example · Why add a $2 item to a $54 cart?</summary>
+<p>Shipping costs $7, but it’s free from $50. A 10% coupon covers the whole order. You can add one item for $1, $2 or $5. The key is when the store checks the threshold.</p>
+<p><b>After the discount.</b> The coupon takes $54 down to $48.60. Shipping brings the bill to $55.60. A $1 extra still leaves you short at $49.50 before shipping. Add the $2 item instead and you pay $56 × 0.90 = <b>$50.40</b> with free shipping. You save $5.20 compared with using the coupon alone, or $3.60 compared with the original order without a coupon.</p>
+<p><b>Before the discount.</b> Your original $54 already qualifies. Use the coupon, skip the extra and pay <b>$48.60</b>.</p>
+<p>Illustrative prices. <a href="https://t.me/insiderintelligence1/196">Gemini walkthrough</a> · <a href="https://www.youtube.com/shorts/GcbHswP33Qs">Try the train fare challenge</a></p></details></article>
 <footer><a id="video"></a><a id="tg"></a><small>AI First Wire · 29 Dec 2026 · AI-assisted</small></footer>
 <script>
 'use strict'
@@ -99,6 +123,8 @@ function show(){
  document.documentElement.lang=ru?'ru':'en'
  el('home').href='index.html#'+(ru?'ru':'en')
  el('lang').textContent=t('English','Русский')
+ el('share').textContent=t('Поделиться примером без моих данных','Share example without my inputs')
+ el('shared').textContent=''
  el('question').textContent=t('Купон сделает заказ дороже?','Could a coupon cost you more?')
  el('intro').textContent=t('Проверьте оба правила доставки. Введите суммы в одной валюте. Данные остаются в браузере.','Compare both shipping rules. Use one currency throughout. Your entries stay in this browser.')
  const labels=ru?['Корзина','Скидка, %','Порог для доставки за 0','Доставка ниже порога']:['Cart subtotal','Discount, %','Free shipping from','Shipping below threshold']
@@ -118,5 +144,16 @@ function show(){
 el('lang').onclick=()=>{location.hash=ru?'en':'ru'}
 el('reset').onclick=()=>{inputs.forEach(f=>f.value=f.defaultValue);update()}
 inputs.forEach(f=>f.oninput=update)
+el('share').onclick=async()=>{
+ const url=document.querySelector('link[rel=canonical]').href+(ru?'#ru':'#en')
+ const status=el('shared')
+ status.textContent=''
+ if(navigator.share){
+  try{await navigator.share({url});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);status.textContent=t('Ссылка на пример скопирована','Example link copied')}
+ catch{status.textContent=url}
+}
 onhashchange=show;show()
 </script></body></html>
