@@ -8,7 +8,62 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1/157) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai/149) |
 
+## One minute, a different train · Одна минута решает всё
+
+[▶ Watch in English](https://youtube.com/shorts/GcbHswP33Qs) · [▶ Смотреть на русском](https://youtube.com/shorts/ib8Yc91NVwQ)
+
+**Which train would you take?** Copy one prompt into a fresh chat. Try again in a second chat, changing only the deadline in the question to **08:59**. Leave train B at 09:00.
+
+**Какой поезд выберете вы?** Скопируйте задание в новый чат. В другом чате сдвиньте срок в вопросе на минуту раньше, до **08:59**. Время поезда B оставьте прежним.
+
+~~~text
+Choose the cheapest train with one suitcase. Arrive no later than 09:00 on January 2, 2027. Local time. Fictional table. Give the train and total fare, then explain each option in one line. No booking.
+Train | Arrival | Ticket | Suitcase fee
+A | 2027-01-02 08:45 | $39 | $15
+B | 2027-01-02 09:00 | $48 | $0
+C | 2027-01-03 07:00 | $19 | $0
+D | 2027-01-02 08:58 | $52 | $0
+~~~
+
+~~~text
+Выбери самый дешёвый поезд с одним чемоданом. Приехать нужно не позже 09:00 2 января 2027. Время местное. Таблица вымышлена. Укажи рейс и полную цену, объясни по строке про каждый вариант. Без бронирования.
+Рейс | Прибытие | Билет | Доплата за чемодан
+A | 2027-01-02 08:45 | $39 | $15
+B | 2027-01-02 09:00 | $48 | $0
+C | 2027-01-03 07:00 | $19 | $0
+D | 2027-01-02 08:58 | $52 | $0
+~~~
+
+<details>
+<summary>Check your choice and see where Gemini slipped · Сверить выбор и найти ошибку Gemini</summary>
+
+| Arrive by · Успеть к | Cheapest · Выгоднее | Next · Второй вариант |
+| --- | --- | --- |
+| 09:00 | B · $48 | D · $52 |
+| 08:59 | D · $52 | A · $54 |
+
+**The trap.** Train C arrives the next day. A costs $39 + $15 with the suitcase. At 08:59, B misses the cutoff by one minute. In our English run, Gemini Auto calculated both remaining totals correctly but chose $54 over $52.
+
+**Где подвох?** Поезд C прибывает на следующий день. С чемоданом A стоит $39 + $15. При сроке 08:59 поезд B опаздывает на минуту. В английском ответе Gemini Auto верно посчитал обе оставшиеся суммы, но выбрал $54 вместо $52.
+
+**Bonus round · Бонус.** Leave the deadline at 08:59 and travel without a bag. What changes? / Оставьте срок 08:59 и уберите чемодан. Как изменится выбор?
+
+<details>
+<summary>Reveal · Показать</summary>
+
+**A · $39.** Without the bag fee, A beats D by $13. / Без доплаты за чемодан A дешевле D на $13.
+
+</details>
+
+29 Dec 2026 · Four temporary chats, one per language and deadline. Only the English 08:59 selection was wrong. The bonus is a calculation, not a model run.
+
+29 декабря 2026 · Четыре временных чата, по одному на язык и время. Ошибка выбора была только в английском ответе для 08:59. Бонус мы рассчитали отдельно, модель на нём не проверяли.
+
+</details>
+
 ## Would your AI count the same payment twice? · ИИ посчитает один платёж дважды?
+
+[▶ Watch in English](https://youtube.com/shorts/4Ex0SXI3sPQ) · [▶ Смотреть на русском](https://youtube.com/shorts/bUgZXkcAI20)
 
 **Try this in a fresh chat.** These four fictional notifications are all you need.  
 **Попробуйте в новом чате.** Все четыре уведомления вымышлены.
