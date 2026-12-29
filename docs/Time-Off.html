@@ -4,13 +4,15 @@
 <style>
 *{box-sizing:border-box}body{background:#f5f2ec;color:#182b36;font:16px/1.45 system-ui;margin:0}main{max-width:750px;margin:auto;padding:18px}header,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header strong{letter-spacing:2px;font-size:13px}h1{font-size:clamp(25px,5vw,40px);line-height:1.1;letter-spacing:-1px;margin:22px 0 12px}button,input,select{color:inherit;font:inherit;border:1px solid #b9c6c6;border-radius:9px;padding:8px;background:white;min-height:42px;max-width:100%}button{cursor:pointer}button:hover{border-color:#16363a}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b44213;outline-offset:2px}
 #answer{background:#102e36;color:white;border-radius:17px;margin:16px 0;padding:17px}#score{color:#93f7cd;font-size:28px;font-weight:750}#book{margin:6px 0;font-weight:650;color:#ffcb78}#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:12px 0}#grid button{padding:5px 0;position:relative;font-size:18px;font-weight:650}#grid small{display:block;font-size:11px}.off{background:#bef2db}.lock{background:#fad2cc}.pick{background:#ffcf79}.win{box-shadow:inset 0 -4px #146356}#grid span{font-size:13px}p,footer{font-size:14px}footer{border-top:1px solid #b9c6c6;padding-top:12px;margin-top:18px}label{font-size:14px}label>*{display:block;font-size:16px}#example{font-weight:700;color:#8e3217}#next{background:#d7eee7;color:#143337;font-size:14px}#legend{font-weight:600}@media(max-width:390px){main{padding:10px}#grid{gap:3px}#grid button{font-size:16px}}
+#labhome{padding-left:16px}.feb{margin-top:16px;background:#e1ebe6;border-radius:14px;padding:14px}.feb .tools{justify-content:flex-start;margin:10px 0}.feb button{font-size:15px;font-weight:600}.feb button[aria-pressed=true]{background:#103a40;color:white}#share{background:transparent;border-color:#537571}#manual{width:100%}#more{display:inline-block;color:#084f54;padding:12px 0;font-weight:650}#safe{display:block;font-size:13px}
 </style><nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0"><a style="color:inherit;font:600 14px system-ui" id="labhome" href="index.html">← AI First Wire</a><small style="font:12px system-ui">29 DEC 2026</small></nav><script>document.getElementById('labhome').href='index.html'+(location.hash==='#ru'?'#ru':location.hash==='#en'?'#en':'')</script>
 <main><header><strong>AI FIRST WIRE / LAB</strong><button id="lang">Русский</button></header>
 <h1 id="headline"></h1><div class="tools"><button id="a"></button><button id="b"></button><button id="own"></button></div>
+<section class="feb"><strong id="challenge"></strong><div class="tools"><button id="four"></button><button id="five"></button><button id="share"></button></div><small id="safe" role="status"></small><input id="manual" hidden readonly></section>
 <p id="example"></p>
 <div class="tools"><label><span id="ml"></span><input id="month" type="month" min="1900-01" max="2100-12" value="2027-01"></label><label><span id="limit"></span><select id="n"></select></label></div>
 <section id="answer" aria-live="polite"><div id="score"></div><div id="range"></div><div id="book"></div><div id="back"></div><div class="line"><small id="count"></small><button id="next"></button></div></section>
-<p id="hint"></p><div id="grid"></div><p id="legend"></p><footer id="foot"></footer></main>
+<p id="hint"></p><div id="grid"></div><p id="legend"></p><a id="more" rel="noopener noreferrer" target="_blank"></a><footer id="foot"></footer></main>
 <script>
 'use strict';
 function best(days,budget){
@@ -29,7 +31,7 @@ function best(days,budget){
  return choices.sort((a,b)=>a.take.length-b.take.length||a.i-b.i);
 }
 const el=id=>document.getElementById(id),set=(id,s)=>el(id).textContent=s;
-let ru=(location.hash==='#ru'||(location.hash!=='#en'&&navigator.language.toLowerCase().startsWith('ru'))),days=[],offset=0,index=0,mode='a',month='2027-01';
+const febLink=/^#feb-(ru|en)$/.test(location.hash);let ru=febLink?location.hash==="#feb-ru":(location.hash==='#ru'||(location.hash!=='#en'&&navigator.language.toLowerCase().startsWith('ru'))),days=[],offset=0,index=0,mode='a',month='2027-01';
 const tr=(en,r)=>ru?r:en;
 for(let i=0;i<=31;i++)el('n').add(new Option(String(i),String(i)));
 function reset(m){
@@ -45,6 +47,16 @@ function reset(m){
 }
 function draw(focus){
  document.documentElement.lang=ru?'ru':'en';
+ const lang=ru?'ru':'en';
+ el('labhome').href='index.html#'+lang;
+ set('challenge',tr('February 2027 · Can one extra day buy you three?','Февраль 2027 · Как получить три дня отдыха за один день отпуска?'));
+ set('four',tr('4 days of leave','4 дня отпуска'));set('five',tr('5 days of leave','5 дней отпуска'));
+ set('share',tr('Copy puzzle link','Скопировать задачу'));
+ set('safe',tr('Only the February example is shared. Presets reset your edits.','В ссылке только пример февраля. Кнопки 4 и 5 сбросят ваши правки.'));
+ el('manual').hidden=true;
+ for(const [id,n] of [['four',4],['five',5]])el(id).setAttribute('aria-pressed',String(mode==='own'&&month==='2027-02'&&Number(el('n').value)===n&&days.every((v,i)=>v===+(i%7>=5))));
+ el('more').href=ru?'https://t.me/masterbloggerai/184':'https://t.me/insiderintelligence1/190';
+ set('more',tr('See the solution and more AI tests on Telegram ↗','Разбор задачи и другие проверки ИИ в Telegram ↗'));
  set('lang',tr('Русский','English'));set('headline',tr('How long can you stay off?','Сколько дней можно отдыхать подряд?'));
  set('a',tr('A · Video puzzle','А · Из ролика'));set('b',tr('B · Work Jan 5','Б · Смена 5 янв.'));set('own',tr('Full month / reset','Весь месяц / сброс'));
  set('example',mode==='own'?tr('Custom month. Set holidays and shifts yourself.','Свой месяц. Отметьте праздники и смены вручную.'):tr('Fictional schedule · January 1–15, 2027','Учебный график · 1–15 января 2027'));
@@ -68,8 +80,19 @@ function draw(focus){
  });
  if(focus!==undefined)el('d'+focus).focus();
  set('legend',tr('W work · O off · ! must work · L leave. Underline = longest break.','Р работа · В выходной · ! обязательная смена · О отпуск. Черта внизу отмечает весь отдых.'));
- set('foot',tr('Only dates shown count. No official holidays loaded. Use Full month for a fresh Mon–Fri schedule. Ties show fewer leave days first. This page saves and sends nothing.','Учитываются только видимые даты. Официальные праздники не загружаются. «Весь месяц» задаёт пятидневку с нуля. При равной длине сначала показан вариант с меньшим расходом отпуска. Страница ничего не сохраняет и не отправляет.'));
+ set('foot',tr('Only dates shown count. No official holidays loaded. Use Full month for a fresh Mon–Fri schedule. Ties show fewer leave days first. Your schedule stays in this tab.','Учитываются только видимые даты. Официальные праздники не загружаются. «Весь месяц» задаёт пятидневку с нуля. При равной длине сначала показан вариант с меньшим расходом отпуска. Ваш график остаётся в этой вкладке.'));
 }
 for(const m of ['a','b','own'])el(m).onclick=()=>reset(m);
-el('month').onchange=()=>reset('own');el('n').onchange=()=>{index=0;draw()};el('lang').onclick=()=>{ru=!ru;draw()};el('next').onclick=()=>{index++;draw()};reset('a')
+el('month').onchange=()=>reset('own');el('n').onchange=()=>{index=0;draw()};el('lang').onclick=()=>{ru=!ru;draw()};el('next').onclick=()=>{index++;draw()};
+function feb(n){
+ el('month').value='2027-02';el('n').value=String(n);reset('own');
+ if(n===4){index=best(days,n).findIndex(v=>v.i===5);draw()}
+}
+el('four').onclick=()=>feb(4);el('five').onclick=()=>feb(5);
+el('share').onclick=async()=>{
+ const url='https://nekc208-create.github.io/filed-ai-money-research/Time-Off.html#feb-'+(ru?'ru':'en');
+ try{await navigator.clipboard.writeText(url);set('safe',tr('February puzzle link copied. Your edits stay private.','Ссылка на задачу скопирована. Ваши правки остались в этой вкладке.'))}
+ catch{let field=el('manual');field.hidden=false;field.value=url;field.setAttribute('aria-label',tr('Public puzzle link','Ссылка на задачу'));field.select();set('safe',tr('Copy this link manually.','Скопируйте выделенную ссылку.'))}
+};
+if(febLink)feb(4);else reset('a')
 </script></html>
