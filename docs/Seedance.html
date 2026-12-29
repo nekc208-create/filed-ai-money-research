@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seedance 2.0 • AI First Wire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1521;color:#fafafa;font:16px/1.5 system-ui,sans-serif}main{width:min(830px,94%);margin:auto;padding:26px 0}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{letter-spacing:.14em;font-weight:800;font-size:14px;color:#73f1ca}h1{font-size:clamp(28px,5vw,45px);line-height:1.1;margin:27px 0 12px;letter-spacing:-.03em}p,small,footer{color:#c0cddf}button,input{background:#0c1521;color:white;border-radius:10px;border:1px solid #617790;font:inherit;padding:9px 13px}button{cursor:pointer}button:hover,button:focus,input:focus{outline:2px solid #73f1ca}input{width:100%;min-width:0;font-size:22px;font-weight:650;margin-top:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 16px}article,aside{border-radius:18px;background:#18283a;padding:clamp(14px,3vw,24px);min-width:0}article{--ink:#73f1ca;border-top:4px solid var(--ink)}article+article{--ink:#ffbe78}h2{margin:0;font-size:24px;color:var(--ink)}label{font-size:14px;flex:1;min-width:95px}article .row{margin-bottom:18px}output{display:block;font-size:32px;letter-spacing:-.03em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}b{display:block;background:#384f67;border-radius:10px;overflow:hidden;height:9px;margin:10px 0 14px}i{display:block;height:100%;background:var(--ink)}aside{background:#e0faed;color:#0a2424}strong{font-size:20px}nav{justify-content:flex-start;margin-top:18px}footer{font-size:14px;padding:12px 2px}a{color:#7feccc;text-underline-offset:4px}nav a{padding:7px 0;margin-right:18px}summary{cursor:pointer}details{margin-top:20px}@media(max-width:610px){section{grid-template-columns:1fr}article .row{margin-bottom:10px}output{font-size:26px}}
+</style><nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0"><a style="color:inherit;font:600 14px system-ui" id="labhome" href="index.html">← AI First Wire</a><small style="font:12px system-ui">29 DEC 2026</small></nav><script>document.getElementById('labhome').href='index.html'+(location.hash==='#ru'?'#ru':location.hash==='#en'?'#en':'')</script>
+<main><header>AI FIRST WIRE / LAB <button id="lang">English</button></header>
+<h1 id="head"></h1><p id="intro"></p>
+<nav><button id="six"></button><button id="seven"></button><button id="empty"></button></nav>
+<section>
+<article><div class="row"><h2>Mini</h2><small>$0.75 / 5 s</small></div>
+<div class="row"><label><span id="ma"></span><input type="text" inputmode="numeric" id="m" value="7"></label><label><span id="mk"></span><input type="text" inputmode="numeric" id="x" value="4"></label></div>
+<small id="ml"></small><output id="mo"></output><b><i id="mb"></i></b><small id="ms"></small></article>
+<article><div class="row"><h2>Fast</h2><small>$1.20 / 5 s</small></div>
+<div class="row"><label><span id="fa"></span><input type="text" inputmode="numeric" id="f" value="4"></label><label><span id="fk"></span><input type="text" inputmode="numeric" id="y" value="4"></label></div>
+<small id="fl"></small><output id="fo"></output><b><i id="fb"></i></b><small id="fs"></small></article>
+</section>
+<aside aria-live="polite"><strong id="result"></strong><div id="note"></div></aside>
+<details><summary id="how"></summary><p id="method"></p></details>
+<nav><a id="watch"></a><a id="read"></a></nav>
+<footer><a href="https://docs.dev.runwayml.com/guides/pricing/">Runway Dev · Seedance 2.0 · 720p · 28 Dec 2026</a><p id="legal"></p></footer></main>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v
+let ru=(location.hash==='#ru'||(location.hash!=='#en'&&navigator.language.toLowerCase().startsWith('ru')))
+function calculate(a,b,c,d){
+ if(![a,b,c,d].every(s=>/^(0|[1-9][0-9]{0,4})$/.test(s)))return null
+ a=+a;b=+b;c=+c;d=+d
+ if(b>a||d>c)return null
+ return {m:75*a,f:120*c,x:b,y:d,win:!b||!d?'none':75*a*d===120*c*b?'tie':75*a*d<120*c*b?'Mini':'Fast',max:b&&d?Math.floor((120*c*b-1)/(75*d)):null}
+}
+const t=(a,b)=>ru?a:b,usd=(n,k=1)=>'$'+(Math.round(n*100/k)/10000).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:4})
+function update(){
+ const r=calculate(...['m','x','f','y'].map(id=>el(id).value))
+ const max=r?Math.max(r.x?r.m/r.x:0,r.y?r.f/r.y:0):0
+ for(const [id,k] of [['m','x'],['f','y']]){
+  put(id+'o',r&&r[k]?usd(r[id],r[k]):'—')
+  el(id+'b').style.width=(max&&r[k]?100*r[id]/r[k]/max:0)+'%'
+  put(id+'s',r?t('Потрачено ','Spent ')+usd(r[id]):'')
+ }
+ const w=r&&r.win
+ put('result',!r?t('Проверьте числа','Check the counts'):w==='none'?t('Сравнить пока нельзя','No comparison yet'):w==='tie'?t('Одинаково за годный клип','Same cost per keeper'):w+t(' дешевле за годный клип',' costs less per keeper'))
+ put('note',!r?t('Целые числа от 0 до 99 999. Годных клипов не может быть больше, чем попыток.','Use whole numbers from 0 to 99,999. Kept clips cannot exceed attempts.'):w==='none'?t('Нужен хотя бы один годный клип у каждой модели. Расходы показаны выше.','Each model needs a usable clip. Spending still counts.'):t('При том же числе годных клипов Mini выигрывает, пока число его попыток не превышает ','With the same keeper counts, Mini wins with at most ')+r.max+t('. При равенстве затрат победителя нет.',' Mini attempts. A tie is not a win.'))
+}
+function paint(){
+ document.documentElement.lang=t('ru','en')
+ put('lang',t('English','Русский'))
+ put('head',t('Сколько стоит удачный дубль?','What does a usable clip cost?'))
+ put('intro',t('Сравните два примера или впишите свои числа. Считайте все оплаченные попытки, даже если клип пришлось выбросить.','Try both examples or enter your own counts. Include every billed attempt, even the shots you discarded.'))
+ put('six',t('6 попыток Mini','6 Mini takes'));put('seven',t('7 попыток Mini','7 Mini takes'));put('empty',t('Очистить','Clear'))
+ for(const id of ['m','f']){
+ put(id+'a',t('Попыток','Attempts'));put(id+'k',t('Из них годных','Kept'));put(id+'l',t('За годный клип','Per usable clip'))
+ }
+ put('how',t('Откуда берутся цифры?','How does the math work?'))
+ put('method',t('Каждый клип длится 5 секунд. Mini расходует 15 кредитов в секунду, Fast — 24. Один кредит стоит $0,01. Расходы делим на число годных клипов. Столбики сравнивают эти суммы. Победителя определяем до округления. Примеры вымышлены, качество моделей не измерялось.','Each clip lasts 5 seconds. Mini uses 15 credits per second and Fast uses 24 at $0.01 per credit. Divide spend by usable clips. Bars compare those costs. We compare before rounding. Example counts are hypothetical and do not measure model quality.'))
+ el('watch').href='https://youtube.com/shorts/'+t('uxcb2K-pp1M','jTWrbyhoPZQ');put('watch',t('Смотреть пример ↗','Watch the example ↗'))
+ el('read').href='https://t.me/'+t('masterbloggerai/159','insiderintelligence1/165');put('read',t('Сравнить скорость в Telegram ↗','Compare speeds on Telegram ↗'))
+ put('legal',t('Исторический расчёт без налогов. Данные остаются в браузере. Никаких заказов или платежей. Подготовлено с помощью ИИ.','Historical rates before tax. Inputs stay in your browser. No orders or payments. AI-assisted.'))
+ update()
+}
+function reset(n){for(const id of ['m','x','f','y'])el(id).value=n?String(id==='m'?n:4):'0';update()}
+el('lang').onclick=()=>{ru=!ru;paint()}
+el('six').onclick=()=>reset(6);el('seven').onclick=()=>reset(7);el('empty').onclick=()=>reset(0)
+for(const id of ['m','x','f','y'])el(id).oninput=update
+paint()
+</script></html>

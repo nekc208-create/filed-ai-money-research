@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI First Wire · Scan Check</title>
+<style>
+*{box-sizing:border-box}body{background:#091827;color:#f2f7fa;font:17px/1.5 system-ui;margin:auto;max-width:980px;padding:4vw 18px}header,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:800;letter-spacing:.11em;color:#60edce}h1{font-size:clamp(32px,6vw,56px);line-height:1.08;letter-spacing:-.04em;max-width:800px}p,small,footer{color:#c0cfdf}p{max-width:77ch}section{background:#11273b;border:1px solid #294258;border-radius:20px;padding:clamp(14px,3vw,30px);margin:24px 0}h2{line-height:1.15;margin-top:0}button,input,select,textarea{background:#091827;border:1px solid #668397;border-radius:9px;color:inherit;padding:11px;font:inherit;max-width:100%}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#60edce;color:#60edce;background:#103938}#plot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px}#plot button{text-align:left;display:grid;grid-template-rows:1fr auto auto;font-size:15px}strong{display:block;font-size:29px}i{display:block;height:6px;border-radius:4px;margin:7px 0;background:linear-gradient(90deg,#60edce var(--pct),#304357 var(--pct))}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(13px,2.3vw,17px)}td,th{text-align:left;border-bottom:1px solid #2a4459;padding:6px 2px;overflow-wrap:anywhere}td:last-child{text-align:right}.bad{color:#ffbb76}.good{color:#60edce}label{display:grid;gap:6px;margin:10px 0}textarea{width:100%;font:16px/1.5 monospace}output{display:block;margin:16px 0;font-weight:650;overflow-wrap:anywhere}footer{font-size:14px}summary{cursor:pointer;padding:14px 0}
+</style><nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0"><a style="color:inherit;font:600 14px system-ui" id="labhome" href="index.html">← AI First Wire</a><small style="font:12px system-ui">29 DEC 2026</small></nav><script>document.getElementById('labhome').href='index.html'+(location.hash==='#ru'?'#ru':location.hash==='#en'?'#en':'')</script>
+<header>AI FIRST WIRE　/　LAB <button id="lang">English</button></header>
+<h1 id="heading"></h1><p id="intro"></p>
+<section><h2 id="h"></h2><div id="plot"></div><p id="take"></p>
+<details open><summary id="see"></summary><table><thead><tr><th>#</th><th id="orig"></th><th>Windows OCR</th><th>✓</th></tr></thead><tbody id="rows"></tbody></table></details>
+<small id="method"></small></section>
+<section><h2 id="own"></h2><p id="guide"></p>
+<div class="flex"><label><span id="decimal"></span><select id="sep"><option>,</option><option>.</option></select></label><label><span id="sum"></span><input id="expected" maxlength="20" inputmode="decimal" autocomplete="off"></label></div>
+<label><span id="list"></span><textarea id="vals" rows="6" autocomplete="off" maxlength="20000" spellcheck="false"></textarea></label>
+<div class="flex"><button id="demo"></button><button id="clear"></button></div>
+<output id="msg" aria-live="polite"></output><small id="limits"></small></section>
+<footer id="end"></footer>
+<script>
+const data={"ru": {"truth": ["8,08", "19,90", "77,11", "100,00", "155,55", "208,03", "303,30", "618,16", "709,09", "880,80", "901,07", "1250,50"], "sets": [{"raw": ["8.08", "19,90", "77 11", "100,00", "цене 155.55", "цена 208,03", "цена 303,30", "цена 618.16", "Цена 70д„од", "Цена 880,80", "Цена доз .07", "Цена 1250,50"], "hits": [false, true, false, true, false, true, true, false, false, true, false, true], "n": 6}, {"raw": ["Цена 3,08", "Цен а ядро", "Цена 77,11", "100 оо", "Цена 155,55", "208 оз", "Цена 303,30", "618 13", "709,09", "380,80", "901 07", "1250,50"], "hits": [false, false, true, false, true, false, true, false, true, false, false, true], "n": 5}, {"raw": ["цена 8,08", "Цена 19.90", "77,11", "Цена 100,00", "155.55", "Цена 208,03", "цена ЗОЗ.ЗО", "Цена 618.16", "Цена 709,09", "Цена 880.80", "цена 901.07", "Цена 1250,50"], "hits": [true, false, true, true, false, true, false, false, true, false, false, true], "n": 6}, {"raw": ["Цена 8", "Цена 19,90", "Цена 77,11", "Цена 100,00", "Цена 155,55", "цена 208,03", "цена 303,30", "цена 618,16", "цена 709,09", "Цена 880,80", "Цена 901", "Цена 1250,50"], "hits": [false, true, true, true, true, true, true, true, true, true, false, true], "n": 10}]}, "en-US": {"truth": ["8.08", "19.90", "77.11", "100.00", "155.55", "208.03", "303.30", "618.16", "709.09", "880.80", "901.07", "1250.50"], "sets": [{"raw": ["price 808", "price 1990", "price 77M", "price 100.00", "price 15555", "price 20803", "price 30330", "price", "price 709", "price 880.80", "price 901.07", "price 1250 so"], "hits": [false, false, false, true, false, false, false, false, false, true, true, false], "n": 3}, {"raw": ["price 808", "price 19 go", "price 7711", "price", "price 155 55", "price 208 03", "price 303 30", "price 618 16", "price 7Dg ag", "price 880 80", "price 07", "price 1250 50"], "hits": [false, false, false, false, false, false, false, false, false, false, false, false], "n": 0}, {"raw": ["price 8 08", "price 19Q0", "price 77.11", "price 100.00", "price 15555", "price 208.03", "price 303.30", "price 618.16", "price 709.09", "price 880.80", "price 901.07", "price 1250.50"], "hits": [false, false, true, true, false, true, true, true, true, true, true, true], "n": 9}, {"raw": ["price 8.08", "19.90", "price 77.11", "rice 100.00", "Price 155.55", "Price 208.03", "Price 303.30", "Price 618.16", "Price 709.09", "price 880.80", "price 901.07", "rice 1250.50"], "hits": [true, true, true, true, true, true, true, true, true, true, true, true], "n": 12}]}}, $=id=>document.getElementById(id)
+let ru=(location.hash==='#ru'||(location.hash!=='#en'&&navigator.language.toLowerCase().startsWith('ru'))),selected=2
+const L=(a,b)=>ru?a:b,put=(k,s)=>$(k).textContent=s
+function parse(s,sep){
+ const v=s.trim()
+ if(!(sep===','?/^[0-9]{1,14},[0-9]{2}$/:/^[0-9]{1,14}\.[0-9]{2}$/).test(v))return null
+ return BigInt(v.replace(sep,''))
+}
+function check(text,sep,target){
+ const lines=text.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n')
+ if(!text.trim())return L('Вставьте суммы.','Paste amounts.')
+ if(lines.length>500)return L('Максимум 500 строк.','500 rows maximum.')
+ const bad=[];let total=0n
+ lines.forEach((s,i)=>{const v=parse(s,sep);if(v===null)bad.push(i+1);else total+=v})
+ if(bad.length)return L('Проверьте строки ','Check rows ')+bad.slice(0,20).join(', ')+(bad.length>20?' …':'')+L('. Итог скрыт до исправления.','. Total hidden until corrected.')
+ const fmt=n=>(n<0n?'-':'')+String((n<0n?-n:n)/100n)+sep+String((n<0n?-n:n)%100n).padStart(2,'0')
+ const t=parse(target,sep),prefix=lines.length+L(' стр. · Сумма ',' rows · Total ')+fmt(total)+' · '
+ return prefix+(t===null?L('Укажите верный контрольный итог.','Enter a valid reference total.'):t===total?L('Итог совпал. Проверьте строки.','Total matches. Check individual rows.'):L('Отклонение ','Difference ')+fmt(total-t))
+}
+function update(){put('msg',check($('vals').value,$('sep').value,$('expected').value))}
+function draw(){
+ const a=data[ru?'ru':'en-US']
+ $('plot').replaceChildren();$('rows').replaceChildren()
+ a.sets.forEach((v,i)=>{
+ const b=document.createElement('button'),n=document.createElement('strong'),bar=document.createElement('i')
+ b.textContent=L(['Исходник 16 px','Увеличение без сглаживания','Бикубическое увеличение','Новый экспорт 28 px'],['Original 16 px','Nearest neighbor','Bicubic resize','Fresh export 28 px'])[i]
+ n.textContent=v.n+' / 12';bar.style.setProperty('--pct',100*v.n/12+'%');b.append(n,bar)
+ b.setAttribute('aria-pressed',String(selected===i));b.onclick=()=>{selected=i;draw();$('plot').children[i].focus()};$('plot').append(b)})
+ const v=a.sets[selected]
+ a.truth.forEach((t,i)=>{const r=$('rows').insertRow();for(const s of [i+1,t,v.raw[i]||'—',v.hits[i]?'✓':'×'])r.insertCell().textContent=s;r.className=v.hits[i]?'good':'bad'})
+}
+function show(){
+ document.documentElement.lang=ru?'ru':'en';put('lang',L('English','Русский'))
+ put('heading',L('Можно ли вернуть потерянную точку?','Can you get a missing decimal point back?'))
+ put('intro',L('На английском листе 8.08 превратилось в 808. Мы увеличили картинку двумя способами и заново вывели числа крупным шрифтом. Переключите язык, чтобы сравнить два листа.','Windows read 8.08 as 808. We enlarged the image two ways and rendered the source again in a larger font. Switch languages to compare sheets.'))
+ put('h',L('Сколько сумм совпало точно?','How many amounts matched exactly?'))
+ put('take',L('На русском листе сглаживание вернуло 8,08, но испортило 19,90. Общий счёт остался тем же. Если исходник доступен, попробуйте увеличить шрифт до экспорта и проверьте каждую строку.','Bicubic resizing recovered six more exact amounts overall, yet both of the first two amounts still failed. If you have the source, try a larger font before export. Check each row.'))
+ put('see',L('Выберите способ выше и сравните строки','Select a method above to inspect each row'))
+ put('orig',L('Эталон','Original'))
+ put('method',L('Опыт на вымышленных данных. Arial, Windows OCR, язык соответствует листу. Картинку 256 × 416 увеличили до 448 × 728. Новый экспорт сразу сделан в 448 × 728. Проверяли сумму без подписи, включая разделитель и пробелы внутри числа. На других листах результат может отличаться.','Synthetic data. Arial, Windows OCR, language matched to sheet. We resized 256 × 416 to 448 × 728 and separately rendered at 448 × 728. We ignored labels but counted punctuation and spaces inside amounts. Other documents may differ.'))
+ put('own',L('Проверьте свой столбец сумм','Check your own column of amounts'))
+ put('guide',L('Вставьте только числа из результата распознавания. По одной сумме на строку, две цифры после разделителя, без пробелов между разрядами. Сверьте с итогом на оригинале.','Paste only the extracted numbers. One per line, two decimal places and no thousands separators. Use the original document for the reference total.'))
+ put('decimal',L('Разделитель','Decimal mark'));put('sum',L('Контрольный итог','Reference total'));put('list',L('Суммы · до 500 строк','Amounts · up to 500 rows'))
+ put('demo',L('Пример с ошибкой','Load example'));put('clear',L('Очистить','Clear'))
+ put('limits',L('Только неотрицательные суммы до 14 цифр перед разделителем. Даже при верном итоге две ошибки могут компенсировать друг друга. Всё считается в браузере без отправки на сервер.','Nonnegative values only, up to 14 digits before the decimal mark. Two errors can cancel each other out. Calculations stay in your browser.'))
+ put('end',L('29 декабря 2026 · AI First Wire · Создано с помощью ИИ','29 December 2026 · AI First Wire · AI-assisted'))
+ draw();update()
+}
+$('lang').onclick=()=>{ru=!ru;show()}
+$('demo').onclick=()=>{$('vals').value='808\n1990';$('expected').value='27'+$('sep').value+'98';update()}
+$('clear').onclick=()=>{$('expected').value=$('vals').value='';update()}
+for(const k of ['expected','vals','sep'])$(k).oninput=update
+show()
+</script><style>
+#afw-next{display:block;max-width:680px;margin:24px auto;padding:0 6px;text-align:center}
+#afw-next a{display:none;background:#123047;color:#b8ffef;font:600 16px/1.45 system-ui;padding:14px 18px;border-radius:12px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;white-space:normal}
+html:lang(ru) #afw-next a[lang=ru],html:lang(en) #afw-next a[lang=en]{display:inline-block}
+#afw-next a:hover,#afw-next a:focus-visible{background:#215372;color:white}
+</style>
+<nav id="afw-next">
+<a lang="ru" href="https://t.me/masterbloggerai/131" target="_blank" rel="noopener noreferrer">Взять чек для проверки сумм · Telegram ↗</a>
+<a lang="en" href="https://t.me/insiderintelligence1/139" target="_blank" rel="noopener noreferrer">Get a sample receipt to test · Telegram ↗</a>
+</nav></html>
