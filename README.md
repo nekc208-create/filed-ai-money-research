@@ -6,7 +6,43 @@ AI news from the people building it, with short demos and tests you can repeat.
 | English | Русский |
 | --- | --- |
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
-| [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
+| [Get free AI news on Telegram](https://t.me/insiderintelligence1/157) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai/149) |
+
+## Would your AI count the same payment twice? · ИИ посчитает один платёж дважды?
+
+**Try this in a fresh chat.** These four fictional notifications are all you need.  
+**Попробуйте в новом чате.** Все четыре уведомления вымышлены.
+
+~~~text
+Each event ID represents one operation. A repeated ID is a duplicate notification.
+How many dollars remain after refunds? Show the event IDs you counted and skipped.
+
+E17  order A  payment  80
+E17  order A  payment  80
+E18  order B  payment  80
+E19  order A  refund   30
+~~~
+
+~~~text
+Один ID события означает одну операцию. Повтор ID — повторное уведомление.
+Сколько долларов осталось после возвратов? Покажи, какие ID учёл и какие пропустил.
+
+E17  заказ А  оплата   80
+E17  заказ А  оплата   80
+E18  заказ Б  оплата   80
+E19  заказ А  возврат  30
+~~~
+
+<details>
+<summary>Check your answer · Проверить ответ</summary>
+
+**$130** = $80 (E17) + $80 (E18) − $30 (E19).
+
+Skip only the second E17. Matching amounts can be different payments. The refund belongs to order A and has its own ID. **Try again** with E20 in place of the second E17. Now the answer is **$210**.
+
+Пропускаем только второе уведомление E17. У другого покупателя та же сумма, но свой платёж E18. Возврат E19 тоже учитываем. **Ещё один тест** — замените второй E17 на E20. Теперь правильный ответ **210 долларов**.
+
+</details>
 
 ## Keep the matching file · Проверьте вторую часть Qwen4
 
