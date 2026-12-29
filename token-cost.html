@@ -10,7 +10,7 @@
 <section><div class="grid" id="fields"></div><p><small id="units"></small></p><button id="reset"></button></section>
 <section aria-live="polite"><small id="total"></small><output id="sum"></output><div id="bar"><div id="part"></div></div>
 <div class="row"><b id="in"></b><b id="out"></b></div><p id="tip"></p><small id="save"></small></section>
-<p id="note"></p><footer><a id="short"></a><a id="free"></a><a href="https://aistudio.google.com/docs/models/gemini-3.8-flash">Google · Gemini 3.8 Flash</a></footer>
+<p id="note"></p><footer><a id="short"></a><a target="_blank" rel="noopener noreferrer" id="free"></a><a href="https://aistudio.google.com/docs/models/gemini-3.8-flash">Google · Gemini 3.8 Flash</a></footer>
 <p><small id="privacy"></small></p></main>
 <script>
 const el=id=>document.getElementById(id)
@@ -44,7 +44,7 @@ function draw(){
  put('reset',t('Restore example','Вернуть пример'));put('total',t('Estimated token cost','Расчётная стоимость токенов'))
  put('note',t('Example from our Gemini 3.8 Flash Standard API video, dated 29 Dec 2026 for 1 Jan 2027. Check rates before use. Excludes caching, tools, taxes and subscriptions.','Пример из выпуска о Gemini 3.8 Flash Standard API от 29 декабря 2026 года для расчёта на 1 января 2027 года. Сверьте цены перед расчётом. Кеш, инструменты, налоги и подписки не учтены.'))
  put('short',t('Watch the example','Посмотреть пример'));el('short').href='https://www.youtube.com/shorts/'+t('JjpV5LhrFik','WhmMWC-QyTM')
- put('free',t('Free AI news','Новости ИИ бесплатно'));el('free').href='https://t.me/'+t('insiderintelligence1','masterbloggerai')
+ put('free',t('Free AI news','Новости ИИ бесплатно'));el('free').href='https://t.me/'+t('insiderintelligence1/157','masterbloggerai/149')
  put('privacy',t('Works offline. Your numbers stay on this device. AI-assisted.','Работает офлайн. Числа остаются на устройстве. Создано с помощью ИИ.'));calc()
 }
 el('lang').onclick=()=>{ru=!ru;draw()};el('reset').onclick=()=>{inputs.forEach((x,i)=>x.field.value=initial[i]);calc()};draw()

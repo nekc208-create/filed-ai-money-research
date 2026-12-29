@@ -49,4 +49,13 @@ cases.forEach(([s])=>el('case').add(new Option(s)))
 el('lang').onclick=()=>{en=!en;update()}
 el('case').onchange=el('share').oninput=el('wait').oninput=update
 update()
-</script></html>
+</script><style>
+#afw-next{display:block;max-width:680px;margin:24px auto;padding:0 6px;text-align:center}
+#afw-next a{display:none;background:#123047;color:#b8ffef;font:600 16px/1.45 system-ui;padding:14px 18px;border-radius:12px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;white-space:normal}
+html:lang(ru) #afw-next a[lang=ru],html:lang(en) #afw-next a[lang=en]{display:inline-block}
+#afw-next a:hover,#afw-next a:focus-visible{background:#215372;color:white}
+</style>
+<nav id="afw-next">
+<a lang="ru" href="https://t.me/masterbloggerai/155" target="_blank" rel="noopener noreferrer">Сравнить время на примере · Telegram ↗</a>
+<a lang="en" href="https://t.me/insiderintelligence1/163" target="_blank" rel="noopener noreferrer">See the timing example · Telegram ↗</a>
+</nav></html>
