@@ -8,6 +8,35 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1/157) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai/149) |
 
+**Telegram tip.** The English group still says *Whale Insider*. Open the AI First Wire welcome message above to skip the old pinned introduction.  
+**Подсказка.** Русская группа пока называется *Whale Master*. Ссылка выше ведёт прямо к подборке об ИИ. Старое закреплённое сообщение относится к прежней тематике.
+
+## Claude 2× · 29 Dec 2026 · 29 декабря 2026
+
+**Which limit stops you first?** Your five-hour bar shows 80% used and your weekly bar shows 94%. One task normally adds 10 and 4 percentage points respectively. How many identical tasks fit before either bar resets?
+
+**Какой лимит закончится раньше?** За пять часов вы израсходовали 80% лимита, за неделю — 94%. Обычно одна задача добавляет 10 и 4 процентных пункта соответственно. Сколько таких задач поместится до ближайшего сброса?
+
+<details><summary>Check the numbers · Проверить расчёт</summary>
+
+| Tasks · Задачи | 5 hours · 5 часов | Week · Неделя |
+| --- | ---: | ---: |
+| 0 | 80% | 94% |
+| 1 | 85% | 96% |
+| 2 | 90% | 98% |
+| 3 | 95% | 100% |
+
+**Three.** The weekly bar fills first. During the offer, halve each new increment and keep prior usage unchanged. In Settings → Usage check both reset times. Real tasks vary.
+
+**Три.** Первым закончится недельный лимит. Делите пополам только новый расход. В Settings → Usage проверьте время сброса каждой шкалы. В реальности даже похожие задачи могут расходовать лимит по-разному.
+
+</details>
+
+Eligible Claude subscriptions including Claude Code · Для подходящих подписок Claude, включая Claude Code.  
+Ends 3 Jan 2027 at 16:00 Pacific · До 4 января 2027, 06:00 по Бишкеку.  
+The one-time reset expired · Разовый сброс уже истёк. API and credits excluded · На API и кредиты акция не распространяется.  
+[Eligibility and exceptions · Условия и исключения](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) · AI-assisted example · Учебный пример с помощью ИИ.
+
 ## Watch by topic · Выберите сюжет
 
 **Try it yourself · Проверьте себя**
