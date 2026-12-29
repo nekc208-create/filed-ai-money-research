@@ -14,6 +14,21 @@ AI news from the people building it, with short demos and tests you can repeat.
 **Telegram tip.** The English group still says *Whale Insider*. Open the AI First Wire welcome message above to skip the old pinned introduction.  
 **Подсказка.** Русская группа пока называется *Whale Master*. Ссылка выше ведёт прямо к подборке об ИИ. Старое закреплённое сообщение относится к прежней тематике.
 
+## Free on Telegram · Бесплатно в Telegram
+
+29 Dec 2026 · 29 декабря 2026
+
+| Pick a task | Выберите задачу |
+| --- | --- |
+| [ChatGPT meeting notes · Did you promise Friday or just suggest it?](https://t.me/insiderintelligence1/171) | [Протокол встречи в ChatGPT · Пятницу предложили или пообещали?](https://t.me/masterbloggerai/165) |
+| [Windows OCR · Which of these 12 orders look identical?](https://t.me/insiderintelligence1/176) | [Windows OCR · Какие из 12 заказов выглядят одинаково?](https://t.me/masterbloggerai/170) |
+| [DeepSeek · Will your report fit after a million input tokens?](https://t.me/insiderintelligence1/169) | [DeepSeek · Хватит ли места на ответ после миллиона токенов?](https://t.me/masterbloggerai/163) |
+| [Perplexity · Find the missing ticket when the queue size stays the same](https://t.me/insiderintelligence1/167) | [Perplexity · Как найти пропавшую заявку, если размер очереди прежний](https://t.me/masterbloggerai/161) |
+| [Error 403 · Check model access before replacing your API key](https://t.me/insiderintelligence1/174) | [Ошибка 403 · Как проверить доступ к модели до замены ключа](https://t.me/masterbloggerai/168) |
+
+Open a story and tap **Join** in Telegram to follow new tests.  
+Откройте разбор и нажмите **«Вступить»** в Telegram, чтобы получать новые тесты.
+
 **Try the three Gemini puzzles right here · Три задачи без скачивания**  
 [English — payments, trains and tickets](Gemini-3-EN.md) · [Русский — платежи, поезда и заявки](Gemini-3-RU.md)
 
