@@ -5,6 +5,7 @@ AI news from the people building it, with short demos and tests you can repeat.
 
 | English | Русский |
 | --- | --- |
+| [Perplexity API · Check DeepSeek and GPT Image IDs offline](Model-IDs.md#english) | [Perplexity API · Проверьте имена DeepSeek и GPT Image без сети](Model-IDs.md#ru) |
 | [One bit turned 16 into 144. Can you find it?](Bit-Flip.md#english) | [Один бит превратил 16 в 144. Найдёте его?](Bit-Flip.md#ru) |
 | [400 vs 200 tokens/s. Who finishes first? 3 rounds](Speed-Race.md) | [400 против 200 токенов/с. Кто быстрее? Три раунда](Speed-Race.md) |
 | [Claude Enterprise · Why can one month cost $86, $100 or $186?](Claude-Check.md#english) | [Claude Enterprise · Почему за один месяц вышло $86, $100 и $186?](Claude-Check.md#ru) |
