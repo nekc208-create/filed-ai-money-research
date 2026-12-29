@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://nekc208-create.github.io/filed-ai-money-research/">
 <link rel="alternate" type="application/atom+xml" title="AI First Wire · English" href="https://www.youtube.com/feeds/videos.xml?playlist_id=PLTQCDgEePqoY">
 <link rel="alternate" type="application/atom+xml" title="AI First Wire · Русский" href="https://www.youtube.com/feeds/videos.xml?playlist_id=PLHu2Z_8RAEtI">
-<meta name="description" content="Compare AI video costs, check a scanned receipt or test an AI calendar. Eight interactive tools in English and Russian. No sign-in or API key.">
+<meta name="description" content="Compare AI video costs, check a scanned receipt or test an AI calendar. Nine interactive tools in English and Russian. No sign-in or API key.">
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw 35px;max-width:1180px;background:#f5f4ee;color:#122c32;font:17px/1.45 system-ui}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #a0b2ad;letter-spacing:.05em;font-size:14px}b:before{content:"◢";color:#eb5324;margin-right:9px}button{background:transparent;font:inherit;cursor:pointer;padding:6px 13px;border-radius:30px;color:inherit;border:1px solid}h1{font-size:clamp(36px,5.5vw,70px);letter-spacing:-.05em;line-height:1.06;margin:.7em 0 .3em;max-width:17em}p{margin:0 0 28px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr));gap:14px}a{color:inherit}main a{text-decoration:none;display:flex;flex-direction:column;padding:24px;background:white;border:1px solid #d3dbd7;border-radius:19px;transition:transform .16s}main a:first-child{background:#11363e;color:white}main a:nth-child(2){background:#fbd39f}main a:hover{transform:translateY(-3px);border-color:#eb5324}main a:focus-visible,button:focus-visible{outline:3px solid #d94912;outline-offset:3px}.row{font:600 14px system-ui;letter-spacing:.035em}.row span{font-size:24px}strong{margin:32px 0 12px;font-size:25px;letter-spacing:-.035em;line-height:1.14}small{font-size:15px}footer{margin:28px 0;font-size:14px}footer a{font-weight:650}
 #bit{background:#102f36;color:#fff;border-radius:19px;margin:0 0 20px;padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}
@@ -24,16 +24,17 @@
 #clips a:hover,#clips a:focus-visible{border-color:#b63712;outline:2px solid #b63712;outline-offset:1px}
 #clips a:first-child{background:#ffdfb6;border-color:#d79754}
 #clipsTitle{font:700 13px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;margin:0 0 20px}
-#extra,#loop,#pixel,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
+#extra,#order17,#loop,#pixel,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
 #lab01{background:#10353d;color:#fff}
 #quiz{display:block;background:#ffdfac;border-radius:14px;padding:15px 18px;margin:0 0 22px;font-weight:750;text-underline-offset:4px}
 #news{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;padding:8px 2px;margin:-14px 0 18px;font-weight:700;color:#075953;text-underline-offset:4px}#news:before{content:"▶";color:#b63712;font-size:13px}
 </style>
 <header><b>AI FIRST WIRE / LAB</b><button id="toggle">Русский</button></header>
 <h1 id="headline">Check the answer yourself.</h1>
-<p id="intro">Eight free tools. No account or API key. Calculations run in your browser.</p>
+<p id="intro">Nine free tools. No account or API key. Calculations run in your browser.</p>
 <a id="quiz" href="quiz-en.html">Catch the AI mistake · Can you score 5/5? ↗</a>
 <noscript><a href="quiz-ru.html" lang="ru">Поймай ошибку ИИ · 5 задач ↗</a></noscript>
+<a id="order17" href="Order-17.html#en">Does AI invent missing numbers? Test Gemini ↗</a>
 <a id="loop" href="Loop.html#en">Why does my GIF pause? Try two loops ↗</a>
 <a id="pixel" href="Pixel-Check.html#en">Did AI change a number? Compare two PNGs ↗</a>
 <a id="news" href="https://www.youtube.com/playlist?list=PLRczANj5WgGQ">AI news on YouTube · Models and prices ↗</a><noscript><a lang="ru" href="https://www.youtube.com/playlist?list=PLJAzvzOgGWUc">Новости ИИ на YouTube ↗</a></noscript>
@@ -108,6 +109,8 @@ function show(){
  el('extra').href='Basket.html#'+l
  el('lab01').href='Model-Lab-01.html#'+l
  el('quiz').href='quiz-'+l+'.html'
+ el('order17').href='Order-17.html#'+l
+ el('order17').textContent=r?'Придумает ли ИИ пропущенное число? Тест Gemini ↗':'Does AI invent missing numbers? Test Gemini ↗'
  el('loop').href='Loop.html#'+l
  el('loop').textContent=r?'Почему GIF замирает? Сравните два цикла ↗':'Why does my GIF pause? Try two loops ↗'
  el('pixel').href='Pixel-Check.html#'+l
@@ -123,7 +126,7 @@ function show(){
  el('toggle').textContent=r?'English':'Русский'
  el('toggle').onclick=()=>location.hash=r?'en':'ru'
  el('headline').textContent=r?'Проверьте ответ ИИ сами.':'Check the answer yourself.'
- el('intro').textContent=r?'Восемь бесплатных инструментов без регистрации и ключей. Вычисления идут в браузере.':'Eight free tools. No account or API key. Calculations run in your browser.'
+ el('intro').textContent=r?'Девять бесплатных инструментов без регистрации и ключей. Вычисления идут в браузере.':'Nine free tools. No account or API key. Calculations run in your browser.'
  el('watch').textContent=r?'Видео с примерами ↗':'Watch the demos ↗'
  el('source').textContent=r?'Источники и файлы ↗':'Sources & downloads ↗'
  el('date').textContent=r?'С помощью ИИ · 29 декабря 2026':'AI-assisted · 29 Dec 2026'

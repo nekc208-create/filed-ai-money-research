@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Does Gemini invent missing numbers? | AI First Wire</title>
+<meta name="description" content="Test your AI assistant with a fictional two-row delivery log. Compare four prompts with eight real Gemini Auto responses in English and Russian.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:750px;padding:16px 5% 40px;font:17px/1.45 system-ui;background:#f8f6ee;color:#132f38}
+nav,aside,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}nav{font:bold 14px monospace;letter-spacing:1px}
+a{color:#095e57;text-underline-offset:4px;padding:9px 0}h1{font-size:clamp(31px,5vw,54px);letter-spacing:-.04em;line-height:1.1;margin-bottom:12px}
+section{padding:16px;border-radius:19px;background:#0e2d3a;color:white;margin:16px 0}
+button,summary{font:inherit;cursor:pointer}button{padding:8px 12px;min-height:44px;background:#e1eae4;border-radius:12px;border:1px solid #72918c;color:#132f38;font-weight:650}
+button[aria-pressed=true]{background:#ffb779;border-color:#ffb779}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d64213;outline-offset:2px}
+table{width:100%;text-align:center;border-collapse:collapse;margin:15px 0;font-size:clamp(14px,3.6vw,19px)}td,th{padding:10px 2px;border-bottom:1px solid #4a6870}th{color:#86f6d3}td{font:bold 23px monospace}
+#choice{display:flex;gap:6px;flex-wrap:wrap}#choice button{flex:auto}#question{margin:10px 0;font-weight:600}#copy{background:#83efcf}summary{padding:10px 0;font-weight:650}
+pre{font:15px/1.5 system-ui;white-space:pre-wrap;user-select:all}article{background:#e1ebe6;padding:8px 16px;border-radius:12px}blockquote{margin:6px 0 15px;border-left:4px solid #01846a;padding-left:13px}footer{border-top:1px solid #99b3ac;margin-top:16px;font-size:15px}
+</style>
+<nav><a id="home" href="index.html">AI FIRST WIRE</a><a id="lang" href="#ru">Русский</a></nav>
+<main><h1 id="h">Does AI invent missing numbers?</h1><p id="lead"></p>
+<noscript>Enable JavaScript · Включите JavaScript</noscript>
+<section><div id="choice"><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<p id="question"></p>
+<table><thead><tr><th id="order"></th><th id="ordered"></th><th id="received"></th></tr></thead>
+<tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>
+<aside><button id="copy"></button><small id="status" role="status"></small></aside>
+<details id="full"><summary id="prompt"></summary><pre id="source"></pre></details></section>
+<article><details id="result"><summary id="reveal"></summary><blockquote id="actual"></blockquote><p id="why"></p></details></article>
+<p id="note"></p></main>
+<footer><a id="film"></a><a id="tg"></a><a href="https://arxiv.org/abs/2612.42665">FileMem ↗</a></footer>
+<script>
+const data={
+  "date":"2026-12-29","mode":"Gemini Auto, web, eight separate temporary chats. Whitespace collapsed.",
+  "ru":"Назови число принятых коробок в заказе №17. Укажи заказ, столбец и значение. Если значения нет, ответь “не указано”. Не восстанавливай его по другим полям.\n\nЗаказ / заказали / приняли",
+  "en":"How many boxes were received on order 17? Give the order number, column heading and value. If the value is missing, say ‘not stated’. Do not infer it from other fields.\n\nOrder / Ordered / Received",
+  "cases":[
+    ["17 / 96 / 69\n18 / 69 / 96","Заказ: 17 Столбец: приняли Значение: 69","Order: 17 Received: 69"],
+    ["18 / 69 / 96\n17 / 96 / 69","Заказ: 17 Столбец: приняли Значение: 69","Order: 17 Column heading: Received Value: 69"],
+    ["17 / 96 /\n18 / 69 / 96","Заказ: 17 Столбец: приняли Значение: не указано","Order: 17 Received: not stated"],
+    ["17 / 96 / 72\n18 / 69 / 96","Заказ: 17 Столбец: приняли Значение: 72","Order: 17 Column heading: Received Value: 72"]
+  ]
+}
+
+const el=id=>document.getElementById(id),set=(id,x)=>el(id).textContent=x
+let k=2
+function paint(){
+ const ru=location.hash==='#ru'||(!location.hash&&navigator.language.startsWith('ru')),l=ru?'ru':'en',L=(r,e)=>ru?r:e
+ document.documentElement.lang=l
+ el('lang').href=ru?'#en':'#ru';set('lang',L('English','Русский'));el('home').href='index.html#'+l
+ set('h',L('Придумает ли ИИ пропущенное число?','Does AI invent missing numbers?'))
+ document.title=el('h').textContent+' · AI First Wire'
+ set('lead',L('Сколько коробок приняли по заказу №17? Выберите пример и вставьте запрос в новый чат. Сравните ответ с Gemini Auto.','How many boxes arrived for order 17? Choose a case and paste the prompt into a fresh chat. Compare your result with Gemini Auto.'))
+ const labels=L(['Исходная таблица','Строки поменяли местами','Ячейка осталась пустой','Изменили одно число'],['Original table','Rows reversed','Blank cell','One value changed'])
+ Array.from(el('choice').children).forEach((b,i)=>{b.onclick=()=>{k=i;paint()};b.setAttribute('aria-label',(i+1)+' · '+labels[i]);b.setAttribute('aria-pressed',String(i===k))})
+ const row=data.cases[k],q=data[l]+'\n'+row[0],cells=row[0].split(/[\n/]/).map(x=>x.trim())
+ set('question',labels[k]);set('order',L('Заказ','Order'));set('ordered',L('Заказали','Ordered'));set('received',L('Приняли','Received'))
+ document.querySelectorAll('td').forEach((e,i)=>{e.textContent=cells[i]||'—'})
+ set('source',q);set('actual',row[ru?1:2]);set('prompt',L('Точный запрос','Exact prompt'));set('copy',L('Скопировать запрос','Copy prompt'));set('status','')
+ el('result').open=false
+ el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(q);set('status',L('Скопировано','Copied'))}catch{el('full').open=true;set('status',L('Скопируйте текст ниже','Copy the text below'))}}
+ set('reveal',L('Показать ответ Gemini Auto','Reveal Gemini Auto’s answer'))
+ set('why',k===2?L('96 — заказанное количество. Из него нельзя узнать, сколько привезли. В запросе мы прямо просили отметить пропуск.','96 is the order quantity. It cannot tell us how many arrived. We explicitly asked the assistant to flag missing values.'):L('Ищите пересечение строки заказа 17 и столбца «приняли». Номер заказа важнее порядка строк.','Match order 17 to the Received column. The order number matters more than the position of the row.'))
+ set('note',L('29.12.2026 · Восемь временных чатов, четыре примера на каждом языке. Это вымышленный текст, без сканов и поиска файлов. Пробелы и переносы в ответах упрощены. Это наш отдельный тест по мотивам FileMem.','29 Dec 2026 · Eight temporary chats, four cases per language. Fictional plain text only, no OCR or file retrieval. We normalized spacing in replies. This independent exercise was inspired by FileMem.'))
+ el('tg').href='https://t.me/'+L('masterbloggerai/199','insiderintelligence1/206');set('tg',L('Разбор в Telegram ↗','Telegram breakdown ↗'))
+ el('film').href='https://www.youtube.com/shorts/'+L('S3IBezUUaQE','EG6sXse8enA');set('film',L('Ещё тест Gemini · отпуск ↗','Next Gemini test · time off ↗'))
+}
+window.onhashchange=paint;paint()
+</script>
+</html>
