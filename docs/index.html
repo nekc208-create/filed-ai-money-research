@@ -30,7 +30,7 @@
 #clips a:hover,#clips a:focus-visible{border-color:#b63712;outline:2px solid #b63712;outline-offset:1px}
 #clips a:first-child{background:#ffdfb6;border-color:#d79754}
 #clipsTitle{font:700 13px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;margin:0 0 20px}
-#extra,#order17,#loop,#pixel,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
+#extra,#alice,#order17,#loop,#pixel,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
 #lab01{background:#10353d;color:#fff}
 #quiz{display:block;background:#ffdfac;border-radius:14px;padding:15px 18px;margin:0 0 22px;font-weight:750;text-underline-offset:4px}
 #news{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;padding:8px 2px;margin:-14px 0 18px;font-weight:700;color:#075953;text-underline-offset:4px}#news:before{content:"▶";color:#b63712;font-size:13px}
@@ -42,6 +42,7 @@
 <a id="quiz" href="quiz-en.html">Catch the AI mistake · Can you score 5/5? ↗</a>
 <div class="joinwire"><span><strong id="wireTask">Will AI mix up two order numbers?</strong><small id="wireHint">Free AI news and a quick test in Whale Insider</small></span><a id="wireGroup" href="https://t.me/insiderintelligence1/157">Open Telegram ↗</a></div>
 <noscript><a href="quiz-ru.html" lang="ru">Поймай ошибку ИИ · 5 задач ↗</a></noscript>
+<a id="alice" href="Alice.html#en">Can Alice back up a number? Check two sources ↗</a>
 <a id="order17" href="Order-17.html#en">Does AI invent missing numbers? Test Gemini ↗</a>
 <a id="loop" href="Loop.html#en">Why does my GIF pause? Try two loops ↗</a>
 <a id="pixel" href="Pixel-Check.html#en">Did AI change a number? Compare two PNGs ↗</a>
@@ -121,6 +122,8 @@ function show(){
  el('wireGroup').textContent=r?'Открыть Telegram ↗':'Open Telegram ↗'
  el('wireGroup').href=r?'https://t.me/masterbloggerai/149':'https://t.me/insiderintelligence1/157'
  el('quiz').href='quiz-'+l+'.html'
+ el('alice').href='Alice.html#'+l
+ el('alice').textContent=r?'Сколько задач бесплатно? Тест Алисы по двум источникам ↗':'Can Alice back up a number? Check two sources ↗'
  el('order17').href='Order-17.html#'+l
  el('order17').textContent=r?'Придумает ли ИИ пропущенное число? Тест Gemini ↗':'Does AI invent missing numbers? Test Gemini ↗'
  el('loop').href='Loop.html#'+l

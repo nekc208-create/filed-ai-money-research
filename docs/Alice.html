@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Yandex Alice AI | Проверка источников · AI First Wire</title>
+<link rel="canonical" href="https://nekc208-create.github.io/filed-ai-money-research/Alice.html"><meta name="description" content="Test a browser agent on two Yandex announcements. Copy one prompt and score five facts in English or Russian."><style>
+*{box-sizing:border-box}body{background:#091322;color:#edf5ff;font:17px/1.48 system-ui;margin:0}main{max-width:740px;margin:auto;padding:24px 18px 60px}header,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{letter-spacing:.12em;font-weight:800;font-size:14px}a,header,b{color:#7cead3}h1{font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.04em;margin:40px 0 16px}p{color:#bdcce1}textarea,section{background:#11243b;border:1px solid #34516c;border-radius:16px;color:inherit;width:100%;padding:16px;font:inherit}textarea{height:224px;resize:vertical}button{border:1px solid #56748c;background:transparent;color:white;padding:11px 15px;cursor:pointer;border-radius:12px;font:bold 15px system-ui}#copy,button[aria-pressed=true]{background:#7cead3;color:#071423;border-color:#7cead3}section{margin:12px 0}section .bar{margin-top:14px;justify-content:start}summary{cursor:pointer;padding:18px 0;font-weight:bold}small{display:block;color:#a8bed8;margin:14px 0}progress{width:100%;accent-color:#7cead3}footer{border-top:1px solid #34516c;padding-top:16px;margin-top:26px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffcd73}
+footer{flex-wrap:wrap;gap:14px}footer a{min-height:42px}textarea{min-height:210px}#movie{display:inline-block;color:#091322;background:#72f4cf;border-radius:12px;padding:10px 16px;font-weight:700;margin:16px 0}</style>
+<main><header>AI FIRST WIRE　/　LAB 03<button id="lang">English</button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<textarea id="brief" readonly aria-label="Prompt"></textarea>
+<div class="bar"><button id="copy"></button><span id="msg" role="status"></span></div>
+<small id="note"></small>
+<details id="key"><summary id="toggle"></summary><div class="bar"><b id="score" aria-live="polite"></b><button id="reset"></button></div>
+<progress id="progress" max="5" value="0" aria-label="Checks"></progress><div id="cards"></div><p id="result"></p></details>
+<a id="movie"></a><footer><a id="back"></a><a id="a" rel="noreferrer" target="_blank"></a><a id="b" rel="noreferrer" target="_blank"></a><a href="https://www.youtube.com/@AIFirstWire" target="_blank" rel="noreferrer">@AIFirstWire ↗</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),A='https://yandex.ru/company/news/24-12-2026-01',B='https://yandex.ru/company/news/25-12-2026-01'
+let en=location.hash==='#en',answers=Array(5).fill(null)
+const t=(ru,eng)=>en?eng:ru
+const prompts=[
+'Открой только две публичные статьи.\nA '+A+'\nB '+B+'\nДля каждой назови дату публикации, продукт, действие пользователя и ссылку. Для A укажи срок пробного доступа без подписки и точное число бесплатных задач, если оно указано. Для B объясни разницу между значком и фильтром. Не входи в аккаунты, не отправляй формы и не меняй настройки.',
+'Read only these two public articles.\nA '+A+'\nB '+B+'\nFor each, give the publication date, product, user action and supporting link. For A give the trial deadline without a subscription and the exact free task count if stated. For B explain the difference between the badge and filter. Do not sign in, submit forms or change settings.']
+function mark(i,v){answers[i]=v;refresh()}
+function refresh(){
+ const n=answers.filter(x=>x!==null).length,s=answers.filter(x=>x===true).length
+ $('progress').value=n;$('score').textContent=t('Проверено ','Reviewed ')+n+'/5 · '+t('Совпало ','Matched ')+s
+ $('result').textContent=n<5?t('Сверьте каждое утверждение с ответом агента. Пропуск считается ошибкой.','Compare each claim with the answer. Count missing facts as errors.'):answers[2]===false?t('Перепроверьте число задач. Запросите дословную фразу с цифрой из статьи A.','Recheck the task count. Ask for the exact phrase containing that number in A.'):s<5?t('Попросите агента исправить только отмеченные ошибки и подтвердить каждую ссылкой.','Ask the agent to correct just the missed items with a source for each.') :t('Все пять пунктов совпали. Тест проверяет чтение двух статей. Покупки и работу с личными данными он не проверяет.','All five match. This checks reading two articles only. It says nothing about purchases or handling private data.')
+ for(let i=0;i<5;i++)for(let v of [true,false])$(i+'-'+v).setAttribute('aria-pressed',String(answers[i]===v))
+}
+function render(){
+ $('movie').textContent=t('Посмотреть разбор на YouTube ↗','Watch the YouTube explanation ↗')
+ $('movie').href='https://www.youtube.com/shorts/'+t('EFWYJ13itcE','FtbKFEYVxLc')
+ $('back').textContent=t('Другие тесты','More tests')
+ $('back').href='./#'+t('ru','en')
+ $('brief').setAttribute('aria-label',t('Задание для проверки','Prompt'))
+ 
+ document.documentElement.lang=t('ru','en');$('lang').textContent=t('English','Русский')
+ $('title').textContent=t('Сколько задач бесплатно? Проверьте ответ Алисы','How many free tasks? Check Alice’s answer')
+ $('intro').textContent=t('Дайте агенту две новости Яндекса за 24 и 25 декабря 2026 года. Сначала получите ответ, затем откройте ключ и поставьте оценку самостоятельно.','Give the agent two Yandex stories from December 24 and 25, 2026. Get the answer first, then open the key and score it yourself.')
+ $('brief').value=prompts[+en];$('copy').textContent=t('Скопировать задание','Copy prompt');$('msg').textContent=''
+ $('note').textContent=t('Режим «Действуй!» в обновлённом Яндекс Браузере на компьютере, если доступен. Перед запуском проверьте остаток квантов. Можно сверить ответ вручную. Эта страница ничего не отправляет и не запускает агента.','Use “Действуй!” in the updated desktop Yandex Browser if available. Check credits first. You can also compare manually. This page sends no answers and runs no agent.')
+ $('toggle').textContent=t('Открыть ключ и оценить ответ','Open the answer key and score');$('reset').textContent=t('Сбросить','Reset')
+ $('a').href=A;$('b').href=B;$('a').textContent=t('A · Алиса ↗','A · Alice ↗');$('b').textContent=t('B · Поиск ↗','B · Search ↗')
+ const checks=t(['A · 24 декабря. Алиса управляет браузером. Режим «Действуй!» выбирают на alice.yandex.ru.','A · По анонсу, бесплатные кванты без подписки доступны до 15 января.','A · Сказано «нескольких задачах». Точного числа нет. Кванты измеряют объём работы.','B · 25 декабря. В Поиске значок выделяет любимые СМИ, а фильтр оставляет только их публикации.','Обе ссылки подтверждают свои утверждения. Срок из A не перенесён на B.'],['A · Dec 24. Alice controls the browser. Select “Действуй!” on alice.yandex.ru.','A · The announcement offers free credits without a subscription until January 15.','A · It says several tasks. There is no exact count. Credits measure work.','B · Dec 25. In Search, the badge highlights favorite publishers. The filter shows only their stories.','Both links support the matching claims. The deadline from A stays out of B.'])
+ $('cards').replaceChildren()
+ checks.forEach((text,i)=>{const box=document.createElement('section'),bar=document.createElement('div');box.textContent=(i+1)+'. '+text;bar.className='bar'
+ for(const v of [true,false]){const z=document.createElement('button');z.id=i+'-'+v;z.textContent=v?t('Совпало','Match'):t('Ошибка или пропуск','Wrong or missing');z.onclick=()=>mark(i,v);bar.append(z)}box.append(bar);$('cards').append(box)})
+ refresh()
+}
+$('lang').onclick=()=>{location.hash=en?'ru':'en'};$('reset').onclick=()=>{answers.fill(null);refresh()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('brief').value);$('msg').textContent=t('Скопировано','Copied')}catch{$('brief').focus();$('brief').select();$('msg').textContent=t('Текст выделен. Нажмите Ctrl+C','Text selected. Press Ctrl+C')}}
+window.onhashchange=()=>{en=location.hash==="#en";render()}
+render()
+</script></html>
