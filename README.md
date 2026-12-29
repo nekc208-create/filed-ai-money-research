@@ -8,6 +8,13 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
 
+## Can you score 6/6? · Наберёте 6 из 6?
+
+[🔊 Take the English quiz](SIX-EN.md) · [🔊 Пройти тест на русском](SIX-RU.md)
+
+Start with a knock at the door. Six short challenges, each with a video and a hidden answer.  
+Начните со стука в дверь. Шесть коротких задач, у каждой есть видео и скрытый ответ.
+
 ## Spot the glitch · Найдите ошибку в видео
 
 [Download the offline viewer · Скачать инструмент сравнения](takes.html) → **Download raw file** → open the saved HTML in your browser / откройте сохранённый HTML в браузере.
