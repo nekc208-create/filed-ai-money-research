@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coupon vs free shipping · Скидка или доставка · AI First Wire</title>
+<meta name="description" content="Check an AI shopping answer. Compare the coupon, shipping fee and optional extras in your browser.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 4vw 34px;max-width:1050px;background:#f5f4ee;color:#102f36;font:17px/1.45 system-ui}
+header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:20px 0;font-size:15px}
+a{color:inherit;text-underline-offset:4px;font-weight:650}button,input{font:inherit;color:inherit;border:1px solid #98aaa6;border-radius:12px;background:white;padding:10px;min-height:46px}button{cursor:pointer}
+:focus-visible{outline:3px solid #cb4813;outline-offset:2px}
+h1{font-size:clamp(33px,5vw,58px);line-height:1.05;letter-spacing:-.045em;margin:18px 0 14px}
+p{margin:8px 0 16px}main{display:grid;grid-template-columns:1fr 1.18fr;gap:18px;align-items:start}
+section{background:white;border-radius:20px;padding:clamp(14px,2.2vw,24px);min-width:0}
+label{display:grid;grid-template-columns:1fr 43%;gap:10px;align-items:center;margin-bottom:10px;font-size:16px}
+input{width:100%;min-width:0;text-align:right;font-variant-numeric:tabular-nums}input[aria-invalid=true]{border:2px solid #ac3014}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+#best{background:#10353d;color:white}#best strong{display:block;color:#85f3cc;font-size:clamp(32px,4.6vw,54px);font-variant-numeric:tabular-nums;line-height:1.25}
+#best div+div{border-top:1px dashed #92b8b4;padding-top:14px;margin-top:14px}
+small{display:block;font-size:14px}#best small{color:#cce4e4}#error{color:#993214}
+#detail{margin:18px 0}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,2vw,17px);font-variant-numeric:tabular-nums}
+td,th{padding:10px 3px;text-align:right;overflow-wrap:anywhere}td:first-child,th:first-child{text-align:left}
+tr{border-bottom:1px solid #d2dfda}td.win{background:#caf4e1;font-weight:750}
+summary{cursor:pointer;font-weight:700}#rules{max-width:81ch;font-size:15px}#reset{font-size:15px}footer{border-top:1px solid #9db4b2}
+@media(max-width:715px){main{grid-template-columns:1fr}label{margin-bottom:6px}header{padding:12px 0}h1{margin-top:4px}}
+</style></head><body>
+<header><a id="home" href="index.html">← AI FIRST WIRE / LAB</a><button id="lang">Русский</button></header>
+<h1 id="question"></h1><p id="intro"></p>
+<noscript>Enable JavaScript to calculate. Для расчёта включите JavaScript.</noscript>
+<main>
+<section id="inputs">
+<label><span id="l0"></span><input inputmode="decimal" value="54" maxlength="9"></label>
+<label><span id="l1"></span><input inputmode="numeric" value="10" maxlength="3"></label>
+<label><span id="l2"></span><input inputmode="decimal" value="50" maxlength="9"></label>
+<label><span id="l3"></span><input inputmode="decimal" value="7" maxlength="9"></label>
+<small id="extras"></small>
+<div class="fields"><input inputmode="decimal" value="1" maxlength="9"><input inputmode="decimal" value="2" maxlength="9"><input inputmode="decimal" value="5" maxlength="9"></div>
+<button id="reset"></button><p role="alert" id="error"></p>
+</section>
+<section id="best" aria-live="polite"></section>
+</main>
+<section id="detail"><details><summary id="why"></summary><p id="legend"></p><table><thead id="head"></thead><tbody id="body"></tbody></table></details></section>
+<p id="rules"></p>
+<p id="test"></p>
+<footer><a id="video"></a><a id="tg"></a><small>AI First Wire · 29 Dec 2026 · AI-assisted</small></footer>
+<script>
+'use strict'
+function cents(s){
+ const m=/^([0-9]{1,6})(?:[.,](\d{1,2}))?$/.exec(s.trim())
+ return m?Number(m[1])*100+Number((m[2]||'').padEnd(2,'0')):NaN
+}
+function solve([cart,pct,limit,fee,...extras]){
+ const rows=[]
+ for(const add of new Set([0,...extras]))for(const use of [false,true]){
+  const gross=cart+add
+  const net=use?Math.floor((gross*(100-pct)+50)/100):gross
+  const totals=[net,gross].map(v=>net+(v>=limit?0:fee))
+  rows.push({add,use,net,totals})
+ }
+ const winners=[0,1].map(i=>rows.reduce((a,b)=>b.totals[i]<a.totals[i]||b.totals[i]===a.totals[i]&&b.add<a.add?b:a))
+ return {rows,winners}
+}
+const el=id=>document.getElementById(id),inputs=[...document.querySelectorAll('input')]
+let ru
+const t=(a,b)=>ru?a:b
+const money=n=>(n/100).toFixed(2).replace('.',ru?',':'.')
+function node(tag,s){const v=document.createElement(tag);v.textContent=s;return v}
+function update(){
+ const data=inputs.map((f,i)=>{
+  const s=f.value.trim()
+  const n=i===1?(/^\d{1,3}$/.test(s)&&Number(s)<=100?Number(s):NaN):i>=4&&!s?0:cents(s)
+  f.setAttribute('aria-invalid',String(!Number.isFinite(n)))
+  return n
+ })
+ const bad=!data.every(Number.isFinite)
+ el('error').textContent=bad?t('Введите суммы от 0 до 999999,99 и целую скидку от 0 до 100%.','Enter amounts from 0 to 999999.99 and a whole discount from 0 to 100%.'):''
+ el('detail').hidden=el('best').hidden=bad
+ if(bad)return
+ const {rows,winners}=solve(data)
+ el('best').replaceChildren()
+ const action=x=>(x.add?'+'+money(x.add):t('Без добавок','No extra'))+' · '+(x.use?t('с купоном','use coupon'):t('без купона','skip coupon'))
+ winners.forEach((x,i)=>{
+  const card=node('div','')
+  const total=x.totals[i],delta=rows[0].totals[i]-total
+  card.append(node('small',i?t('Б · Порог до скидки','B · Threshold before coupon'):t('А · Порог после скидки','A · Threshold after coupon')),node('strong',money(total)),node('p',action(x)),node('small',t('Товары ','Items ')+money(x.net)+t(' + доставка ',' + shipping ')+money(total-x.net)),node('small',t('Экономия к исходной корзине без купона ','Saved vs original cart without coupon ')+money(delta)))
+  el('best').append(card)
+ })
+ el('why').textContent=t('Сравнить все варианты','Compare all options')+' ('+rows.length+')'
+ const h=node('tr','')
+ for(const label of [t('Добавка','Extra'),t('Купон','Coupon'),t('Товары','Items'),t('А · итог','A · total'),t('Б · итог','B · total')])h.append(node('th',label))
+ el('head').replaceChildren(h);el('body').replaceChildren()
+ for(const x of rows){
+  const tr=node('tr','');tr.append(node('td',money(x.add)),node('td',x.use?t('Да','Yes'):t('Нет','No')),node('td',money(x.net)))
+  x.totals.forEach((v,i)=>{const td=node('td',money(v));if(v===winners[i].totals[i])td.className='win';tr.append(td)})
+  el('body').append(tr)
+ }
+}
+function show(){
+ ru=location.hash==='#ru'||(location.hash!=='#en'&&navigator.language.startsWith('ru'))
+ document.documentElement.lang=ru?'ru':'en'
+ el('home').href='index.html#'+(ru?'ru':'en')
+ el('lang').textContent=t('English','Русский')
+ el('question').textContent=t('Купон сделает заказ дороже?','Could a coupon cost you more?')
+ el('intro').textContent=t('Проверьте оба правила доставки. Введите суммы в одной валюте. Данные остаются в браузере.','Compare both shipping rules. Use one currency throughout. Your entries stay in this browser.')
+ const labels=ru?['Корзина','Скидка, %','Порог для доставки за 0','Доставка ниже порога']:['Cart subtotal','Discount, %','Free shipping from','Shipping below threshold']
+ labels.forEach((s,i)=>el('l'+i).textContent=s)
+ el('extras').textContent=t('Можно добавить один товар или ничего. Укажите до трёх цен.','Add one extra item or none. Enter up to three possible prices.')
+ inputs.slice(4).forEach((f,i)=>f.setAttribute('aria-label',t('Цена добавки ','Extra item price ')+(i+1)))
+ el('reset').textContent=t('Вернуть пример Gemini','Reset Gemini example')
+ el('legend').textContent=t('Зелёным отмечены минимальные суммы с доставкой. При равенстве выбираем меньшую добавку, затем вариант без купона.','Green marks the lowest shipped totals. Ties favor the smaller extra, then no coupon.')
+ el('rules').textContent=t('Купон действует на все товары. Итог за товары округляем до сотых, половину вверх. Порог включительный. Налоги и другие сборы не учитываем. Уточните правила магазина.','The coupon applies to all goods. We round the discounted subtotal to two decimals, half up. The threshold is inclusive. No taxes or other fees. Check the store’s actual terms.')
+ el('test').textContent=t('В исходном примере Gemini Auto нашёл оба минимума в двух чатах, по одному на язык. Почему экономия 5,20, а на карточке 3,60? Сравните строки с купоном и без него.','In our sample, Gemini Auto found both minimums in two chats, one per language. Why $5.20 saved instead of $3.60 in A? Compare the two rows with no extra item.')
+ el('video').textContent=t('Ещё задача · Билет с багажом ↗','Try the train fare challenge ↗')
+ el('video').href='https://www.youtube.com/shorts/'+t('ib8Yc91NVwQ','GcbHswP33Qs')
+ el('tg').textContent=t('Разбор в Telegram ↗','Telegram walkthrough ↗')
+ el('tg').href='https://t.me/'+t('masterbloggerai/190','insiderintelligence1/196')
+ update()
+}
+el('lang').onclick=()=>{location.hash=ru?'en':'ru'}
+el('reset').onclick=()=>{inputs.forEach(f=>f.value=f.defaultValue);update()}
+inputs.forEach(f=>f.oninput=update)
+onhashchange=show;show()
+</script></body></html>
