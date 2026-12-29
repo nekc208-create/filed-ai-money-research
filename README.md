@@ -8,6 +8,38 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1/157) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai/149) |
 
+## Watch by topic · Выберите сюжет
+
+**Try it yourself · Проверьте себя**
+
+| English | Русский |
+| --- | --- |
+| [How many knocks did the AI make?](https://www.youtube.com/shorts/-p7rM6yO2mg) | [Сколько стуков сгенерировал ИИ?](https://www.youtube.com/shorts/Fazu87-my6k) |
+| [Which mug matches the photo?](https://www.youtube.com/shorts/y1CfAKo9cSc) | [Какая кружка совпадает с образцом?](https://www.youtube.com/shorts/nikkeZk7sMI) |
+| [Can you beat Gemini on train fares?](https://www.youtube.com/shorts/GcbHswP33Qs) | [Выберете билет дешевле, чем Gemini?](https://www.youtube.com/shorts/ib8Yc91NVwQ) |
+| [Find the missing $80](https://www.youtube.com/shorts/4Ex0SXI3sPQ) | [Найдите пропавшие $80](https://www.youtube.com/shorts/bUgZXkcAI20) |
+
+<details><summary>Run AI locally · ИИ на своём компьютере</summary>
+
+| English | Русский |
+| --- | --- |
+| [Qwen4 update — keep 11.52 GB](https://www.youtube.com/shorts/QXob7W53qBI) | [Обновление Qwen4 без лишних 11,52 ГБ](https://www.youtube.com/shorts/3lFAquLCiMA) |
+| [Garbled output on Intel graphics?](https://www.youtube.com/shorts/DDfGjHVvU7w) | [Почему на графике Intel получается бессмыслица?](https://www.youtube.com/shorts/vLLNx_Aven0) |
+| [Will Dory fit on a 6 GB card?](https://www.youtube.com/shorts/CafoFHwSmFU) | [Хватит ли Dory видеокарты на 6 ГБ?](https://www.youtube.com/shorts/Ee-uJJ8fb-E) |
+
+</details>
+
+<details><summary>At work and on the street · На работе и на улице</summary>
+
+| English | Русский |
+| --- | --- |
+| [Can your AI open a restricted folder?](https://www.youtube.com/shorts/YOMTqezGr4Y) | [Откроет ли ИИ закрытую для вас папку?](https://www.youtube.com/shorts/rsbgvI8krwY) |
+| [Three checks before switching Bedrock models](https://www.youtube.com/shorts/otlDFQyYPHA) | [Три проверки перед сменой модели Bedrock](https://www.youtube.com/shorts/RzQ0AGKrKC8) |
+| [Gemini Flash API — what doubles in January?](https://www.youtube.com/shorts/JjpV5LhrFik) | [Что подорожает в январе в API Gemini Flash?](https://www.youtube.com/shorts/WhmMWC-QyTM) |
+| [How a delivery robot sees in the dark](https://www.youtube.com/shorts/58VPBuhW3nA) | [Как робот-курьер видит в темноте](https://www.youtube.com/shorts/rsgRWqaABag) |
+
+</details>
+
 ## 3.69× faster, only 1.46 seconds saved? · Куда делось ускорение?
 
 [Download the offline calculator · Скачать калькулятор](AI-First-Wire-Speed.html) → **Download raw file**
@@ -119,9 +151,13 @@ Skip only the second E17. Matching amounts can be different payments. The refund
 
 ## Keep the matching file · Проверьте вторую часть Qwen4
 
+[▶ Watch in English](https://www.youtube.com/shorts/QXob7W53qBI) · [▶ Смотреть на русском](https://www.youtube.com/shorts/3lFAquLCiMA)
+
 [Windows · Check before downloading 11.52 GB again / Как избежать повторной загрузки 11,52 ГБ](QWEN-CHECK.md)
 
 ## One photo, two answers · Одна картинка, два ответа
+
+[▶ Watch in English](https://www.youtube.com/shorts/y1CfAKo9cSc) · [▶ Смотреть на русском](https://www.youtube.com/shorts/nikkeZk7sMI)
 
 [Take the 4-point vision test · Проверить себя и ИИ](MUGS.md)
 
