@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>AI First Wire · AI News</title>
+    <link>https://nekc208-create.github.io/filed-ai-money-research/#en</link>
+    <description>AI news, practical tests and limitations from primary sources.</description>
+    <language>en</language>
+    <atom:link href="https://nekc208-create.github.io/filed-ai-money-research/wire-en.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Leave reasoning effort unset. What does your local AI get?</title>
+      <link>https://t.me/insiderintelligence1/212</link>
+      <guid>https://t.me/insiderintelligence1/212</guid>
+      <pubDate>Tue, 29 Dec 2026 13:18:30 GMT</pubDate>
+      <description>For Spark-X2.6, the new chat template merged into llama.cpp today at 13:09 UTC gives a precise answer. With thinking enabled, it asks for high effort by default.&lt;br/&gt;&lt;br/&gt;Set it to low and the instruction changes. Pass medium directly to this template and it raises an error.&lt;br/&gt;&lt;br/&gt;If your local assistant stops responding after a model switch, check whether your app carried over a medium setting from the last model.&lt;br/&gt;&lt;br/&gt;This applies to the new Spark-X2.6 template. Your installed build might not include it yet. We haven’t measured speed or token savings.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · AI-assisted.&lt;br/&gt;&lt;a href="https://github.com/ggml-org/llama.cpp/pull/35863"&gt;https://github.com/ggml-org/llama.cpp/pull/35863&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Which job tripped up a two-armed robot more often — lifting a pot or placing a pair of shoes?</title>
+      <link>https://t.me/insiderintelligence1/210</link>
+      <guid>https://t.me/insiderintelligence1/210</guid>
+      <pubDate>Tue, 29 Dec 2026 12:56:33 GMT</pubDate>
+      <description>The pot went up in 99 out of 100 trials. The shoes ended up in place just 56 times out of 100. Same AI system.&lt;br/&gt;&lt;br/&gt;One model looks at the scene from several angles and predicts what comes next. It gives each arm a cue. Each arm then chooses its own moves.&lt;br/&gt;&lt;br/&gt;Next time you see an impressive robot demo, ask for the score on a second everyday task. Here the gap was 43 percentage points.&lt;br/&gt;&lt;br/&gt;These are the authors’ results from a December 28 preprint. Anyone can check Table 2. The trials ran in RoboTwin 2.0’s clean simulation setting. We still don’t know how well this would work in an actual kitchen.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · AI-assisted.&lt;br/&gt;&lt;a href="https://arxiv.org/html/2612.45387v1"&gt;https://arxiv.org/html/2612.45387v1&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Did 96 boxes arrive, or just 69? Your AI found the right file. Now ask it to point to one cell.</title>
+      <link>https://t.me/insiderintelligence1/206</link>
+      <guid>https://t.me/insiderintelligence1/206</guid>
+      <pubDate>Tue, 29 Dec 2026 12:37:06 GMT</pubDate>
+      <description>Try this fictional delivery log&lt;br/&gt;Order 17. Ordered 96, received 69.&lt;br/&gt;Order 18. Ordered 69, received 96.&lt;br/&gt;&lt;br/&gt;Ask how many boxes arrived for order 17. Have the assistant name the row and column. Then erase the first row’s 69 and ask in a fresh chat. The correct answer is now “not stated.” The 96 next door is the order quantity.&lt;br/&gt;&lt;br/&gt;Why check? In the Dec 26 FileMem preprint, the system scored higher on file retrieval than ChatGPT Desktop with GPT-5.2, yet its factual answer accuracy was 61.4% versus 62.8%. Other versions scored differently.&lt;br/&gt;&lt;br/&gt;We made up the log so you can try this without sharing private files.&lt;br/&gt;&lt;br/&gt;You can try this in any AI chat that accepts text. No FileMem installation required.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · AI-assisted.&lt;br/&gt;&lt;a href="https://arxiv.org/abs/2612.42665"&gt;https://arxiv.org/abs/2612.42665&lt;/a&gt;&lt;br/&gt;&lt;a href="https://arxiv.org/html/2612.42665v1"&gt;https://arxiv.org/html/2612.42665v1&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>You say “stop.” How long does the AI keep talking over you?</title>
+      <link>https://t.me/insiderintelligence1/202</link>
+      <guid>https://t.me/insiderintelligence1/202</guid>
+      <pubDate>Tue, 29 Dec 2026 12:03:42 GMT</pubDate>
+      <description>The LLaDA3.0-Live team reports two averages. The voice model went quiet 0.60 seconds after a person started interrupting. Its next reply began 0.99 seconds after the person finished.&lt;br/&gt;&lt;br/&gt;So where does the 10 ms figure come from? That clock starts when speech synthesis begins. It measures the first audio frame and leaves out the time spent understanding your request.&lt;br/&gt;&lt;br/&gt;Try this on your own assistant. Ask for a fairy tale. Say “mm-hmm,” then “stop, tell it from the wolf’s point of view.” Does it know when to carry on and when to switch?&lt;br/&gt;&lt;br/&gt;The preprint was submitted Dec 28. Code and weights are available. The local demo needs a compatible GPU. We haven’t replicated the team’s figures.&lt;br/&gt;&lt;br/&gt;29.12.2026 · AI First Wire · AI-assisted.&lt;br/&gt;&lt;a href="https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/"&gt;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&lt;/a&gt;&lt;br/&gt;&lt;a href="https://github.com/inclusionAI/LLaDA3.0-Live"&gt;https://github.com/inclusionAI/LLaDA3.0-Live&lt;/a&gt;&lt;br/&gt;&lt;a href="https://arxiv.org/abs/2612.44721"&gt;https://arxiv.org/abs/2612.44721&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>You asked AI for a new background. Did it change a number too?</title>
+      <link>https://t.me/insiderintelligence1/200</link>
+      <guid>https://t.me/insiderintelligence1/200</guid>
+      <pubDate>Tue, 29 Dec 2026 11:37:45 GMT</pubDate>
+      <description>Diffusers 0.44.0 adds Ideogram 4.6 dev. When the output matches the first reference in size, the default snapback setting restores pixels it considers unchanged from that reference.&lt;br/&gt;&lt;br/&gt;Try a sample label marked 8.90. Ask for a new background, then zoom in on the decimal point. Lose that dot and you get 890. This is a test idea. We reviewed the docs and did not run the model.&lt;br/&gt;&lt;br/&gt;Local use requires access to the weights. Snapback needs OpenCV. The weights carry a noncommercial license.&lt;br/&gt;&lt;br/&gt;29.12.2026 · AI First Wire · AI-assisted.&lt;br/&gt;&lt;a href="https://github.com/huggingface/diffusers/releases/tag/v0.44.0"&gt;https://github.com/huggingface/diffusers/releases/tag/v0.44.0&lt;/a&gt;&lt;br/&gt;&lt;a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"&gt;https://huggingface.co/ideogram-ai/Ideogram-4.6-dev&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Search for “1017” and you’ll miss the DeepSeek model that’s going away.</title>
+      <link>https://t.me/insiderintelligence1/188</link>
+      <guid>https://t.me/insiderintelligence1/188</guid>
+      <pubDate>Tue, 29 Dec 2026 09:19:58 GMT</pubDate>
+      <description>Of the three settings in the image, only row 2 needs changing.&lt;br/&gt;&lt;br/&gt;Before January 15, 2027, Perplexity asks Orchestrator API users to switch from&lt;br/&gt;perplexity/deepseek-v4.1-flash&lt;br/&gt;to&lt;br/&gt;perplexity/deepseek-v4.1-flash-1214&lt;br/&gt;&lt;br/&gt;The shorter ID currently routes to version 1017. Match the whole value. Replace the prefix everywhere and two rows end up with -1214-1214.&lt;br/&gt;&lt;br/&gt;This deadline applies to Perplexity integrations. It doesn’t announce a change to the DeepSeek app.&lt;br/&gt;&lt;br/&gt;Try our local check without an API key&lt;br/&gt;&lt;a href="https://github.com/nekc208-create/filed-ai-money-research/blob/main/Model-IDs.md#english"&gt;https://github.com/nekc208-create/filed-ai-money-research/blob/main/Model-IDs.md#english&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;29 Dec 2026 · AI First Wire · AI-assisted.&lt;br/&gt;&lt;a href="https://docs.perplexity.ai/docs/resources/changelog#december-2026-5"&gt;https://docs.perplexity.ai/docs/resources/changelog#december-2026-5&lt;/a&gt;</description>
+    </item>
+  </channel>
+</rss>

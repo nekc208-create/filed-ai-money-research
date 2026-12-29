@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>AI First Wire · Новости ИИ</title>
+    <link>https://nekc208-create.github.io/filed-ai-money-research/#ru</link>
+    <description>ИИ из первых рук. Новости, тесты и ограничения.</description>
+    <language>ru</language>
+    <atom:link href="https://nekc208-create.github.io/filed-ai-money-research/wire-ru.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Что выберет локальный ИИ, если оставить «усилие» без настройки?</title>
+      <link>https://t.me/masterbloggerai/205</link>
+      <guid>https://t.me/masterbloggerai/205</guid>
+      <pubDate>Tue, 29 Dec 2026 13:18:24 GMT</pubDate>
+      <description>Для Spark-X2.6 появился точный ответ. Сегодня в 19:09 по Бишкеку в llama.cpp приняли новый шаблон чата. При включённом режиме рассуждений он по умолчанию передаёт модели high.&lt;br/&gt;&lt;br/&gt;Если указать low, шаблон попросит модель рассуждать с меньшим усилием. А привычное medium здесь вызовет ошибку, если его передать напрямую.&lt;br/&gt;&lt;br/&gt;Где это пригодится? Если ваш локальный помощник перестал отвечать после смены модели, проверьте, не осталось ли medium в настройках клиента.&lt;br/&gt;&lt;br/&gt;Это изменение кода для Spark-X2.6. В вашей сборке его может ещё не быть. Ускорение и экономию токенов мы не измеряли.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · С помощью ИИ.&lt;br/&gt;&lt;a href="https://github.com/ggml-org/llama.cpp/pull/35863"&gt;https://github.com/ggml-org/llama.cpp/pull/35863&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Что сложнее для двух рук робота — поднять кастрюлю или расставить пару туфель?</title>
+      <link>https://t.me/masterbloggerai/203</link>
+      <guid>https://t.me/masterbloggerai/203</guid>
+      <pubDate>Tue, 29 Dec 2026 12:56:31 GMT</pubDate>
+      <description>В новом эксперименте с ИИ кастрюлю подняли 99 раз из 100. С обувью справились всего 56 раз. А ведь система управления одна и та же.&lt;br/&gt;&lt;br/&gt;Как она работает? Общая модель смотрит на сцену с нескольких ракурсов и прогнозирует, что произойдёт дальше. Каждая рука получает свою подсказку и сама выбирает движение.&lt;br/&gt;&lt;br/&gt;Если вам показывают эффектное видео с роботом, попросите ещё одну вещь — результат на другой привычной задаче. Здесь разница составила 43 процентных пункта.&lt;br/&gt;&lt;br/&gt;Это данные авторов препринта от 28 декабря. Испытания шли в симуляторе RoboTwin 2.0, в стандартных условиях. Проверить таблицу 2 может каждый. О работе на реальной кухне она ничего не говорит.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · С помощью ИИ.&lt;br/&gt;&lt;a href="https://arxiv.org/html/2612.45387v1"&gt;https://arxiv.org/html/2612.45387v1&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Вам привезли 96 коробок или 69? ИИ нашёл правильную ведомость. Теперь попросите его показать одну ячейку.</title>
+      <link>https://t.me/masterbloggerai/199</link>
+      <guid>https://t.me/masterbloggerai/199</guid>
+      <pubDate>Tue, 29 Dec 2026 12:37:04 GMT</pubDate>
+      <description>Учебный пример&lt;br/&gt;Заказ №17. Заказали 96, приняли 69.&lt;br/&gt;Заказ №18. Заказали 69, приняли 96.&lt;br/&gt;&lt;br/&gt;Спросите у помощника, сколько приняли по заказу №17. Пусть назовёт номер строки и заголовок столбца. Затем уберите 69 из первой строки и повторите вопрос в новом чате. Теперь правильный ответ — «не указано». 96 из соседнего столбца не подходит.&lt;br/&gt;&lt;br/&gt;Почему это важно? В препринте FileMem от 26 декабря система лучше находила нужные файлы, чем ChatGPT Desktop с GPT-5.2, но по точности ответов на фактические вопросы получила 61,4% против 62,8%. Другие версии показывали другие результаты.&lt;br/&gt;&lt;br/&gt;Пример придумала редакция. Его можно повторить без личных документов.&lt;br/&gt;&lt;br/&gt;Для проверки нужен только чат с ИИ, в который можно вставить текст. Устанавливать FileMem не нужно.&lt;br/&gt;&lt;br/&gt;AI First Wire · 29.12.2026 · С помощью ИИ.&lt;br/&gt;&lt;a href="https://arxiv.org/abs/2612.42665"&gt;https://arxiv.org/abs/2612.42665&lt;/a&gt;&lt;br/&gt;&lt;a href="https://arxiv.org/html/2612.42665v1"&gt;https://arxiv.org/html/2612.42665v1&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Вы говорите «стоп». Сколько ещё ИИ будет говорить одновременно с вами?</title>
+      <link>https://t.me/masterbloggerai/195</link>
+      <guid>https://t.me/masterbloggerai/195</guid>
+      <pubDate>Tue, 29 Dec 2026 12:03:39 GMT</pubDate>
+      <description>У голосовой модели LLaDA3.0-Live авторы измерили в среднем 0,60 секунды до тишины с момента, когда человек начал её перебивать. И ещё один замер — 0,99 секунды от конца реплики человека до начала нового ответа.&lt;br/&gt;&lt;br/&gt;А откуда тогда 10 миллисекунд? Столько уходит примерно на первый фрагмент звука, когда синтез уже начался. Время на понимание вопроса сюда не входит.&lt;br/&gt;&lt;br/&gt;Попробуйте на своём помощнике. Попросите рассказать сказку, скажите «угу», потом «стоп, теперь от лица волка». Он различил поддержку и смену задачи?&lt;br/&gt;&lt;br/&gt;Препринт от 28 декабря. Код и веса доступны, для локальной демоверсии нужна совместимая видеокарта. Цифры команды мы не воспроизводили.&lt;br/&gt;&lt;br/&gt;29.12.2026 · AI First Wire · С помощью ИИ.&lt;br/&gt;&lt;a href="https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/"&gt;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&lt;/a&gt;&lt;br/&gt;&lt;a href="https://github.com/inclusionAI/LLaDA3.0-Live"&gt;https://github.com/inclusionAI/LLaDA3.0-Live&lt;/a&gt;&lt;br/&gt;&lt;a href="https://arxiv.org/abs/2612.44721"&gt;https://arxiv.org/abs/2612.44721&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Попросили ИИ поменять фон. А что стало с ценником?</title>
+      <link>https://t.me/masterbloggerai/193</link>
+      <guid>https://t.me/masterbloggerai/193</guid>
+      <pubDate>Tue, 29 Dec 2026 11:37:43 GMT</pubDate>
+      <description>В Diffusers 0.44.0 появилась поддержка Ideogram 4.6 dev. При совпадении размеров режим snapback по умолчанию возвращает из первого снимка пиксели, которые считает неизменёнными.&lt;br/&gt;&lt;br/&gt;Простой тест. Напишите на карточке «8.90», попросите поменять только фон и увеличьте точку. Без неё 8.90 превращается в 890. Это пример проверки, мы не запускали модель.&lt;br/&gt;&lt;br/&gt;Для локальной работы нужны доступ к весам и OpenCV для snapback. Лицензия весов некоммерческая.&lt;br/&gt;&lt;br/&gt;29.12.2026 · AI First Wire · С помощью ИИ.&lt;br/&gt;&lt;a href="https://github.com/huggingface/diffusers/releases/tag/v0.44.0"&gt;https://github.com/huggingface/diffusers/releases/tag/v0.44.0&lt;/a&gt;&lt;br/&gt;&lt;a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"&gt;https://huggingface.co/ideogram-ai/Ideogram-4.6-dev&lt;/a&gt;</description>
+    </item>
+    <item>
+      <title>Почему поиск «1017» не найдёт старую версию DeepSeek?</title>
+      <link>https://t.me/masterbloggerai/182</link>
+      <guid>https://t.me/masterbloggerai/182</guid>
+      <pubDate>Tue, 29 Dec 2026 09:19:56 GMT</pubDate>
+      <description>На картинке три настройки. Обновить нужно только вторую.&lt;br/&gt;&lt;br/&gt;До 15 января 2027 года Perplexity просит заменить в Orchestrator API короткое имя&lt;br/&gt;perplexity/deepseek-v4.1-flash&lt;br/&gt;на&lt;br/&gt;perplexity/deepseek-v4.1-flash-1214&lt;br/&gt;&lt;br/&gt;Именно короткое имя сейчас ведёт на версию 1017, которую отключат. Сверяйте строку целиком. Если заменить начало сразу во всех трёх, у двух появится двойной суффикс -1214-1214.&lt;br/&gt;&lt;br/&gt;Это касается интеграций через Perplexity. В приложении DeepSeek по этой новости менять ничего не нужно.&lt;br/&gt;&lt;br/&gt;Наш пример и локальная проверка без ключа&lt;br/&gt;&lt;a href="https://github.com/nekc208-create/filed-ai-money-research/blob/main/Model-IDs.md#ru"&gt;https://github.com/nekc208-create/filed-ai-money-research/blob/main/Model-IDs.md#ru&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;29.12.2026 · AI First Wire · С помощью ИИ.&lt;br/&gt;&lt;a href="https://docs.perplexity.ai/docs/resources/changelog#december-2026-5"&gt;https://docs.perplexity.ai/docs/resources/changelog#december-2026-5&lt;/a&gt;</description>
+    </item>
+  </channel>
+</rss>
