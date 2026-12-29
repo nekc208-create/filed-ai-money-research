@@ -15,10 +15,18 @@
 #fill{height:14px;background:#81efd3}
 #bit small{display:block;color:#cadddf}
 #bit :focus-visible{outline:3px solid #ffc774;outline-offset:4px}
+#clips{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px}
+#clips a{display:flex;gap:8px;align-items:center;font:600 15px/1.3 system-ui;border:1px solid #95afa9;border-radius:16px;padding:11px 14px;min-height:46px;text-decoration:none;background:#fff}
+#clips a:before{content:'▶';color:#b63712;font-size:12px}
+#clips a:hover,#clips a:focus-visible{border-color:#b63712;outline:2px solid #b63712;outline-offset:1px}
+#clips a:first-child{background:#ffdfb6;border-color:#d79754}
+#clipsTitle{font:700 13px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;margin:0 0 20px}
 </style>
 <header><b>AI FIRST WIRE / LAB</b><button id="toggle">Русский</button></header>
 <h1 id="headline">Check the answer yourself.</h1>
 <p id="intro">Six free tools. No account or API key. Calculations run in your browser.</p>
+<h2 id="clipsTitle">Video challenges · YouTube Shorts</h2>
+<nav id="clips" aria-labelledby="clipsTitle"></nav>
 <details id="bit">
 <summary id="bitTitle">BitNet · What happens if you remove one setting?</summary>
 <p id="task"></p>
@@ -81,6 +89,19 @@ function show(){
  el('watch').textContent=r?'Видео с примерами ↗':'Watch the demos ↗'
  el('source').textContent=r?'Источники и файлы ↗':'Sources & downloads ↗'
  el('date').textContent=r?'С помощью ИИ · 29 декабря 2026':'AI-assisted · 29 Dec 2026'
+ el('clipsTitle').textContent=r?'Проверьте себя · YouTube Shorts':'Test yourself · YouTube Shorts'
+ const clips=[
+ ['Fazu87-my6k','-p7rM6yO2mg','Сколько раз постучали?','How many knocks?'],
+ ['sEoJdRoOGYU','kWooEzsvS-U','Как 8.08 стало 808?','How did 8.08 become 808?'],
+ ['S3IBezUUaQE','EG6sXse8enA','Когда на работу?','When are you back at work?'],
+ ['uxcb2K-pp1M','jTWrbyhoPZQ','Seedance: Mini или Fast?','Seedance: Mini or Fast?'],
+ ['WhmMWC-QyTM','JjpV5LhrFik','Сколько стоит ответ Gemini?','What does a Gemini reply cost?']]
+ el('clips').replaceChildren(...clips.map(v=>{
+  const a=document.createElement('a')
+  a.href='https://www.youtube.com/shorts/'+v[r?0:1]
+  a.textContent=v[r?2:3]
+  return a
+ }))
  el('tools').replaceChildren(...items.map(i=>{
  const a=document.createElement('a');a.href=i[0]+'#'+l
  const label=document.createElement('div'),arrow=document.createElement('span'),t=document.createElement('strong'),d=document.createElement('small')
