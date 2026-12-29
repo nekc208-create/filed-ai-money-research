@@ -11,6 +11,9 @@ AI news from the people building it, with short demos and tests you can repeat.
 **Telegram tip.** The English group still says *Whale Insider*. Open the AI First Wire welcome message above to skip the old pinned introduction.  
 **Подсказка.** Русская группа пока называется *Whale Master*. Ссылка выше ведёт прямо к подборке об ИИ. Старое закреплённое сообщение относится к прежней тематике.
 
+**Try the three Gemini puzzles right here · Три задачи без скачивания**  
+[English — payments, trains and tickets](Gemini-3-EN.md) · [Русский — платежи, поезда и заявки](Gemini-3-RU.md)
+
 ## ChatGPT, Claude or Gemini? · Кому доверить расчёты?
 
 [**Download Model Lab 01 · Скачать тест**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Model-Lab-01.html)
