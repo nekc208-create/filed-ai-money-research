@@ -11,6 +11,17 @@ AI news from the people building it, with short demos and tests you can repeat.
 **Telegram tip.** The English group still says *Whale Insider*. Open the AI First Wire welcome message above to skip the old pinned introduction.  
 **Подсказка.** Русская группа пока называется *Whale Master*. Ссылка выше ведёт прямо к подборке об ИИ. Старое закреплённое сообщение относится к прежней тематике.
 
+## DeepSeek · 900,000 tokens in. How much fits out? / Сколько останется на ответ?
+
+**148,576 tokens** including reasoning. Even after the sixfold increase, a long conversation can use up most of the shared window.  
+**148 576 токенов** вместе с рассуждением. Если переписка уже заняла 900 000 токенов, на генерацию останется меньше половины нового лимита.
+
+[**Download the calculator · Скачать калькулятор**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/context-1214.html)  
+Open the downloaded file in a browser, select English and try 655,360. Only enter a count. Your documents stay with you.  
+Откройте файл в браузере и нажмите «655 360». Увидите, когда поместится весь ответ. Нужен только размер ввода, сами документы загружать не нужно.
+
+Perplexity Orchestrator API · DeepSeek V4.1 Flash 1214 · [Model limits / Лимиты](https://docs.perplexity.ai/docs/orchestrator/models) · 2026-12-29
+
 ## Seedance 2.0 · How much per usable clip? · Сколько стоит удачный дубль?
 
 [**Download the offline calculator · Скачать калькулятор**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Seedance.html)  

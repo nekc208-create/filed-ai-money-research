@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>AI First Wire • DeepSeek 1214</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:720px;padding:5vw 20px;background:#0a1424;color:#eef4ff;font:17px/1.5 system-ui}header{display:flex;align-items:center;justify-content:space-between;color:#79ead9;font-weight:700;letter-spacing:.1em}
+h1{line-height:1.1;font-size:clamp(31px,6vw,48px);letter-spacing:-.04em}button,input{background:#172840;color:inherit;border:1px solid #536984;border-radius:10px;padding:10px 13px;font:inherit}button{cursor:pointer}input{width:100%;font-size:22px;margin:5px 0 12px}button:hover,a{color:#82eedc}section{background:#122039;border-radius:18px;padding:20px;margin:16px 0}strong{display:block;color:#80f1d0;font-size:clamp(36px,9vw,64px);line-height:1.25}code{overflow-wrap:anywhere;color:#c5d3e8}small{color:#bacce3}#bar{display:flex;background:#303f58;border-radius:5px;height:20px;overflow:hidden;margin:16px 0}i{background:#ffc57a}b{background:#80f1d0}p{margin:10px 0}
+</style>
+<header>AI FIRST WIRE <button id="lang">English</button></header>
+<h1 id="head"></h1>
+<code>Perplexity Orchestrator API<br>perplexity/deepseek-v4.1-flash-1214</code>
+<section>
+<label id="label" for="count"></label><input id="count" value="900000" inputmode="numeric" maxlength="14">
+<button id="full">655 360</button> <button id="big">900 000</button> <button id="million">1 000 000</button>
+<div id="bar" aria-hidden="true"><i id="used"></i><b id="left"></b></div>
+<div aria-live="polite"><span id="caption"></span><strong id="answer"></strong><p id="hint"></p></div>
+</section>
+<p id="note"></p><p id="config"></p>
+<small id="footer"></small> · <a href="https://docs.perplexity.ai/docs/orchestrator/models">Perplexity</a>
+<script>
+const el=id=>document.getElementById(id),limit=1048576,cap=393216;
+let en=false;
+function render(){
+ const t=(ru,english)=>en?english:ru, fmt=n=>n.toLocaleString(en?'en-US':'ru-RU');
+ document.documentElement.lang=t('ru','en');
+ el('lang').textContent=t('English','Русский');
+ el('head').textContent=t('Сколько места останется для ответа DeepSeek?','How much room is left for DeepSeek’s answer?');
+ el('label').textContent=t('Весь ввод в токенах, включая историю и описания инструментов','Total input tokens, including history and tool definitions');
+ const raw=el('count').value.trim(), n=Number(raw), ok=/^(?:[0-9]+)$/.test(raw)&&n<=limit;
+ const out=ok?Math.min(cap,limit-n):0;
+ el('used').style.width=(ok?n/limit*100:0)+'%';
+ el('left').style.width=out/limit*100+'%';
+ el('caption').textContent=t('Максимум на ответ вместе с рассуждением','Output ceiling including reasoning');
+ el('answer').textContent=ok?fmt(out):'—';
+ el('hint').textContent=!ok?t('Введите целое число от 0 до 1048576 без разделителей.','Enter an integer from 0 to 1048576 without separators.'):out===cap?t('Полный лимит помещается.','The full output budget fits.'):t('Для полного лимита сократите ввод на ','To fit the full budget, cut input by ')+fmt(cap-out)+t(' токенов.',' tokens.');
+ el('note').textContent=t('Окно общее — 1 048 576 токенов. Максимум на генерацию вырос с 65 536 до 393 216. Часть уйдёт на рассуждение, а модель может закончить раньше.','Input and output share 1,048,576 tokens. The output cap rose from 65,536 to 393,216. Reasoning uses part of that budget and generation can stop earlier.');
+ el('config').textContent=t('Для длинного ответа включите stream и задайте лимит явно.','For long replies, enable streaming and set the budget explicitly.')+' Chat Completions → max_completion_tokens · Responses → max_output_tokens.';
+ el('footer').textContent=t('Расчёт на устройстве. Документы не нужны. 29 декабря 2026','Local calculation. No documents needed. 29 Dec 2026');
+}
+el('lang').onclick=()=>{en=!en;render()};
+el('count').oninput=render;
+for(const [id,n] of Object.entries({full:limit-cap,big:900000,million:1000000}))el(id).onclick=()=>{el('count').value=String(n);render()};
+render();
+</script></html>
