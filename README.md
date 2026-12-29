@@ -3,6 +3,10 @@
 AI news from the people building it, with short demos and tests you can repeat.  
 Новости ИИ от разработчиков, короткие демонстрации и опыты, которые можно повторить.
 
+**[Seedance 2.0 · Mini vs Fast · Калькулятор дублей](#seedance-20--how-much-per-usable-clip--сколько-стоит-удачный-дубль)**
+
+[AI videos · Видео](#watch-by-topic--выберите-сюжет) · [ChatGPT / Claude / Gemini](#chatgpt-claude-or-gemini--кому-доверить-расчёты) · [DeepSeek](#deepseek--900000-tokens-in-how-much-fits-out--сколько-останется-на-ответ) · [Telegram](#free-on-telegram--бесплатно-в-telegram)
+
 | English | Русский |
 | --- | --- |
 | [Perplexity API · Check DeepSeek and GPT Image IDs offline](Model-IDs.md#english) | [Perplexity API · Проверьте имена DeepSeek и GPT Image без сети](Model-IDs.md#ru) |
@@ -59,6 +63,12 @@ Open the downloaded file in a browser, select English and try 655,360. Only ente
 Perplexity Orchestrator API · DeepSeek V4.1 Flash 1214 · [Model limits / Лимиты](https://docs.perplexity.ai/docs/orchestrator/models) · 2026-12-29
 
 ## Seedance 2.0 · How much per usable clip? · Сколько стоит удачный дубль?
+
+**Mini or Fast?** If Fast gets four usable clips in four tries, Mini saves $0.30 at six attempts and costs $0.45 extra at seven. For the same number of keepers, Mini wins below 1.6 times the Fast attempt count. At exactly 1.6× you break even.
+
+**Mini или Fast?** Если Fast снял четыре годных клипа за четыре попытки, на шестой попытке Mini вы экономите 30 центов, на седьмой переплачиваете 45. Для своего проекта умножьте число попыток Fast на 1,6. Если Mini потребовалось меньше попыток, чем получилось при умножении, вы сэкономили. При равенстве расходы одинаковы.
+
+*Example · Пример для одинакового числа годных клипов · [Runway Dev](https://docs.dev.runwayml.com/guides/pricing/) · 720p · 5 s · 28 Dec 2026 · Mini $0.75 / Fast $1.20 per take · за попытку.*
 
 [**Download the offline calculator · Скачать калькулятор**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Seedance.html)  
 Open the HTML file in a browser and try 6 vs 7 takes. No API key needed.  
