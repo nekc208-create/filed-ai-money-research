@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare PNGs after AI editing · AI First Wire</title>
+<meta name="description" content="Compare two PNGs locally in your browser. Spot changes to text, logos and numbers after AI image editing.">
+<style>
+*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:20px 5vw 40px;background:#f6f4ed;color:#10333b;font:17px/1.48 system-ui}header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;font-weight:800}a{color:#06554b;text-underline-offset:4px}h1{font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.04em;margin:24px 0 12px}p{margin:12px 0}button{border:1px solid #74948c;border-radius:12px;padding:10px 14px;cursor:pointer;color:#10333b;background:white;font:650 16px system-ui}button[aria-pressed=true],#load{background:#11383f;color:white}:focus-visible{outline:3px solid #cc5923;outline-offset:3px}
+section{background:white;border:1px solid #d1dbd6;border-radius:20px;padding:clamp(12px,3vw,24px);margin:18px 0}canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;background:#e4efea}#frame{position:relative;margin:15px auto;max-width:100%}#box{position:absolute;border:2px solid white;outline:2px solid #172735;pointer-events:none;box-shadow:0 0 0 1px #172735 inset}output{display:block;background:#d1f7e6;border-radius:12px;padding:12px 15px;font-weight:750}#status{font-size:14px;font-weight:700;color:#7e3a13}#note,footer{font-size:15px}input[type=file]{width:100%;margin:8px 0 14px}input[type=range]{vertical-align:middle;accent-color:#05635c}summary{cursor:pointer;font-weight:700;margin-top:14px}#error{color:#a32d13}h2{margin:0;font-size:22px}#zoom{touch-action:auto;cursor:default;image-rendering:pixelated;max-height:26vh;object-fit:contain;margin:10px 0}[hidden]{display:none}
+</style></head><body>
+<header><a id="home" href="./">AI FIRST WIRE / LAB</a><button id="lang">Русский</button></header>
+<h1 id="title"></h1><p id="lead"></p>
+<section><nav><button id="before"></button><button id="after"></button><button id="diff"></button></nav>
+<p id="status"></p><div id="frame"><canvas id="screen"></canvas><div id="box" hidden></div></div>
+<output id="count" aria-live="polite"></output><canvas id="zoom" hidden></canvas>
+<p id="note"></p><nav><button id="all"></button><button id="dot"></button><label><span id="limit"></span> <input type="range" id="threshold" min="0" max="255" value="0"> <b id="level">0</b></label></nav>
+</section>
+<section><h2 id="your"></h2><p id="local"></p>
+<label><strong id="first"></strong><input type="file" id="a" accept="image/png"></label><label><strong id="second"></strong><input type="file" id="b" accept="image/png"></label>
+<nav><button id="load"></button><button id="reset"></button></nav><p role="alert" id="error"></p>
+<details><summary id="how"></summary><p id="method"></p></details></section>
+<p><a id="more"></a></p><footer>AI First Wire · 29.12.2026 · <a href="https://github.com/huggingface/diffusers/releases/tag/v0.44.0">Diffusers 0.44.0</a> · <span id="credit"></span></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),C=$('screen'),ctx=C.getContext('2d',{willReadFrequently:true}),modes=['before','after','diff']
+let ru=false,demo=true,A,B,D,region=null,mode='before',origin=null,revision=0
+const t=(en,r)=>ru?r:en
+function language(){
+ ru=location.hash==='#ru'||(!location.hash&&navigator.language.startsWith('ru'))
+ document.documentElement.lang=ru?'ru':'en'
+ const copy={title:t('Can you spot the missing dot?','Куда исчезла точка?'),lead:t('Switch between the two tags. One tiny edit makes the number 100 times larger. Try Differences to find it.','Сравните две этикетки. Одна крошечная правка увеличила число в 100 раз. Нажмите «Разница», чтобы найти её.'),
+ before:t('Original','Исходник'),after:t('Edited','Результат'),diff:t('Differences','Разница'),all:t('Whole image','Весь кадр'),dot:t('Zoom to dot','Найти точку'),limit:t('Threshold','Порог'),lang:ru?'English':'Русский',
+ note:t('Drag across the image to magnify an area and count changes. Orange marks changed pixels in Differences.','Выделите область пальцем или мышью. Она появится крупнее под счётчиком. В режиме «Разница» изменения выделены оранжевым.'),
+ your:t('Compare your own PNGs','Сравните свои PNG'),local:t('Two still PNGs of equal dimensions, up to 12 MB and 4.2 megapixels each, 8192 px per side. Files stay in this tab. Reset clears the comparison.','Два статичных PNG одинакового размера, до 12 МБ и 4,2 Мп каждый, до 8192 пикселей по стороне. Снимки остаются в этой вкладке. Сброс очищает сравнение.'),
+ first:t('1 · Original','1 · Исходник'),second:t('2 · Edited','2 · Результат'),load:t('Compare','Сравнить'),reset:t('Reset to demo','Сбросить к примеру'),how:t('How to read the count','Как читать результат'),
+ method:t('We compare browser-rendered RGBA channels on a 0–255 scale. A pixel counts once when any channel changes by more than the threshold. Start at zero. Increase it to ignore faint shifts. Color profiles and shifts in alignment can affect the count. Check words and digits yourself. The tool cannot identify what caused a change.','Сравниваем каналы RGBA после декодирования браузером по шкале 0–255. Пиксель учитывается один раз, если отличие хотя бы одного канала больше порога. Начните с нуля. Повышайте порог, чтобы отсечь слабые изменения. Сдвиг и цветовой профиль влияют на результат. Проверьте смысл надписей и цифры самостоятельно. Инструмент не определяет причину изменений.'),
+ more:t('Watch AI updates in English ↗','Смотреть новости ИИ на русском ↗'),credit:t('AI-assisted','С помощью ИИ')}
+ for(const [id,s] of Object.entries(copy))$(id).textContent=s
+ $('home').href='./#'+(ru?'ru':'en');$('more').href='https://www.youtube.com/playlist?list='+(ru?'PLJAzvzOgGWUc':'PLRczANj5WgGQ')
+ document.title=t('Compare PNGs after AI editing','Проверка PNG после обработки ИИ')+' · AI First Wire'
+ render()
+}
+function sample(){
+ ctx.fillStyle='#102d39';ctx.fillRect(0,0,960,320)
+ ctx.fillStyle='#a0efd6';ctx.beginPath();ctx.roundRect(58,43,844,234,25);ctx.fill()
+ ctx.fillStyle='#10333b';ctx.beginPath();ctx.arc(110,160,15,0,Math.PI*2);ctx.fill()
+ ctx.font='bold 32px sans-serif';ctx.fillText('ITEM',162,141);ctx.fillText('№ 07',162,183)
+ for(let i=0;i<20;i++)ctx.fillRect(756+i*5,110,1+(i*7)%4,100)
+ ctx.font='bold 162px monospace';ctx.fillText('8',322,217);ctx.fillText('90',497,217)
+ const b=ctx.getImageData(0,0,960,320);ctx.fillRect(446,197,20,20)
+ return [ctx.getImageData(0,0,960,320),b]
+}
+function compare(a,b,d,w,r,threshold){
+ let n=0
+ for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){
+ const i=(y*w+x)*4,hit=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]),Math.abs(a[i+3]-b[i+3]))>threshold
+ if(hit)n++
+ if(d){const v=24+((a[i]+a[i+1]+a[i+2])>>4);d[i]=hit?255:v;d[i+1]=hit?115:v+12;d[i+2]=hit?31:v+20;d[i+3]=255}
+ }
+ return n
+}
+function render(){
+ const w=C.width,h=C.height,r=region||{x:0,y:0,w,h},th=Number($('threshold').value)
+ $('level').textContent=th
+ const n=compare(A.data,B.data,null,w,r,th)
+ if(mode==='diff')compare(A.data,B.data,D.data,w,{x:0,y:0,w,h},th)
+ ctx.putImageData(mode==='diff'?D:mode==='before'?A:B,0,0)
+ for(const k of modes)$(k).setAttribute('aria-pressed',String(k===mode))
+ $('dot').hidden=!demo
+ $('status').textContent=(demo?t('Illustration · No AI output','Учебная схема · Без генерации ИИ'):t('Your files','Ваши файлы'))+' · '+w+' × '+h
+ $('count').textContent=t('Changed pixels','Изменено пикселей')+'   '+n+' / '+r.w*r.h+'   ·   '+(100*n/(r.w*r.h)).toFixed(3)+'%'
+ $('box').hidden=$('zoom').hidden=!region
+ if(region){
+ Object.assign($('box').style,{left:r.x/w*100+'%',top:r.y/h*100+'%',width:r.w/w*100+'%',height:r.h/h*100+'%'})
+ const z=$('zoom');z.width=r.w;z.height=r.h;z.getContext('2d').drawImage(C,r.x,r.y,r.w,r.h,0,0,r.w,r.h)
+ }
+}
+function setPair(a,b,isDemo){
+ A=a;B=b;demo=isDemo;region=origin=null;C.width=a.width;C.height=a.height;D=ctx.createImageData(C.width,C.height)
+ $('frame').style.width=(54*C.width/C.height)+'vh'
+ $('threshold').value=0;mode=demo?'before':'diff';$('error').textContent='';language()
+}
+function reset(){
+ revision++;$('load').disabled=false;for(const k of ['a','b'])$(k).value=''
+ C.width=960;C.height=320;$('zoom').width=1;$('zoom').height=1
+ setPair(...sample(),true)
+}
+function point(e){
+ const q=C.getBoundingClientRect()
+ return [Math.max(0,Math.min(C.width-1,Math.floor((e.clientX-q.left)*C.width/q.width))),Math.max(0,Math.min(C.height-1,Math.floor((e.clientY-q.top)*C.height/q.height)))]
+}
+function select(e){
+ const [a,b]=origin,[x,y]=point(e);region={x:Math.min(x,a),y:Math.min(y,b),w:Math.abs(x-a)+1,h:Math.abs(y-b)+1}
+}
+C.onpointerdown=e=>{if(e.isPrimary){C.setPointerCapture(e.pointerId);origin=point(e)}}
+C.onpointermove=e=>{if(origin&&e.isPrimary){select(e);const r=region;$('box').hidden=false;Object.assign($('box').style,{left:r.x/C.width*100+'%',top:r.y/C.height*100+'%',width:r.w/C.width*100+'%',height:r.h/C.height*100+'%'})}}
+C.onpointerup=e=>{if(!origin||!e.isPrimary)return;select(e);origin=null;render()}
+C.onpointercancel=()=>{origin=null;render()}
+function dimensions(buf){
+ const v=new DataView(buf)
+ if(v.byteLength<33||v.getUint32(0)!==0x89504e47||v.getUint32(4)!==0x0d0a1a0a||v.getUint32(8)!==13||v.getUint32(12)!==0x49484452)throw Error()
+ const w=v.getUint32(16),h=v.getUint32(20)
+ if(!w||!h||w*h>4200000||Math.max(w,h)>8192)throw Error()
+ for(let i=8;i+12<=v.byteLength;){
+ const n=v.getUint32(i),kind=v.getUint32(i+4)
+ if(kind===0x6163544c||i+12+n>v.byteLength)throw Error()
+ if(kind===0x49444154)return [w,h]
+ i+=12+n
+ }
+ throw Error()
+}
+async function decode(f){
+ if(!f||f.size>12000000)throw Error()
+ const [w,h]=dimensions(await f.arrayBuffer()),b=await createImageBitmap(f)
+ try{
+ if(b.width!==w||b.height!==h)throw Error()
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(b,0,0);return g.getImageData(0,0,w,h)
+ }finally{b.close()}
+}
+$('load').onclick=async()=>{
+ const id=++revision;$('load').disabled=true
+ try{
+ const files=[$('a').files[0],$('b').files[0]]
+ const a=await decode(files[0]);if(id!==revision)return
+ const b=await decode(files[1]);if(id!==revision)return
+ if(a.width!==b.width||a.height!==b.height)throw Error('size')
+ setPair(a,b,false)
+ }catch(e){if(id===revision)$('error').textContent=e.message==='size'?t('Dimensions differ. The previous result is still displayed.','Размеры не совпадают. На экране прежний результат.'):t('Check both PNG files and limits. Previous result unchanged.','Проверьте оба PNG и ограничения. На экране прежний результат.')}
+ finally{if(id===revision)$('load').disabled=false}
+}
+for(const k of modes)$(k).onclick=()=>{mode=k;render()}
+for(const k of ['a','b'])$(k).onchange=()=>{revision++;$('load').disabled=false;$('error').textContent=t('Press Compare to update the result.','Нажмите «Сравнить», чтобы обновить результат.')}
+$('all').onclick=()=>{region=null;render()};$('dot').onclick=()=>{region={x:414,y:165,w:84,h:84};render()}
+$('threshold').onchange=render;$('reset').onclick=reset;$('lang').onclick=()=>location.hash=ru?'en':'ru';onhashchange=language;reset()
+</script></body></html>
