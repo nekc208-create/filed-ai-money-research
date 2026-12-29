@@ -3,8 +3,12 @@
 AI news from the people building it, with short demos and tests you can repeat.  
 Новости ИИ от разработчиков, короткие демонстрации и опыты, которые можно повторить.
 
-**[Open all six tools in your browser ↗](https://nekc208-create.github.io/filed-ai-money-research/#en)** · No download or API key needed.  
-**[Открыть шесть инструментов в браузере ↗](https://nekc208-create.github.io/filed-ai-money-research/#ru)** · Без скачивания и ключей API.
+**[Try the free AI tools](https://nekc208-create.github.io/filed-ai-money-research/#en)** · **[Открыть инструменты ИИ](https://nekc208-create.github.io/filed-ai-money-research/#ru)**
+
+**[Can your AI score 9/9?](https://nekc208-create.github.io/filed-ai-money-research/Model-Lab-01.html#en)** · **[Ваш ИИ наберёт 9 из 9?](https://nekc208-create.github.io/filed-ai-money-research/Model-Lab-01.html#ru)**
+
+**[AWS Quick Flows · Login tickets doubled. Did the problem spread?](Quick-Flows.md#english)**  
+**[AWS Quick Flows · Заявок вдвое больше. Сбой массовый?](Quick-Flows.md#ru)**
 
 **[Claude Projects · Did the other project say $8.08 or $808? Try three checks](Handoff.md#english)**  
 **[Claude Projects · 8,08 или 808 долларов? Три проверки ответа другого проекта](Handoff.md#ru)**
@@ -90,9 +94,9 @@ Open a story and tap **Join** in Telegram to follow new tests.
 
 [**Download Model Lab 01 · Скачать тест**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Model-Lab-01.html)
 
-Eight tickets came from five customers. What percentage of **people** reported a billing issue? Try three tasks worth nine points. Open the downloaded file in a browser, select **EN** and choose one assistant or compare three. For a blind test, ask someone else to paste the replies. The tool makes no API calls. Results reflect your own runs.
+Eight tickets came from five customers. What percentage of **people** reported a billing issue? Try three tasks worth nine points. Open the [browser test](https://nekc208-create.github.io/filed-ai-money-research/Model-Lab-01.html#en) and choose one assistant or compare three. For a blind test, ask someone else to paste the replies. The tool makes no API calls. Results reflect your own runs.
 
-Пять клиентов прислали восемь обращений. Какой процент **людей** пожаловался на оплату? Откройте файл в браузере и проверьте одного помощника или сравните троих. Для слепого теста попросите другого человека вставить ответы. Всего три задачи и девять баллов. Тест не обращается к API. Результаты зависят от ваших запусков.
+Пять клиентов прислали восемь обращений. Какой процент **людей** пожаловался на оплату? Откройте [тест в браузере](https://nekc208-create.github.io/filed-ai-money-research/Model-Lab-01.html#ru) и проверьте одного помощника или сравните троих. Для слепого теста попросите другого человека вставить ответы. Всего три задачи и девять баллов. Тест не обращается к API. Результаты зависят от ваших запусков.
 
 Use the fictional examples only. Start fresh chats with matching settings. Save your score before closing the tab.  
 Используйте вымышленные примеры и новые чаты с одинаковыми настройками. Сохраните результат до закрытия вкладки.
