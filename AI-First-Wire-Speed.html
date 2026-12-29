@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI First Wire • llama.cpp</title>
+<style>
+*{box-sizing:border-box}body{background:#091323;color:#f4f7ff;font:17px/1.5 system-ui;margin:auto;max-width:690px;padding:24px}header,label{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:800;letter-spacing:2px;color:#54ecc4}button,select,input{font:inherit;accent-color:#54ecc4}select,button{background:#182841;color:white;border:1px solid #7184a1;border-radius:10px;padding:9px}button,summary{cursor:pointer}select,input{width:100%}input{margin:14px 0 22px}h1{font-size:clamp(29px,5vw,44px);line-height:1.14;letter-spacing:-1px}p,small{color:#bfcee8}section{padding:20px;background:#14213a;border-radius:20px;margin:16px 0}b,output{color:#54ecc4;font-variant-numeric:tabular-nums}a{color:#91cdff}i{display:block;height:14px;background:#8eabdf;border-radius:9px;margin:6px 0 16px}#new{background:#54ecc4}output{font-size:24px;font-weight:bold}
+#wait{background:#081522;border:1px solid #728ba9;border-radius:10px;padding:10px;color:white;font-size:22px;width:114px;margin:0;text-align:center} #note{display:block;margin-top:12px}#delta{display:block}#share{min-height:26px;margin:5px 0 15px}#target{color:#ffe39d} #scenario{border-bottom:1px solid #405577;margin-bottom:18px;padding-bottom:16px} [aria-invalid=true]{outline:2px solid #ffa692} @media(max-width:450px){body{padding:14px}section{padding:14px}header{font-size:14px}#wait{width:100px}}
+</style>
+<header>AI FIRST WIRE <button id="lang">English</button></header>
+<h1 id="title"></h1><p id="lead"></p>
+<label id="bench" for="case"></label><select id="case"></select><p id="timing"></p>
+<section><label id="scenario" for="wait"><span id="duration"></span><input type="text" inputmode="decimal" maxlength="7" id="wait" value="10" aria-describedby="limit"></label><small id="limit"></small><label for="share"><span id="prompt"></span><b id="percent"></b></label>
+<input type="range" min="0" max="100" value="20" id="share">
+<div id="results"><div id="before"></div><i id="old"></i><div id="after"></div><i id="new"></i>
+<output id="delta" aria-live="polite"></output><p id="target"></p></div><small id="note"></small></section>
+<details><summary id="how"></summary><p id="detail"></p></details>
+<p><a href="https://github.com/ggml-org/llama.cpp/pull/35548" rel="noreferrer">llama.cpp • #35548 ↗</a> · 28.12.2026<br><small id="credit"></small></p>
+<script>
+const cases=[['RTX PRO 5000 · n=9',186.41,50.53],['RTX PRO 5000 · n=64',589.16,182.67],['RTX PRO 5000 · n=512',1718.73,1733.87],['A10 · n=64',2378.61,1186.94]]
+function seconds(a,b,p,w=10){return w*((100-p)+p*b/a)/100}
+const el=id=>document.getElementById(id)
+let en=false
+function update(){
+ const tr=(ru,eng)=>en?eng:ru,put=(id,ru,eng)=>el(id).textContent=tr(ru,eng)
+ const [,a,b]=cases[el('case').selectedIndex],p=Number(el('share').value),raw=el('wait').value.trim(),w=Number(raw.replace(',','.')),t=seconds(a,b,p,w),fmt=x=>x.toFixed(2).replace('.',tr(',','.'))
+ document.documentElement.lang=tr('ru','en')
+ put('lang','English','Русский')
+ put('title','Сколько секунд вы сэкономите?','How many seconds will you save?')
+ put('lead','Переключите n с 9 на 512. Даже на одной видеокарте эффект меняется.','Switch n from 9 to 512. The result changes even on the same GPU.')
+ put('bench','Замеры автора изменения · CUDA','Contributor benchmarks · CUDA')
+ el('timing').textContent=fmt(a)+' → '+fmt(b)+tr(' мкс',' µs')+'  ·  '+fmt(a/b)+'×'
+ put('prompt','Доля операции в исходном времени','Share of original time spent on this step')
+ el('percent').textContent=p+'%'
+ put('duration','Исходное время ответа, с','Original response time, s')
+ const ok=/^[0-9]{1,4}([.,][0-9]{1,2})?$/.test(raw)&&w>=0.01&&w<=3600
+ el('wait').setAttribute('aria-invalid',String(!ok)); el('results').hidden=!ok
+ put('limit',ok?'':'Введите от 0,01 до 3600 секунд, до двух знаков после запятой.',ok?'':'Enter 0.01 to 3600 seconds, up to two decimals.')
+ put('before','Было '+fmt(w)+' с','Before '+fmt(w)+' s');put('after','По расчёту '+fmt(t)+' с','Estimated '+fmt(t)+' s')
+ el('old').style.width=100*w/Math.max(t,w)+'%';el('new').style.width=100*t/Math.max(t,w)+'%'
+ el('delta').textContent=(t<=w?tr('Экономия ','Time saved '):tr('Дольше на ','Time added '))+fmt(Math.abs(w-t))+tr(' с',' s')
+ const need=10/(1-b/a)
+ el('target').textContent=need>0&&need<=100?tr('Чтобы сократить ожидание на 10%, доля операции должна быть не меньше ','For a 10% shorter wait, the step must account for at least ')+Math.ceil(need)+'%'+tr(' (с шагом 1%).',' (whole percentage points).'):tr('По этим замерам сократить ожидание на 10% невозможно.','These timings cannot deliver a 10% shorter wait.')
+ if(!ok){for(const id of ['before','after','delta','target'])el(id).textContent=''}
+ put('note','Учебный пример. Время ответа и доля операции заданы для расчёта. Остальные этапы занимают столько же времени.','Illustration only. The initial duration and the share are assumptions. Other steps take the same time.')
+ put('how','Как проверить расчёт','Check the math')
+ put('detail','Из исходного времени вычтите время операции и прибавьте его же, умноженное на отношение нового замера к старому. При n=512 использован прежний алгоритм. Небольшая разница не доказывает замедление.','Subtract the original step time from the initial duration, then add it back multiplied by the new timing divided by the old one. At n=512 the old path was used. The small difference does not establish a regression.')
+ el('detail').textContent+=' FP8 MoE · MUL_MAT_ID · F32 · 128 experts · top 8 · m=768 · k=2048.'
+ put('credit','Подготовлено с ИИ. Мы пересчитали показатели автора, тест на GPU не повторяли.','AI-assisted. We recalculated the figures without rerunning the GPU test.')
+}
+cases.forEach(([s])=>el('case').add(new Option(s)))
+el('lang').onclick=()=>{en=!en;update()}
+el('case').onchange=el('share').oninput=el('wait').oninput=update
+update()
+</script></html>

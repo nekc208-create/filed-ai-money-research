@@ -8,6 +8,24 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1/157) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai/149) |
 
+## 3.69× faster, only 1.46 seconds saved? · Куда делось ускорение?
+
+[Download the offline calculator · Скачать калькулятор](AI-First-Wire-Speed.html) → **Download raw file**
+
+Open the saved HTML and click **English**. Try a 10-second reply with 20% of the time spent on the optimized step. The estimate drops to **8.54 s**. Change the share to 1% and you get **9.93 s**. What share would save a full second? Try the slider before checking the answer.
+
+Откройте сохранённый HTML в браузере. При времени ответа 10 секунд и доле операции 20% получится **8,54 с**. Уменьшите долю до 1% и получите **9,93 с**. Какая доля нужна, чтобы сэкономить целую секунду?
+
+<details><summary>Answer · Ответ</summary>
+
+**14%** in whole percentage points for RTX PRO 5000 at n=9. With 13% you save 0.95 s. With 14% you save 1.02 s. Only the step timings come from the [llama.cpp contributor](https://github.com/ggml-org/llama.cpp/pull/35548).
+
+**14%** при целом шаге на RTX PRO 5000 для n=9. При 13% экономия составит 0,95 с, при 14% уже 1,02 с. Время ответа и долю вы задаёте сами. Калькулятор работает локально и не измеряет ваш компьютер.
+
+</details>
+
+[English chart](https://t.me/insiderintelligence1/164) · [Диаграмма на русском](https://t.me/masterbloggerai/156)
+
 ## One minute, a different train · Одна минута решает всё
 
 [▶ Watch in English](https://youtube.com/shorts/GcbHswP33Qs) · [▶ Смотреть на русском](https://youtube.com/shorts/ib8Yc91NVwQ)
