@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which $800 order is wrong? · AI First Wire</title>
+<meta name="description" content="Two CSV exports. Same total, different orders. Spot the mistake and test your AI on 20 fictional orders. Проверка ИИ на 20 заказах.">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px 5vw 52px;max-width:960px;background:#f5f4ee;color:#122c32;font:17px/1.48 system-ui}header,footer,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}a{color:#075649;text-underline-offset:4px}header a{font-weight:800;text-decoration:none}
+h1{font:800 clamp(33px,5vw,56px)/1.06 system-ui;letter-spacing:-.04em;margin:26px 0 14px}h2{font-size:24px;line-height:1.15;margin:0 0 12px}p{margin:12px 0}section{padding:clamp(16px,4vw,30px);border-radius:20px;background:white;margin:18px 0}#quiz{background:#11333c;color:#f7faf4}small{display:block;color:#49625f}#quiz small{color:#9bead7;font-weight:700;letter-spacing:.06em}b{font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;border-bottom:1px solid #567078;padding:11px 0}.line span:last-child{text-align:right}.line:last-child{color:#ffd0a2}
+button,.download{border:none;background:#10363c;color:white;font:650 16px/1.35 system-ui;padding:13px 16px;border-radius:12px;cursor:pointer;text-decoration:none}.alt{background:#d3f4e8;color:#123b39}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button{background:#fbfaf4;color:#12333c;font-size:clamp(16px,3vw,22px);text-align:left}.options button span{display:block;font-size:14px;font-weight:450;margin-top:8px}.options button[aria-pressed=true]{background:#83efd2}
+#result:not(:empty){display:block;margin-top:16px;border-left:4px solid #ffca8f;padding-left:12px}
+textarea{width:100%;font:15px/1.45 monospace;resize:vertical;padding:12px;border-radius:10px;border:1px solid #859793;margin:8px 0}label{font-weight:700}details{margin:15px 0}summary{cursor:pointer;color:#075649;font-weight:650}pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}#report{display:block;white-space:pre-line;overflow-wrap:anywhere;font-weight:600;margin-top:14px}#report[data-ok="false"]{color:#963c0d}#report[data-ok="true"]{color:#00664e}footer{justify-content:space-between}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #ef8d25;outline-offset:3px}
+</style></head><body>
+<header><a id="home">◢ AI FIRST WIRE / LAB</a><button id="lang" class="alt"></button></header>
+<h1 id="hook"></h1><p id="sub"></p>
+<section id="quiz"><small id="tag"></small><div id="orders"></div><p id="ask"></p>
+<div class="options"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div><output id="result" aria-live="polite"></output></section>
+<section><h2 id="check"></h2><p id="steps"></p><div class="row"><a id="download" class="download" download="AI-First-Wire-20.csv"></a><button id="copy" class="alt"></button></div>
+<details id="how"><summary id="show"></summary><pre id="prompt"></pre></details>
+<small id="privacy"></small><label for="csv" id="paste"></label><textarea id="csv" autocomplete="off" spellcheck="false" maxlength="4096" rows="5" placeholder="order_id,usd&#10;W01,125&#10;…"></textarea>
+<div class="row"><button id="test"></button><button class="alt" id="demo"></button><button id="clear" class="alt"></button></div><output id="report" aria-live="polite"></output></section>
+<p id="note"></p><footer><a id="free"></a><a id="more"></a><button id="share" class="alt"></button></footer><p><small id="credit"></small></p>
+<script>
+const el=id=>document.getElementById(id)
+const amounts=[125,220,410,78,980,100,800,155,480,97,121,350,430,620,235,450,800,382,910,154]
+const orders=amounts.map((usd,i)=>['W'+String(i+1).padStart(2,'0'),usd,i===16?'cancelled':'active'])
+const active=orders.filter(o=>o[2]==='active'),expected=new Map(active.map(([id,x])=>[id,x]))
+const total=active.reduce((s,[,x])=>s+x,0)
+const file='order_id,usd,status\r\n'+orders.map(x=>x.join(',')).join('\r\n')+'\r\n'
+const sample='order_id,usd\n'+active.map(([id,x])=>[id==='W07'?'W17':id,x].join(',')).join('\n')
+let ru,choice='',ran=false
+function t(a,b){return ru?a:b}
+function audit(raw){
+ const lines=raw.trim().split(/\r?\n/)
+ if(raw.length>4096||lines.length>41||lines.shift()!=='order_id,usd')return null
+ const ids=new Set(),extra=[],dup=[],bad=[]
+ let sum=0
+ for(const line of lines){
+  const m=/^(W\d{2}),(0|[1-9]\d{0,5})$/.exec(line)
+  if(!m)return null
+  const id=m[1],x=Number(m[2])
+  if(ids.has(id))dup.push(id)
+  ids.add(id);sum+=x
+  if(!expected.has(id))extra.push(id)
+  else if(expected.get(id)!==x)bad.push(id)
+ }
+ const missing=Array.from(expected.keys()).filter(id=>!ids.has(id))
+ return {n:lines.length,sum,missing,extra,dup,bad,ok:!missing.length&&!extra.length&&!dup.length&&!bad.length}
+}
+function report(){
+ const r=audit(el('csv').value),out=el('report')
+ ran=true;out.dataset.ok=String(!!r?.ok)
+ if(!r){out.textContent=t('Нужен CSV с заголовком order_id,usd и строками вида W01,125. Только целые доллары, без кавычек и разметки. До 40 строк.','Use the header order_id,usd and rows like W01,125. Whole dollars only, no quotes or formatting. Up to 40 rows.');return}
+ const msg=[r.ok?t('Совпали все номера и суммы.','Every ID and amount matches.'):t('Выгрузка не совпадает с исходником.','The export differs from the source.'),r.n+' / 19  ·  $'+r.sum+' / $'+total]
+ for(const [key,name] of Object.entries({missing:t('Пропущено','Missing'),extra:t('Лишние','Unexpected'),dup:t('Повторы','Duplicates'),bad:t('Другая сумма','Wrong amount')}))if(r[key].length)msg.push(name+' — '+r[key].join(', '))
+ out.textContent=msg.join('\n')
+}
+function answer(v){
+ choice=v
+ for(const k of ['a','b'])el(k).setAttribute('aria-pressed',String(k===v))
+ el('result').textContent=(v==='b'?t('Верно! ','Correct! '):t('Здесь подмена. ','Look again. '))+t('Активен W07. В варианте A вместо него остался отменённый W17. Оба по $800, поэтому итог сходится. Сверяйте номера, даже если сумма верная.','W07 is active. Export A kept the cancelled W17 instead. Both are $800, so the totals match. Check IDs even when the sum looks right.')
+}
+function draw(){
+ ru=location.hash==='#ru'||(!location.hash&&navigator.language.startsWith('ru'))
+ const l=ru?'ru':'en'
+ document.documentElement.lang=l
+ const title=t('19 строк. Сумма верная. Где ошибка на $800?','19 rows. Same total. Which $800 order is wrong?')
+ document.title=title+' · AI First Wire'
+ const strings={hook:title,lang:t('English','Русский'),sub:t('Из 20 заказов отменили один. В двух выгрузках отличаются только эти заказы.','One of 20 orders was cancelled. Only these two orders are in dispute.'),tag:t('ИСХОДНЫЕ ДАННЫЕ · 2 ИЗ 20','SOURCE DATA · 2 OF 20'),ask:t('В какой выгрузке остались только действующие заказы?','Which export kept only active orders?'),check:t('Проверьте своего ИИ','Try it on your AI'),steps:t('Скачайте учебную таблицу. Приложите её к запросу в своём ИИ. Вставьте сюда его ответ, чтобы проверить каждую строку.','Download the sample table. Attach it to the prompt in your AI tool. Paste its reply here to check every row.'),download:t('Скачать CSV','Download CSV'),copy:t('Копировать запрос','Copy prompt'),show:t('Текст запроса','Show prompt'),prompt:t('Из приложенного CSV выбери все строки со статусом active. Сохрани каждый отдельный order_id, даже если суммы совпадают. Верни только CSV с заголовком order_id,usd и целыми суммами, без кавычек, пояснений, итогов и Markdown.','From the attached CSV, select all rows with status active. Keep each distinct order_id even when amounts match. Return only CSV with header order_id,usd and whole dollar amounts. No quotes, explanations, totals or Markdown.'),privacy:t('Только для вымышленных заказов из примера. Проверка идёт в этом браузере. Не вставляйте данные клиентов.','Use the fictional sample only. This page checks rows locally in your browser. Never paste customer data.'),paste:t('Ответ ИИ','AI reply'),test:t('Сверить строки','Check rows'),demo:t('Пример с ошибкой','Load faulty sample'),clear:t('Очистить','Clear'),note:t('Сравниваете двух помощников? Засекайте время до первой правильной выгрузки, включая исправления. Это учебный пример редакции. Ответы A и B придуманы для теста.','Comparing two assistants? Time the first correct export, including fixes. We made up both A and B for this exercise.'),more:t('Ещё тесты ИИ ↗','More AI tests ↗'),free:t('Разбор SpeedCUA в Telegram ↗','SpeedCUA on Telegram ↗'),share:t('Копировать ссылку','Copy challenge link'),credit:t('AI First Wire · 29.12.2026 · С помощью ИИ','AI First Wire · 29 Dec 2026 · AI-assisted')}
+ for(const [id,v] of Object.entries(strings))el(id).textContent=v
+ el('home').href='./#'+l;el('more').href='news-'+l+'.html';el('free').href='https://t.me/'+t('masterbloggerai/209','insiderintelligence1/216')
+ el('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(file)
+ el('orders').replaceChildren()
+ for(const i of [6,16]){
+  const row=document.createElement('div');row.className='line'
+  for(const v of [orders[i][0],'$'+orders[i][1],i===6?t('Активен','Active'):t('Отменён','Cancelled')]){const b=document.createElement('span');b.textContent=v;row.append(b)}
+  el('orders').append(row)
+ }
+ for(const k of ['a','b']){
+  const id=k==='a'?'W17':'W07'
+  el(k).textContent=k.toUpperCase()+' · '+id
+  const label=document.createElement('span');label.textContent=t('19 строк','19 rows')+' · $'+total;el(k).append(label)
+ }
+ if(choice)answer(choice)
+ if(ran)report()
+}
+el('lang').onclick=()=>location.hash=ru?'en':'ru'
+el('a').onclick=()=>answer('a');el('b').onclick=()=>answer('b')
+el('test').onclick=report
+el('csv').oninput=()=>{ran=false;el('report').textContent=''}
+el('demo').onclick=()=>{el('csv').value=sample;report()}
+el('clear').onclick=()=>{el('csv').value='';el('csv').oninput()}
+for(const id of ['copy','share'])el(id).onclick=async()=>{
+ const text=id==='copy'?el('prompt').textContent:location.origin+location.pathname+(ru?'#ru':'#en')
+ try{await navigator.clipboard.writeText(text);el(id).textContent=t('Скопировано ✓','Copied ✓')}
+ catch{if(id==='copy')el('how').open=true;else el(id).textContent=text}
+}
+onhashchange=draw;draw()
+</script></body></html>

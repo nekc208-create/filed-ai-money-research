@@ -41,7 +41,7 @@
 #clips a:hover,#clips a:focus-visible{border-color:#b63712;outline:2px solid #b63712;outline-offset:1px}
 #clips a:first-child{background:#ffdfb6;border-color:#d79754}
 #clipsTitle{font:700 13px/1.4 system-ui;letter-spacing:.06em;text-transform:uppercase;margin:0 0 20px}
-#extra,#alice,#order17,#loop,#pixel,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
+#extra,#ordersTest,#alice,#order17,#loop,#pixel,#lab01{display:block;padding:14px 18px;background:#cdf5e5;border-radius:14px;margin:0 0 18px;font-weight:650;text-underline-offset:4px}
 #lab01{background:#10353d;color:#fff}
 #quiz{display:block;background:#ffdfac;border-radius:14px;padding:15px 18px;margin:0 0 22px;font-weight:750;text-underline-offset:4px}
 #news{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;padding:8px 2px;margin:-14px 0 18px;font-weight:700;color:#075953;text-underline-offset:4px}#news:before{content:"▶";color:#b63712;font-size:13px}
@@ -55,6 +55,7 @@
 <!--video-wire--><section class="wireStories" lang="en"><small>AI experiments · 29.12.2026</small><article><h2>Can a camera tell when you squeeze harder?</h2><p>On pairs of frames with similar finger positions, TouchAnything picked the higher pressure 74.7% of the time. Hand pose alone scored 55.2%.</p><nav><a href="https://www.youtube.com/shorts/zBesWq0IgEs">Watch on YouTube</a><a href="https://arxiv.org/html/2612.44071v1">Research</a></nav></article><details><summary>Two more AI tests</summary><article><h2>A pot or a pair of shoes?</h2><p>In RoboTwin simulations, the same system lifted the pot in 99 of 100 trials but put the shoes in place in just 56.</p><nav><a href="https://www.youtube.com/shorts/k9BovISn7YA">Watch on YouTube</a><a href="https://arxiv.org/html/2612.45387v1">Research</a></nav></article><article><h2>What if you interrupt the AI?</h2><p>The LLaDA3.0-Live team reports two averages. The model stopped talking 0.60 s after the interruption began and replied 0.99 s after the speaker finished.</p><nav><a href="https://www.youtube.com/shorts/OAo882Ijox4">Watch on YouTube</a><a href="https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/">Research</a></nav></article></details></section><section class="wireStories" lang="ru"><small>ИИ в эксперименте · 29.12.2026</small><article><h2>Видит ли камера, когда вы сжимаете стакан сильнее?</h2><p>На парах кадров с похожим положением пальцев TouchAnything верно определяла, где давление выше, в 74,7% случаев. По одной лишь позе руки точность составила 55,2%.</p><nav><a href="https://www.youtube.com/shorts/JID2dlorWQ0">Смотреть на YouTube</a><a href="https://arxiv.org/html/2612.44071v1">Исследование</a></nav></article><details><summary>Ещё два теста ИИ</summary><article><h2>Что роботу проще — поднять кастрюлю или поставить обувь?</h2><p>В симуляции RoboTwin одна и та же система подняла кастрюлю в 99 попытках из 100, а правильно поставила обувь только в 56.</p><nav><a href="https://www.youtube.com/shorts/bWiCm3-Wyl8">Смотреть на YouTube</a><a href="https://arxiv.org/html/2612.45387v1">Исследование</a></nav></article><article><h2>Что будет, если перебить ИИ?</h2><p>По данным команды LLaDA3.0-Live, модель в среднем замолкала через 0,60 с после начала перебивания и отвечала через 0,99 с после конца реплики.</p><nav><a href="https://www.youtube.com/shorts/PUO-DHKfozw">Смотреть на YouTube</a><a href="https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/">Исследование</a></nav></article></details></section><!--/video-wire-->
 <div class="joinwire"><span><strong id="wireTask">Will AI mix up two order numbers?</strong><small id="wireHint">Free AI news and a quick test in Whale Insider</small></span><a id="wireGroup" href="https://t.me/insiderintelligence1/157">Open Telegram ↗</a></div>
 <noscript><a href="quiz-ru.html" lang="ru">Поймай ошибку ИИ · 5 задач ↗</a></noscript>
+<a id="ordersTest" href="Orders.html#en">19 rows, same total. Spot the $800 swap ↗</a>
 <a id="alice" href="Alice.html#en">Can Alice back up a number? Check two sources ↗</a>
 <a id="order17" href="Order-17.html#en">Does AI invent missing numbers? Test Gemini ↗</a>
 <a id="loop" href="Loop.html#en">Why does my GIF pause? Try two loops ↗</a>
@@ -135,6 +136,8 @@ function show(){
  el('wireGroup').textContent=r?'Открыть Telegram ↗':'Open Telegram ↗'
  el('wireGroup').href=r?'https://t.me/masterbloggerai/149':'https://t.me/insiderintelligence1/157'
  el('quiz').href='quiz-'+l+'.html'
+ el('ordersTest').href='Orders.html#'+l
+ el('ordersTest').textContent=r?'19 строк, одинаковый итог. Найдёте подмену на $800? ↗':'19 rows, same total. Spot the $800 swap ↗'
  el('alice').href='Alice.html#'+l
  el('alice').textContent=r?'Сколько задач бесплатно? Тест Алисы по двум источникам ↗':'Can Alice back up a number? Check two sources ↗'
  el('order17').href='Order-17.html#'+l
