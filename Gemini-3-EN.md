@@ -38,6 +38,28 @@ E19  order A  refund   30
 
 </details>
 
+<details>
+<summary>Fresh check · The total is right. Did every payment make the summary?</summary>
+
+29 Dec 2026, 11:16–11:17 UTC. We opened four new temporary Gemini Auto chats and sent each prompt above once in each language. We compared the first answer’s total, list of counted IDs and calculation.
+
+| Second row | Language | Total | IDs listed as counted |
+|---|---|---:|---|
+| Repeat E17 | Russian | $130 | E17, E18, E19 |
+| Repeat E17 | English | $130 | E17, E18, E19 |
+| Separate E20 | Russian | $210 | E17, E18, E19 |
+| Separate E20 | English | $210 | E17, E20, E18, E19 |
+
+**Four correct totals. Three complete lists.** In the new Russian answer to the second prompt, the table included E20 for +$80. The short list above it omitted E20. If you copied just the listed transactions into a report, you would get $80 + $80 − $30 = $130. The table correctly adds up to $210.
+
+Try adding this check to the prompt.
+
+> Compare the unique IDs in the input with the list of counted operations. Flag any differences. Recalculate the total using only the listed IDs.
+
+This separate run cannot establish the language of the earlier response or a language advantage. Fictional data, exact model unknown. AI-assisted.
+
+</details>
+
 ## 01:08 · A train and a suitcase
 
 ~~~text
