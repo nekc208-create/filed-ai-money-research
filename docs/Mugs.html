@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which mug matches? · AI First Wire</title>
+<meta name="description" content="Four visual search challenges with answers. Поиск товара по фото — четыре задания с разбором.">
+<meta property="og:image" content="https://raw.githubusercontent.com/nekc208-create/filed-ai-money-research/988cbb6593414c6bd45100aaaa590bba07f95b95/mugs.png">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#102f36;font:17px/1.45 system-ui;max-width:990px;margin:auto;padding:16px 4vw 40px}
+header,nav,.row,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}a{color:#075649;text-underline-offset:4px}
+header a{font-weight:800;text-decoration:none}button,nav a{font:650 16px/1.35 system-ui;padding:12px 16px;border-radius:12px;border:0;background:#c5f0e4;color:#10343b;cursor:pointer}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:20px 0 14px}
+main{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;padding:20px;background:#102f36;color:white;border-radius:22px;align-items:center}
+img{width:100%;max-height:60vh;object-fit:contain;border-radius:14px;display:block}
+.row{color:#9cecd6;font-size:15px;font-weight:700}h2{font-size:clamp(19px,2.4vw,25px);line-height:1.15;margin:14px 0}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}#answers button{background:#fbfaf5;color:#12333c;text-align:left;padding:12px;overflow-wrap:anywhere}
+#answers span{display:block;font-weight:450;font-size:14px;margin-top:4px}#answers button:disabled{opacity:.7;cursor:default}
+#answers button.good{background:#85efd0;opacity:1}#answers button.bad{background:#ffc793;opacity:1}
+output{display:block;margin:12px 0;line-height:1.35}#next{width:100%;background:#ffce99}nav{justify-content:flex-start;margin:16px 0}nav a{background:#11614f;color:white;text-decoration:none}
+details{background:white;border-radius:14px;padding:16px;margin:18px 0}summary{cursor:pointer;font-weight:680}small{display:block;margin:18px 0;color:#445e59}
+:focus-visible{outline:3px solid #f79748;outline-offset:3px}#share{overflow-wrap:anywhere}
+@media(max-width:660px){main{grid-template-columns:100%;padding:12px;gap:10px}img{max-height:35svh}body{padding-top:8px}h1,h2{margin:10px 0}#answers button{padding:10px}}
+</style></head><body>
+<header><a id="home">◢ AI FIRST WIRE / LAB</a><button id="lang"></button></header>
+<h1 id="hook"></h1>
+<main><img id="photo" alt=""><section>
+<div class="row"><span id="round"></span><span id="score"></span></div>
+<h2 id="question"></h2><div id="answers"></div><output id="feedback" aria-live="polite"></output><button hidden id="next"></button>
+</section></main>
+<nav><a id="clip"></a><button id="share"></button></nav><p id="hint"></p>
+<details id="guide"><summary id="how"></summary><p id="instructions"></p><a id="original"></a><p id="prompts"></p><p id="limit"></p></details>
+<footer><a id="free"></a><a id="more"></a></footer><small id="credit"></small>
+<script>
+const el=id=>document.getElementById(id),pic=el('photo')
+const root='https://raw.githubusercontent.com/nekc208-create/filed-ai-money-research/988cbb6593414c6bd45100aaaa590bba07f95b95/'
+const images=['mugs.png','exec-f4d18d80-c785-49d7-8d40-6f005053cf49.png']
+let i=0,historyPicks=[],ready=false,failed=false,ru
+const t=(a,b)=>ru?a:b,points=()=>historyPicks.filter(Boolean).length
+function draw(){
+ ru=location.hash==='#ru'||(!location.hash&&navigator.language.startsWith('ru'))
+ const lang=ru?'ru':'en',src=root+images[i>>1],pattern=i===0||i===3,done=historyPicks.length>i,end=historyPicks.length===4
+ document.documentElement.lang=lang
+ if(pic.src!==src){ready=failed=false;pic.src=src}
+ pic.alt=t('Сверху образец кружки, снизу два варианта','Reference mug above two choices')
+ const text={hook:t('Как найти тот же товар по фото?','Can you match the product photo?'),lang:t('English','Русский'),round:t('Задание ','Round ')+(i+1)+' / 4',score:t('Баллы · ','Score · ')+points()+'/4',
+ question:pattern?t('Где такой же рисунок, как сверху?','Which design matches the top mug?'):t('У какой нижней кружки ручка направлена туда же, куда у верхней?','Which lower handle points the same way as the top one?'),
+ next:end?t('Сыграть ещё раз','Play again'):t('Дальше →','Next →'),clip:t('Разбор на YouTube ↗','Watch the YouTube Short ↗'),share:t('Поделиться тестом','Share this test'),
+ hint:t('Сверху образец, снизу два варианта. Выберите сторону и объяснение. В каждом вопросе важен только один признак.','One reference above, two choices below. Pick a side and a reason. Focus on one feature at a time.'),
+ how:t('Как проверить своего ИИ на этих фото','Test your AI on these pictures'),instructions:t('Сохраните картинку. Для каждого вопроса откройте новый чат, прикрепите одно изображение и запишите первый ответ.','Save the picture. Start a fresh chat for each question, attach one image and record the first reply.'),original:t('Открыть текущую картинку ↗','Open current image ↗'),
+ prompts:t('«Какая нижняя кружка совпадает с верхней по рисунку? Назови сторону и число полосок». Отдельно спросите «У какой нижней кружки ручка направлена туда же, куда у верхней? Укажи сторону и направление».','“Which bottom mug matches the top design? Give the side and stripe count.” Separately ask “Which bottom mug has its handle pointing the same way as the top one? Give the side and direction.”'),
+ limit:t('Один балл за верную сторону вместе с объяснением. Композиция повторяется. Четырёх ответов мало, чтобы судить о других товарах.','One point per correct side and reason. The layout repeats. Four answers cannot predict performance on other products.'),
+ free:t('Поиск по фото в Telegram ↗','Visual search on Telegram ↗'),more:t('Ещё тесты ИИ ↗','More AI tests ↗'),credit:t('Иллюстрации созданы редакцией с помощью ИИ. Модели NVIDIA на этих картинках мы не запускали.','Original AI-assisted illustrations. We did not run NVIDIA models on these pictures.')}
+ for(const [id,value] of Object.entries(text))el(id).textContent=value
+ document.title=text.hook+' · AI First Wire'
+ el('home').href='./#'+lang;el('more').href='news-'+lang+'.html';el('original').href=src
+ el('free').href='https://t.me/'+t('masterbloggerai/145','insiderintelligence1/153')
+ el('clip').href='https://www.youtube.com/shorts/'+t('nikkeZk7sMI','y1CfAKo9cSc')
+ el('answers').replaceChildren()
+ const reasons=pattern?[t('Одна полоска','One stripe'),t('Две полоски','Two stripes')]:[t('Ручки влево','Handles point left'),t('Ручки вправо','Handles point right')]
+ const key=pattern?0:3
+ for(const j of [[0,3,1,2],[1,2,3,0],[2,3,0,1],[3,1,2,0]][i]){
+  const b=document.createElement('button'),s=document.createElement('span')
+  b.textContent=j<2?t('Слева','Left'):t('Справа','Right');s.textContent=reasons[j%2];b.append(s)
+  b.disabled=done||!ready
+  if(done)b.className=j===key?'good':j===chosen[i]?'bad':''
+  b.onclick=()=>{if(!ready||historyPicks.length!==i)return;chosen.push(j);historyPicks.push(j===key);draw();el('next').focus({preventScroll:true})}
+  el('answers').append(b)
+ }
+ el('next').hidden=!done
+ const explanation=pattern?t('Слева одна полоска, как у образца.','The left mug has one stripe like the reference.'):t('У образца и правой кружки ручки направлены вправо.','The top and lower right handles both point right.')
+ el('feedback').textContent=failed?t('Картинка не загрузилась. Откройте оригинал ниже.','Image unavailable. Open the original below.'):done?(historyPicks[i]?t('Верно! ','Correct! '):t('Посмотрите ещё раз. ','Look again. '))+explanation+(end?t(' Итог — ',' Score — ')+points()+'/4. '+t('Ни одна не совпала по обоим признакам. Перед заказом сверьте артикул.','Neither matches both features. Check the product code before ordering.'):''):''
+ if(failed)el('guide').open=true
+}
+let chosen=[]
+pic.onload=()=>{ready=true;draw()};pic.onerror=()=>{failed=true;draw()}
+el('next').onclick=()=>{if(historyPicks.length!==i+1)return;if(i===3){historyPicks=[];chosen=[];i=0}else i++;draw()}
+el('lang').onclick=()=>location.hash=ru?'en':'ru'
+el('share').onclick=async()=>{const url=location.origin+location.pathname+(ru?'#ru':'#en');try{await navigator.clipboard.writeText(url);el('share').textContent=t('Ссылка скопирована','Link copied')}catch{el('share').textContent=url}}
+onhashchange=draw;draw()
+</script></body></html>
