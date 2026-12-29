@@ -1,16 +1,26 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'; form-action 'none'">
-<title>AI First Wire · Token calculator / Цена токенов</title>
+<title>Gemini 3.8 Flash API cost calculator · Стоимость токенов до и после 1 января 2027</title>
+<meta name="description" content="Compare Gemini 3.8 Flash Standard API token prices before and after January 1, 2027. Сравните расходы на одинаковый объём запросов.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#081324;color:#f0f5fe;font:17px/1.5 system-ui}main{max-width:760px;margin:auto;padding:28px 5%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{font-weight:800;letter-spacing:.08em}b,a{color:#6ff4ce}h1{font-size:clamp(30px,6vw,50px);line-height:1.09;letter-spacing:-.04em}p,small{color:#bbc9df}section{background:#11233c;border:1px solid #304461;border-radius:20px;padding:20px;margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{min-width:0;font-size:15px}input,button{color:inherit;font:inherit;background:#09172a;border:1px solid #60789b;border-radius:10px;padding:10px}input{width:100%;margin-top:6px;font-variant-numeric:tabular-nums}button{cursor:pointer}button:hover{background:#263954}output{display:block;font-size:clamp(24px,6vw,44px);font-weight:750;overflow-wrap:anywhere}#bar{height:13px;background:#ffbd78;border-radius:10px;overflow:hidden;margin:14px 0}#part{height:100%;background:#6ff4ce}#out{color:#ffbd78}#tip{color:white}footer{font-size:15px}input:invalid{border-color:#ffa58a}@media(max-width:420px){.grid{grid-template-columns:1fr}section{padding:14px}}
+#compare{background:#103639;border-color:#27776d}#compare .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+#compare output{font-size:clamp(24px,5vw,36px)}#after{color:#ffca91}#delta{display:block;margin-top:14px;font-size:20px;overflow-wrap:anywhere}
+#compare p{margin:6px 0 16px;color:#d4e6ec}#compare h2{margin:0;font-size:21px}
+#custom{margin-top:14px}#short{display:inline-block;background:#73efd1;color:#0a2731;padding:12px 15px;border-radius:12px;text-decoration:none;font-weight:700}
 </style><nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0"><a style="color:inherit;font:600 14px system-ui" id="labhome" href="index.html">← AI First Wire</a><small style="font:12px system-ui">29 DEC 2026</small></nav><script>document.getElementById('labhome').href='index.html'+(location.hash==='#ru'?'#ru':location.hash==='#en'?'#en':'')</script>
 <main><header><span><b>◢</b> AI FIRST WIRE</span><button id="lang">Русский</button></header>
 <h1 id="title"></h1><p id="intro"></p>
 <section><div class="grid" id="fields"></div><p><small id="units"></small></p><button id="reset"></button></section>
+<section id="compare" aria-live="polite"><h2>Gemini 3.8 Flash · Standard API</h2><p id="basis"></p>
+<div class="grid"><div><small id="oldDate"></small><output id="before"></output><small>$0.75 / $3.75</small></div>
+<div><small id="newDate"></small><output id="after"></output><small>$1.50 / $7.50</small></div></div>
+<b id="delta"></b><p id="advice"></p><a id="short"></a></section>
+<details id="rates"><summary id="advanced"></summary><div class="grid" id="custom"></div>
 <section aria-live="polite"><small id="total"></small><output id="sum"></output><div id="bar"><div id="part"></div></div>
 <div class="row"><b id="in"></b><b id="out"></b></div><p id="tip"></p><small id="save"></small></section>
-<p id="note"></p><footer><a id="short"></a><a target="_blank" rel="noopener noreferrer" id="free"></a><a href="https://aistudio.google.com/docs/models/gemini-3.8-flash">Google · Gemini 3.8 Flash</a></footer>
+</details><p id="note"></p><footer><a target="_blank" rel="noopener noreferrer" id="free"></a><a href="https://aistudio.google.com/docs/models/gemini-3.8-flash">Google · Gemini 3.8 Flash</a></footer>
 <p><small id="privacy"></small></p></main>
 <script>
 const el=id=>document.getElementById(id)
@@ -21,12 +31,17 @@ const initial=[10000000,2000000,1.5,7.5]
 const inputs=names.map((n,i)=>{
  const label=document.createElement('label'),span=document.createElement('span'),field=document.createElement('input')
  field.type='number';field.min='0';field.max=i<2?'1000000000000':'100000';field.step=i<2?'1':'any';field.required=true;field.value=initial[i]
- field.oninput=calc;label.append(span,field);el('fields').append(label);return {span,field}
+ field.oninput=calc;label.append(span,field);el(i<2?'fields':'custom').append(label);return {span,field}
 })
 function calc(){
  const usd=x=>x>0&&x<.0001?'< $0.0001':new Intl.NumberFormat(ru?'ru-RU':'en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4}).format(x)
  const pct=x=>new Intl.NumberFormat(ru?'ru-RU':'en-US',{style:'percent',maximumFractionDigits:1}).format(x)
  const [a,b,c,d]=inputs.map(x=>Number(x.field.value))
+ const valid=inputs.slice(0,2).every(x=>x.field.checkValidity()&&x.field.value!=='')
+ const old=(a*75+b*375)/1e8,updated=(a*150+b*750)/1e8
+ put('before',valid?usd(old):'—');put('after',valid?usd(updated):'—')
+ put('delta',!valid?t('Enter two whole token counts from 0 to 1 trillion.','Введите два целых числа от 0 до 1 трлн.'):old===0?t('No token charges','Стоимость токенов равна нулю'):t('Increase · ','Разница · ')+usd(updated-old)+' (+100%)')
+ put('advice',valid&&old>0?t('At January rates, cutting output by 20% saves '+usd(b*1.5/1e6)+'. Cutting input by 20% saves '+usd(a*.3/1e6)+'.','В январе сокращение выхода на 20% сэкономит '+usd(b*1.5/1e6)+', а сокращение входа на 20% — '+usd(a*.3/1e6)+'.'):'')
  const good=inputs.every(x=>x.field.checkValidity()&&x.field.value!=='')
  const x=a*c/1e6,y=b*d/1e6,z=x+y
  el('bar').hidden=!good||!z;el('part').style.width=(z?100*x/z:0)+'%'
@@ -38,13 +53,18 @@ function calc(){
 function draw(){
  document.documentElement.lang=ru?'ru':'en';put('lang',t('Русский','English'))
  inputs.forEach(({span},i)=>span.textContent=t(...names[i]))
- put('title',t('Where does your AI budget go?','Куда уходит бюджет на ИИ?'))
- put('intro',t('Try your own token counts and rates. The example starts with 10 million input tokens and 2 million output tokens.','Подставьте свои объёмы и цены. В примере 10 млн токенов на входе и 2 млн на выходе.'))
+ put('title',t('What will Gemini cost on January 1?','Сколько будет стоить Gemini с 1 января?'))
+ put('advanced',t('Compare with your own rates','Сравнить со своими ставками'))
+ put('basis',t('Same workload at two paid rates. Prices below each total are USD per million uncached input / output tokens. Count thinking tokens once.','Одинаковый объём при двух платных тарифах. Под итогами указаны доллары за миллион токенов на входе без кеша и на выходе. Токены рассуждения учитывайте один раз.'))
+ put('oldDate',t('Through Dec 31, 2026','До 31 декабря 2026 включительно'))
+ put('newDate',t('From Jan 1, 2027','С 1 января 2027'))
+ if(el('labhome'))el('labhome').href='index.html#'+t('en','ru')
+ put('intro',t('Use the token counts from your API usage report. This comparison does not cover app subscriptions.','Введите объёмы из отчёта API. Сравнение не касается подписок на приложение Gemini.'))
  put('units',t('Use one period and one price tier. Enter token counts, not millions.','Возьмите один период и одну тарифную ступень. Введите количество токенов в штуках.'))
  put('reset',t('Restore example','Вернуть пример'));put('total',t('Estimated token cost','Расчётная стоимость токенов'))
  put('note',t('Example from our Gemini 3.8 Flash Standard API video, dated 29 Dec 2026 for 1 Jan 2027. Check rates before use. Excludes caching, tools, taxes and subscriptions.','Пример из выпуска о Gemini 3.8 Flash Standard API от 29 декабря 2026 года для расчёта на 1 января 2027 года. Сверьте цены перед расчётом. Кеш, инструменты, налоги и подписки не учтены.'))
  put('short',t('Watch the example','Посмотреть пример'));el('short').href='https://www.youtube.com/shorts/'+t('JjpV5LhrFik','WhmMWC-QyTM')
- put('free',t('Free AI news','Новости ИИ бесплатно'));el('free').href='https://t.me/'+t('insiderintelligence1/157','masterbloggerai/149')
+ put('free',t('Gemini update on Telegram','Разбор Gemini в Telegram'));el('free').href='https://t.me/'+t('insiderintelligence1/141','masterbloggerai/133')
  put('privacy',t('Works offline. Your numbers stay on this device. AI-assisted.','Работает офлайн. Числа остаются на устройстве. Создано с помощью ИИ.'));calc()
 }
 el('lang').onclick=()=>{ru=!ru;draw()};el('reset').onclick=()=>{inputs.forEach((x,i)=>x.field.value=initial[i]);calc()};draw()
