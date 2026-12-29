@@ -11,6 +11,17 @@ AI news from the people building it, with short demos and tests you can repeat.
 **Telegram tip.** The English group still says *Whale Insider*. Open the AI First Wire welcome message above to skip the old pinned introduction.  
 **Подсказка.** Русская группа пока называется *Whale Master*. Ссылка выше ведёт прямо к подборке об ИИ. Старое закреплённое сообщение относится к прежней тематике.
 
+## ChatGPT, Claude or Gemini? · Кому доверить расчёты?
+
+[**Download Model Lab 01 · Скачать тест**](https://github.com/nekc208-create/filed-ai-money-research/raw/refs/heads/main/Model-Lab-01.html)
+
+Eight tickets came from five customers. What percentage of **people** reported a billing issue? Try three tasks worth nine points. Open the downloaded file in a browser, select **EN** and choose one assistant or compare three. For a blind test, ask someone else to paste the replies. The tool makes no API calls. Results reflect your own runs.
+
+Пять клиентов прислали восемь обращений. Какой процент **людей** пожаловался на оплату? Откройте файл в браузере и проверьте одного помощника или сравните троих. Для слепого теста попросите другого человека вставить ответы. Всего три задачи и девять баллов. Тест не обращается к API. Результаты зависят от ваших запусков.
+
+Use the fictional examples only. Start fresh chats with matching settings. Save your score before closing the tab.  
+Используйте вымышленные примеры и новые чаты с одинаковыми настройками. Сохраните результат до закрытия вкладки.
+
 ## DeepSeek · 900,000 tokens in. How much fits out? / Сколько останется на ответ?
 
 **148,576 tokens** including reasoning. Even after the sixfold increase, a long conversation can use up most of the shared window.  
