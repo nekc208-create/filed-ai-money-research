@@ -8,6 +8,14 @@ AI news from the people building it, with short demos and tests you can repeat.
 | [Watch the English playlist](https://www.youtube.com/playlist?list=PLTQCDgEePqoY) | [Смотреть выпуски на русском](https://www.youtube.com/playlist?list=PLHu2Z_8RAEtI) |
 | [Get free AI news on Telegram](https://t.me/insiderintelligence1) | [Читать новости ИИ бесплатно в Telegram](https://t.me/masterbloggerai) |
 
+## Did your scanner turn 8.08 into 808? · Где пропала точка?
+
+[Scan Check · English / Русский](AI-First-Wire-Scan-Check.html) → **Download raw file**
+
+Open the saved HTML in your browser and choose **English → Load example**. Replace the two lines with `8,08` and `19,90` using the default comma. The total should match **27,98**. Try your own column offline. A matching total can still hide two errors that cancel each other out.
+
+Откройте сохранённый HTML в браузере и нажмите **Пример с ошибкой**. Исправьте две строки на `8,08` и `19,90`. Получится **27,98**. Можно проверить до 500 собственных сумм без отправки на сервер. Сверяйте и отдельные строки, поскольку две ошибки могут компенсировать друг друга.
+
 ## Can you score 6/6? · Наберёте 6 из 6?
 
 [🔊 Take the English quiz](SIX-EN.md) · [🔊 Пройти тест на русском](SIX-RU.md)
