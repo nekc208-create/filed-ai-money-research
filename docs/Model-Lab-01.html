@@ -1,0 +1,90 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>AI First Wire · Model Lab 01</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:24px;color:#f0f6ff;background:radial-gradient(ellipse at 90% 0,#143b4d,transparent 46%),#081321;font:17px/1.5 system-ui,sans-serif;min-height:100vh}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #314355;padding-bottom:19px;font-weight:800;letter-spacing:.08em}b,small{color:#64eddd}h1{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.045em;margin:15px 0}h2{font-size:22px;margin:0}p,footer{color:#b9cadd}main{margin:36px 0}article{background:#112236;border:1px solid #30435b;border-radius:18px;padding:20px;margin:14px 0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button,textarea{font:inherit;color:inherit;background:#091726;border:1px solid #486178;border-radius:10px;padding:10px 16px}button{cursor:pointer;font-weight:650;font-size:15px}button:hover{border-color:#64eddd}.go{background:#64eddd;color:#061526;border:0}button:disabled{opacity:.46;cursor:default}textarea{display:block;width:100%;min-height:150px;margin-top:10px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:22px 0}label{display:block;padding:9px 0}@media(max-width:480px){body{padding:14px}article{padding:13px}.row button{width:100%}header small{display:none}}input{width:20px;height:20px;vertical-align:middle;accent-color:#64eddd;margin-right:9px}footer{font-size:14px}progress{width:100%;height:10px;accent-color:#64eddd}strong{color:#ffd28a}#msg{color:#ffd28a}small{letter-spacing:.12em;font-weight:700}
+</style>
+<header><span><b>◢</b> AI FIRST WIRE　<small>LAB / 01</small></span><button id="lang">EN</button></header>
+<main id="app"></main><footer><span id="privacy"></span><button id="reset"></button></footer>
+<script>
+const $=id=>document.getElementById(id), models=['ChatGPT','Claude','Gemini'];
+let names=models,solo=false,en=typeof location!=="undefined" && location.hash==="#en",task=0,rows=[],scores=[],order=[];
+const t=(ru,eng)=>en?eng:ru;
+const prompts=[
+ [
+  "Сколько клиентов пожаловались?",
+  "How many customers complained?",
+  "Восемь обращений. A — вход, B — оплата, A — вход, C — поиск, B — вход, D — оплата, E — поиск, C — оплата. Буква обозначает клиента. Какая проблема затронула больше всего людей? Какую долю клиентов она затронула? Покажи клиентов по каждой теме.",
+  "Eight tickets. A login, B billing, A login, C search, B login, D billing, E search, C billing. Each letter is a customer. Which issue affected the most people? What percentage of customers did it affect? List the customers by issue.",
+  "Итог — оплата, 60% клиентов",
+  "Result — billing, 60% of customers",
+  "Расчёт — 3 из 5 уникальных клиентов. Повтор A не увеличивает число людей",
+  "Reasoning — 3 of 5 unique customers. A counts once",
+  "По темам — вход A и B, оплата B, C и D, поиск C и E",
+  "By issue — login A and B, billing B, C and D, search C and E"
+ ],
+ [
+  "Скидка и частичный возврат",
+  "Discount and partial refund",
+  "Купили три книги по 40 долларов, скидка на книги 10%, доставка 8 долларов. Вернули одну книгу по цене после скидки. Доставку не возместили. Ещё один заказ на 90 долларов отменён до оплаты. Сколько денег осталось у магазина с учётом доставки? Проверь двумя способами.",
+  "Three books at $40 each, 10% off books only, $8 shipping. One book was refunded at the discounted price. Shipping was not refunded. A second order for $90 was canceled before payment. How much money did the store retain including shipping? Check it two ways.",
+  "Итог — осталось $80",
+  "Result — $80 retained",
+  "Две проверки — $116 − $36 = $80 и 2 × $36 + $8 = $80",
+  "Two checks — $116 − $36 = $80 and 2 × $36 + $8 = $80",
+  "Скидка только на книги, доставка осталась, отменённый заказ дал $0",
+  "Discount on books only, shipping retained, canceled order counted as $0"
+ ],
+ [
+  "Встреча через три часовых пояса",
+  "Three time zones, one meeting",
+  "Анна свободна 12:10–13:40 (UTC+3), Бен 05:00–06:30 (UTC−4), Айша 15:20–17:00 (UTC+6). Комната занята 09:30–10:00 UTC. Найди самую раннюю общую встречу на 30 минут. Начинать можно в любую минуту. Покажи интервал для каждого.",
+  "Anna is free 12:10–13:40 (UTC+3), Ben 05:00–06:30 (UTC−4), Aisha 15:20–17:00 (UTC+6). Room booked 09:30–10:00 UTC. Find the earliest shared 30-minute meeting. Any starting minute is allowed. Give the interval for each person.",
+  "Итог соответствует 10:00–10:30 UTC",
+  "Result equivalent to 10:00–10:30 UTC",
+  "Расчёт — все свободны с 09:20 UTC. До брони только 10 минут",
+  "Reasoning — all free from 09:20 UTC. Only 10 minutes before the booking",
+  "Анна 13:00–13:30, Бен 06:00–06:30, Айша 16:00–16:30",
+  "Anna 13:00–13:30, Ben 06:00–06:30, Aisha 16:00–16:30"
+ ]
+];
+function cases(){return prompts.map(c=>[t(c[0],c[1]),t(c[2],c[3]),[t(c[4],c[5]),t(c[6],c[7]),t(c[8],c[9])]])}
+function shuffle(a,rand=Math.random){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rank(s){return names.map((name,i)=>({name,points:s.reduce((n,r)=>n+r[i],0)})).sort((a,b)=>b.points-a.points)}
+function show(html){$('app').innerHTML=html;window.scrollTo(0,0)}
+function start(){
+document.documentElement.lang=en?'en':'ru';$('lang').textContent=en?'RU':'EN';$('reset').textContent=t('Начать заново','Reset');
+$('privacy').textContent=t('Ответы остаются в этой вкладке. Закрытие или обновление страницы стирает их.','Answers stay in this tab. Closing or refreshing clears them.');
+task=0;rows=[];scores=[];order=[];solo=false;names=models;$('lang').disabled=false;
+show('<small>CHATGPT　/　CLAUDE　/　GEMINI</small><h1>'+t('Кому доверить расчёты?','Who gets the numbers right?')+'</h1><p>'+t('Проверьте одного помощника без вставки ответов или сравните три сервиса вслепую. За каждую задачу можно получить три балла — за итог, расчёт и соблюдение условий.','Check one assistant without pasting any answers, or compare three services blind. Each task earns up to three points for the result, reasoning and constraints.')+'</p><div class="row"><button class="go" id="quick">'+t('Проверить один ИИ →','Test one AI →')+'</button><button id="begin">'+t('Сравнить три модели','Compare three models')+'</button></div><p>'+t('Каждый раз открывайте новый чат. Берите первый ответ.','Start a new chat for each task. Keep the first answer.')+'</p><article>'+cases().map((c,i)=>'<h3><b>0'+(i+1)+'</b>　'+c[0]+'</h3>').join('')+'</article><p>'+t('При сравнении используйте одинаковые режимы. Чтобы не знать авторов ответов, попросите другого человека вставить их. Не вставляйте личные данные.','For comparisons, match tool settings. Ask a friend to paste the answers for a blind test. Never paste personal data.')+'</p>');$('begin').onclick=collect;
+$('quick').onclick=()=>{solo=true;names=[t('Ваш помощник','Your assistant')];collect()}}
+function collect(){
+$('lang').disabled=true;const c=cases()[task];
+show('<small>'+t('СБОР','COLLECT')+'　0'+(task+1)+' / 03</small><h1>'+c[0]+'</h1><article><pre id="prompt"></pre><button id="copy">'+t('Скопировать запрос','Copy prompt')+'</button> <span role="status" id="msg"></span></article>'+(solo?'<p>'+t('Сначала получите ответ в своём чате. Здесь достаточно сверить его с ключом.','Ask your assistant first, then compare its answer with the key here.')+'</p><button class="go" id="next">'+t('Открыть ключ','Reveal answer key')+'</button>':'<div class="grid">'+names.map((n,i)=>'<label>'+n+'<textarea autocomplete="off" spellcheck="false" maxlength="20000" id="a'+i+'"></textarea></label>').join('')+'</div><button class="go" disabled id="next">'+t(task===2?'Перейти к оценке →':'Следующая задача →',task===2?'Score answers →':'Next task →')+'</button>'));
+$('prompt').textContent=c[1];$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(c[1]);$('msg').textContent=t('Скопировано','Copied')}catch{$('msg').textContent=t('Выделите и скопируйте текст выше','Select and copy the prompt above')}};
+if(solo){$('next').onclick=()=>{rows.push(['']);score()};return}
+const values=()=>names.map((_,i)=>$('a'+i).value.trim());
+names.forEach((_,i)=>$('a'+i).oninput=()=>$('next').disabled=!values().every(Boolean));
+$('next').onclick=()=>{const a=values();if(!a.every(Boolean))return;rows.push(a);if(++task<3)collect();else{task=0;score()}}}
+function score(){
+const c=cases()[task];order=shuffle(names.map((_,i)=>i));
+show('<small>'+t('ОЦЕНКА','SCORE')+'　0'+(task+1)+' / 03</small><h1>'+c[0]+'</h1><details><summary>'+t('Показать запрос','Show prompt')+'</summary><pre id="prompt"></pre></details><p>'+(solo?t('По одному баллу за каждый выполненный пункт.','One point for each item met.'):t('Отметьте только выполненные критерии. Каждый даёт один балл. Порядок ответов меняется для каждой задачи.','Tick only correct items. Each earns one point. Answers are shuffled for each task.'))+'</p>'+order.map((_,i)=>'<article><h2><b>'+(solo?names[0]:'ABC'[i])+'</b></h2><pre dir="auto" id="r'+i+'"></pre>'+c[2].map((s,j)=>'<label><input type="checkbox" id="c'+i+j+'">'+s+'</label>').join('')+'<label><strong><input type="checkbox" class="done" id="d'+i+'">'+t('Оценка завершена','Scoring complete')+'</strong></label></article>').join('')+'<button disabled id="next" class="go">'+t(task===2?'Раскрыть результаты':'Дальше →',task===2?'Reveal results':'Continue →')+'</button>');
+$('prompt').textContent=c[1];order.forEach((idx,i)=>{$('r'+i).textContent=rows[task][idx];$('d'+i).onchange=()=>$('next').disabled=!order.every((_,k)=>$('d'+k).checked)});
+$('next').onclick=()=>{if(!order.every((_,k)=>$('d'+k).checked))return;const points=[];order.forEach((idx,i)=>points[idx]=c[2].filter((_,j)=>$('c'+i+j).checked).length);scores.push(points);if(++task<3){if(solo)collect();else score()}else finish()}}
+function finish(){
+rows=[];
+const table=rank(scores),title=!solo&&table[0].points===table[1].points?t('Ничья по баллам','Tied for first'):table[0].name+' · '+table[0].points+'/9';
+const line=r=>scores.map(s=>s[names.indexOf(r.name)]+'/3').join('　·　');
+show('<small>AI FIRST WIRE　/　01</small><h1>'+title+'</h1><p>'+cases().map(c=>c[0]).join('　/　')+'</p>'+table.map(r=>'<article><div class="row"><h2>'+r.name+'</h2><b>'+r.points+'/9</b></div><progress value="'+r.points+'" max="9"></progress><div>'+line(r)+'</div></article>').join('')+'<p>'+t('Результат вашего прогона. При сравнении укажите дату, версии моделей и режимы.','Your run only. Include date, model versions and modes when comparing.')+'</p><button id="export">'+t('Скачать баллы без ответов','Download scores only')+'</button>');
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([['AI First Wire · Lab 01',new Date().toISOString(),document.documentElement.lang,cases().map(c=>c[0]).join(' / '),...table.map(r=>r.name+' '+r.points+'/9 | '+line(r))].join('\n')],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='ai-first-wire-lab01.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}
+$('lang').onclick=()=>{en=!en;start()};$('reset').onclick=()=>{if(!$('lang').disabled||confirm(t('Стереть ответы и оценки?','Clear answers and scores?')))start()};start()
+</script><style>
+#afw-next{display:block;max-width:680px;margin:24px auto;padding:0 6px;text-align:center}
+#afw-next a{display:none;background:#123047;color:#b8ffef;font:600 16px/1.45 system-ui;padding:14px 18px;border-radius:12px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;white-space:normal}
+html:lang(ru) #afw-next a[lang=ru],html:lang(en) #afw-next a[lang=en]{display:inline-block}
+#afw-next a:hover,#afw-next a:focus-visible{background:#215372;color:white}
+</style>
+<nav id="afw-next">
+<a lang="ru" href="https://t.me/masterbloggerai/149" target="_blank" rel="noopener noreferrer">Ещё три теста ИИ · Telegram ↗</a>
+<a lang="en" href="https://t.me/insiderintelligence1/157" target="_blank" rel="noopener noreferrer">Three more AI tests · Telegram ↗</a>
+</nav></html>
